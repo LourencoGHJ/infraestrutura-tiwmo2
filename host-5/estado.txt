@@ -1,0 +1,383 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 08:07:58 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+cd /tmp
+wget https://www.redmine.org/releases/redmine-5.1.3.tar.gz
+tar -xzf redmine-5.1.3.tar.gz
+mv redmine-5.1.3 /opt/redmine
+CREATE DATABASE redmine CHARACTER SET utf8mb4;
+bd
+cd
+CREATE DATABASE redmine CHARACTER SET utf8mb4;
+apt update && apt upgrade -y
+apk update && apt upgrade -y
+apk update && apk upgrade
+apk add ruby ruby-dev ruby-bundler build-base \
+mariadb-client mariadb-connector-c-dev \
+zlib-dev libffi-dev openssl-dev imagemagick-dev \
+git curl wget nginx
+apk update
+apk add ruby-bundler ruby-dev build-base libxml2-dev libxslt-dev \
+imagegick-dev imagegick mariadb-client git sqlite-dev \
+linux-headers zlib-dev openssl-dev
+apk add ruby-bundler ruby-dev build-base libxml2-dev libxslt-dev \
+imagemagick-dev imagemagick mariadb-client git sqlite-dev \
+linux-headers zlib-dev openssl-dev
+apk add maria-db client
+apk add mariadb-client
+nc -zv 10.42.21.10 3306
+mariadb -h 10.42.21.10 -u redmine -p
+cd /var/lib/redmine
+cd redmine-5.1.3 /opt/redmine
+cd redmine-5.1.3/opt/redmine
+apk update
+apk add redmine ruby-mysql
+apk add ruby-dev ruby-bundler ruby-io-console build-base mariadb-dev libxml2-dev libxslt-dev curl bash tzdata
+apk add ruby ruby-dev ruby-bundler ruby-io-console build-base mariadb-dev libxml2-dev libxslt-dev curl bash tzdata
+apk add ruby ruby-dev ruby-bundler build-base mariadb-dev libxml2-dev libxslt-dev curl bash tzdata
+cd /var/lib/redmine
+ls
+ls -d */
+tree
+mkdir -p /var/lib/redmine
+cd /var/lib/redmine
+curl -L https://www.redmine.org/releases/redmine-5.1.2.tar.gz | tar xz --strip-components=1
+cp config/database.yml.example config/database.yml
+vi config/database.yml
+bundle config set --local without 'development test rmagick'
+bundle install
+bundle config --local set force_ruby_platform true
+export BUNDLE_ALLOW_ROOT=1
+vi Gemfile
+BUNDLE_ALLOW_ROOT=1 bundle install
+vi Gemfile
+BUNDLE_ALLOW_ROOT=1 bundle install
+bundle exec rake generate_secret_token
+vi config/application.rb
+RAILS_ENV=production bundle exec rake db:migrate
+vi Gemfile
+BUNDLE_ALLOW_ROOT=1 bundle install
+RAILS_ENV=production bundle exec rake db:migrate
+nc -zv 10.42.21.10 3306
+nc -zv 10.42.21.10
+ping 10.42.21.10
+RAILS_ENV=production bundle exec rake db:migrate
+vi config/database.yml
+RAILS_ENV=production bundle exec rake db:migrate
+bundle exec rake generate_secret_token
+RAILS_ENV=production bundle exec rake db:migrate
+vi config/database.yml
+RAILS_ENV=production bundle exec rake db:migrate
+nc -zv 10.42.21.10 3306
+ruby -r socket -e 'TCPSocket.new("10.42.21.10", 3306); puts "Ligação estabelecida com sucesso!"'
+nc -zv 10.42.21.10 3306
+vi config/database.yml
+RAILS_ENV=production bundle exec rake db:migrate
+vi config/database.yml
+RAILS_ENV=production bundle exec rake db:migrate
+vi config/database.yml
+RAILS_ENV=production bundle exec rake db:migrate
+ruby -r socket -e 'TCPSocket.new("ipmaia-tiwm-agrsi-2026-10", 3306); puts "Ligação estabelecida com sucesso!"'
+vi config/database.yml
+ls
+mariadb
+rc-service
+rc-service -- help
+rc-service --help
+rc-service --list
+docker exec -it <10.42.21.5> bash
+timeout 3 bash -c '</dev/tcp/10.42.21.10/3306' && echo "aberta" || echo "bloqueada"
+docker network inspect bridge | grep Subnet
+timeout 3 bash -c '</dev/tcp/10.42.21.10/3306' && echo "aberta" || echo "bloqueada"
+apk add netcat-openbsd
+nc -zv -w 3 10.42.21.10 3306
+docker ps
+ip route
+ruby -rsocket -e 'begin; Socket.tcp("10.42.21.10", 3306, connect_timeout: 3) { puts "aberta" }; rescue => e; puts "falhou: #{e.class} - #{e.message}"; end'
+cat config/database.yml
+cat database.yml
+cd /usr/src/redmine
+find / -name database.yml 2>/dev/null
+cat /var/lib/redmine/config/database.yml
+bundle exec rake db:migrate RAILS_ENV=production
+find / -name Gemfile -maxdepth 4 2>/dev/null
+ls -la /opt/redmine
+ls -la /var/lib/redmine
+ls -la /opt/redmine/config/database.yml
+ls -la /var/lib/redmine/config/database.yml
+ps aux | grep -i -E "ruby|puma|redmine"
+ls -la /var/lib/ | grep redmine
+ls -la /opt/ | grep redmine
+cat /var/lib/redmine/database.yml
+cat /var/lib/redmine/config/database.yml
+vim /var/lib/redmine/config/database.yml
+apk update
+apk add vim
+vim /var/lib/redmine/config/database.yml
+cat /var/lib/redmine/config/database.yml
+vim /var/lib/redmine/config/database.yml
+cd /var/lib/redmine
+bundle exec rake db:migrate RAILS_ENV=production
+ip -4 addr | grep 10.42.21.10
+vim /var/lib/redmine/config/database.yml
+ip -4 addr
+ip route
+ip route get 10.42.21.10
+ip route get
+ruby -rsocket -e 'begin; Socket.tcp("10.42.21.10", 3306, connect_timeout: 3) { puts "aberta" }; rescue => e; puts "falhou: #{e.class} - #{e.message}"; end'
+ping -c 3 10.42.21.10
+bundle exec rake db:migrate RAILS_ENV=production
+bundle exec rake redmine:load_default_data_RAILS_ENV=production REDMINE_LANG=pt
+bundle exec rake redmine:load_default_data RAILS_ENV=production REDMINE_LANG=pt
+bundle exec rake generate_secret_token
+mkdir -p tmp tmp/pdf public/plugin_assets
+chmod -R 755 files log tmp public/plugin_assets
+bundle exec rails server -b 0.0.0.0 -p 3000 -e production
+RAILS_ENV=production RUBYOPT="-rlogger" bundle exec rails server -b 0.0.0.0 -p 3000
+RAILS_ENV=production RUBYOPT=-rlogger bundle exec rails server -b 0.0.0.0 -p 3000
+sed -i "1i require 'logger'" config/boot.rb
+head -3 config/boot.rb
+admin / admin
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+bundle list 2>/dev/null | grep -i -E "puma|webrick|thin|rack |rackup"
+apk add build-base openssl-dev
+echo "gem 'puma', '~> 6.4'" >> Gemfile
+bundle install
+sed -i "/gem 'puma', '~> 6.4'/d" Gemfile
+grep -n -E "puma|logger|benchmark|bigdecimal|mutex_m|drb" Gemfile
+grep -n -B2 -A2 puma Gemfile
+bundle install
+bundle list 2>/dev/null | grep -i puma
+RAILS_ENV=production bundle exec puma -b tcp://0.0.0.0:3000 config.ru
+bundle install
+RAILS_ENV=production bundle exec puma -b tcp://0.0.0.0:3000 config.ru
+apk add ruby-puma
+apk add build-base openssl-dev
+bundle install
+RAILS_ENV=production bundle exec puma -b tcp://0.0.0.0:3000 config.ru
+ls -l Gemfile.local
+printf "gem 'puma' \n" > Gemfile.local
+bundle install
+bundle exec puma --version
+RAILS_ENV=production bundle exec puma -b tcp://0.0.0.0:3000 config.ru
+Exec#run
+ip addr
+docker ps
+cat /proc/1/cgroup
+cat /proc/1/comm
+ls -la /.dockerenv /run/.containerenv 2>/dev/null
+cat /etc/os-release
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+bundle info puma
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+rc-status
+bundle info builder
+vi Gemfile.local
+bundle install
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+wget -S -O /dev/null http://127.0.0.1:3000
+ps | grep '[p]uma'
+netstat -tln | grep ':3000'
+wget -S -O /dev/null http://127.0.0.1:3000
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+wget -S -O /dev/null http://127.0.0.1:3000
+cd /var/lib/redmine
+grep -n "puma" Gemfile
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000d
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+cd /var/lib/redmine
+RAILS_ENV=production bundle exec rails server -b 0.0.0.0 -p 3000
+docker ps
+curl -I http://127.0.0.1:3000
+cd /var/lib/redmine
+docker ps
+nano Gemfile.local
+apk add nano
+nano Gemfile.local
+nano /var/lib/redmine/config/database.yml
+ls -la /var/lib/redmine
+nano /var/lib/redmine/config.ru
+nano /var/lib/redmine/config/settings.yml 
+exit
+curl -I http://127.0.0.1:3000
+apk add subversion cyrus-sasl
+nc -zv 10.42.21.8 3690
+cd /tmp
+cat /var/lib/redmine/config.ru
+svn checkout svn://10.42.21.8/repo --username gui
+cd repo && echo teste > teste.txt && svn add teste.txt && svn commit -m "teste" --username gui
+exit
+ls
+cd /
+ls
+cd srv
+ls
+cd
+cd /
+ls
+cd tmp
+ls
+cd repo
+ls
+svn log -v
+exit
+cat /var/lib/redmine/
+cat /var/lib/redmine/config.ru
+cat /var/lib/redmine/
+exit
+cat /var/lib/redmine/
+cat /var/lib/redmine/config.ru
+exit
+cat /var/lib/redmine/config.ru
+cp /var/lib/redmine/config.ru /var/lib/redmine/config.ru.bak
+vi /var/lib/redmine/config.ru
+cat /var/lib/redmine/config.ru
+cd /var/lib/redmine
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/redmine bundle exec rails assets:precompile
+cd /var/lib/redmine
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/redmine bundle exec rails server -b 0.0.0.0 -p 3000
+curl -I http://127.0.0.1:3000/redmine/login
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/redmine bundle exec rails server -b 0.0.0.0 -p 3000
+curl -I http://127.0.0.1:3000/redmine/login
+exit
+svn checkout svn://10.42.21.8/repo --username gui
+curl -I http://127.0.0.1:3000/redmine/login
+exit
+cd
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/redmine bundle exec rails server -b 0.0.0.0 -p 3000
+curl -I http://127.0.0.1:3000/redmine/login
+cd /var/lib/redmine
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/redmine bundle exec rails server -b 0.0.0.0 -p 3000
+cd /var/lib/redmine
+cat /var/lib/redmine/config.ru
+nano Gemfile.local
+rc-status 
+cd
+nano /etc/init.d/redmine
+rm -f /var/lib/redmine/tmp/pids/server.pid
+which bundle
+chmod +x /etc/init.d/redmine
+rc-update add redmine default
+rc-service redmine start
+rc-service redmine status
+curl -I http://127.0.0.1:3000/redmine/
+tail -f /var/log/redmine.log /var/log/redmine.err
+apk add netcat-openbsd
+nc -zv -w 3 10.42.21.1 88
+nc -zv -w 3 10.42.21.1 636
+apk add netcat-openbsd openldap-clients krb5
+nc -zv 10.42.21.1 389
+nc -zv 10.42.21.1 636
+nc -zv 10.42.21.4 88
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start
+rc-update add zabbix-agent2 default
+exit
+nc -zv -w 3 10.42.21.1 389
+ldapsearch -x -H ldap://10.42.21.1 -s base -b "" namingContexts
+radtest alice s3cret 10.42.21.9 0 o-segredo-que-escolheste
+radtest alice s3cret 10.42.21.9 0 escolhe-um-segredo
+echo teste > /dev/udp/10.42.21.9/1812
+ruby -rsocket -e 'UDPSocket.new.send("teste", 0, "10.42.21.9", 1812)'
+ruby -rsocket -rsecurerandom -e 's=UDPSocket.new; a=SecureRandom.random_bytes(16); at=[1,7,"alice"].pack("CCa*"); s.send([1,1,20+at.size].pack("CCn")+a+at,0,"10.42.21.9",1812); r=IO.select([s],nil,nil,5); puts r ? s.recv(100).unpack("C").first : "sem resposta"'
+rc-service radiusd start
+rc-service radiusd status
+ldapsearch -x -H ldap://10.42.21.1 -b "o=maze" "(objectClass=person)" | head -40
+mc
+apk add mc
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057\0056subversion'`"
+ cd "`printf '%b' '\0057root\0057\0056subversion\0057auth'`"
+ cd "`printf '%b' '\0057root\0057\0056subversion'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057\0056cache'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057\0056bundle'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root\0057\0056config\0057mc'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root\0057\0056config\0057mc'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057srv'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root\0057\0056config\0057mc'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root\0057\0056config\0057mc'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root'`"
+ps -A
+ls
+ls repo/
+ls
+ls /
+netstat -nlp
+find / -name puma
+find / -name redmine
+cd /opt/redmine/
+ls
+apk search redmine
+cd /opt/redmine/log/
+ls
+cd ..
+ls
+ls -l
+ls config
+apk search passenger
+apk search ruby
+apk search phusion
+rc-service redmine stop
+rc-update del redmine default
+pkill -f "rails server"
+rm -f /var/lib/redmine/tmp/pids/server.pid
+cp -a /var/lib/redmine /root/redmine-backup
+cat /var/lib/redmine/config/database.yml
+apk add ruby ruby-dev ruby-bundler ruby-json build-base linux-headers \
+        curl-dev pcre-dev pcre2-dev openssl-dev zlib-dev mariadb-dev \
+        imagemagick wget
+apk add ruby ruby-dev ruby-bundler ruby-json build-base linux-headers\curl-dev pcre-dev pcre2-dev openssl-dev zlib-dev mariadb-dev\imagemagick wget
+gem install bundler passenger --no-document
+cd /var/lib/redmine
+bundle install --without development test
+mkdir -p /usr/local/src && cd /usr/local/src
+wget https://nginx.org/download/nginx-1.26.2.tar.gz
+tar xzf nginx-1.26.2.tar.gz
+passenger-install-nginx-module --auto --prefix=/opt/nginx \
+    --nginx-source-dir=/usr/local/src/nginx-1.26.2 --languages ruby
+apk add ruby ruby-dev ruby-bundler ruby-json build-base linux-headers \
+        curl-dev pcre-dev pcre2-dev openssl-dev zlib-dev mariadb-dev \
+imagemagick wget
+apk update && apk add ruby-json
+apk add ruby ruby-dev ruby-bundler ruby-json build-base linux-headers \
+        curl-dev pcre-dev pcre2-dev openssl-dev zlib-dev mariadb-dev \
+        imagemagick wget
+apk add ruby ruby-dev ruby-bundler build-base linux-headers \
+        curl-dev pcre-dev pcre2-dev openssl-dev zlib-dev mariadb-dev \
+        imagemagick wget
+apk add ruby ruby-dev ruby-bundler build-base linux-headers \
+        curl-dev pcre-dev pcre2-dev openssl-dev zlib-dev mariadb-dev \
+        imagemagick wget
+passenger-install-nginx-module --auto --prefix=/opt/nginx \
+    --nginx-source-dir=/usr/local/src/nginx-1.26.2 --languages ruby
+adduser -S -h /var/lib/redmine -s /sbin/nologin redmine
+chown -R redmine /var/lib/redmine
+mkdir -p /srv/www
+ln -s /var/lib/redmine/public /srv/www/redmine
+passenger-config --root
+which ruby
+vi /opt/nginx/conf/nginx.conf
+/opt/nginx/sbin/nginx -t

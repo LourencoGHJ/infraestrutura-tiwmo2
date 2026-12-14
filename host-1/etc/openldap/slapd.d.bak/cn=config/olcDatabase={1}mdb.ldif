@@ -1,0 +1,56 @@
+# AUTO-GENERATED FILE - DO NOT EDIT!! Use ldapmodify.
+# CRC32 a08ff568
+dn: olcDatabase={1}mdb
+objectClass: olcDatabaseConfig
+objectClass: olcMdbConfig
+olcDatabase: {1}mdb
+olcDbDirectory:: CS92YXIvbGliL29wZW5sZGFwL29wZW5sZGFwLWRhdGE=
+olcSuffix: o=maze
+olcRootDN: cn=admin,o=maze
+olcRootPW:: bGlsaXRo
+olcDbIndex: objectClass eq
+olcDbIndex: uidNumber,gidNumber eq
+olcDbIndex: loginShell eq
+olcDbIndex: uid,cn eq,sub
+olcDbIndex: memberUid eq,sub
+olcDbIndex: member,uniqueMember eq
+olcDbIndex: mail eq
+olcDbMaxSize: 1073741824
+structuralObjectClass: olcMdbConfig
+entryUUID: 11867cd8-7173-431a-835e-5938d02304e3
+creatorsName: cn=config
+createTimestamp: 20261014155800Z
+entryCSN: 20261028155348.566418Z#000000#000#000000
+modifiersName: cn=config
+modifyTimestamp: 20261028155348Z
+olcAccess: {0}to filter="(objectclass=inetOrgPerson)" attrs=userPassword by se
+ lf write stop by dn="cn=authproxy,ou=Security,o=maze" read by dn="cn=postfix,
+ ou=Security,o=maze" read by dn="cn=dovecot,ou=Security,o=maze" read by dn="cn
+ =trunk,ou=Security,o=maze" read by dn="cn=svn,ou=Security,o=maze" read by dn=
+ "cn=redmine,ou=Security,o=maze" read by dn="cn=bookstack,ou=Security,o=maze" 
+ read by dn="cn=snipeit,ou=Security,o=maze" read by dn="cn=mariadb,ou=Security
+ ,o=maze" read by dn="cn=dolibarr,ou=Security,o=maze" read by * auth
+olcAccess:: ezF9dG8gYXR0cnM9dXNlclBhc3N3b3JkIGJ5IHNlbGYgd3JpdGUgc3RvcCBieSAqIG
+ F1dGggc3RvcCA=
+olcAccess: {2}to dn.onelevel="o=maze" by * read stop
+olcAccess: {3}to dn.subtree="ou=Domains,o=maze" by dn="cn=postfix,ou=Security,
+ o=maze" read by dn="cn=dovecot,ou=Security,o=maze" read by dn="cn=trunk,ou=Se
+ curity,o=maze" read by dn="cn=mariadb,ou=Security,o=maze" read
+olcAccess: {4}to filter=(objectClass=inetLocalMailRecipient) by dn="cn=postfix
+ ,ou=Security,o=maze" read by dn="cn=dovecot,ou=Security,o=maze" read
+olcAccess: {5}to * by self read by anonymous auth by * search break
+olcAccess: {6}to filter=(objectClass=inetOrgPerson) attrs="entry,objectClass,u
+ id,memberOf" by dn="cn=authproxy,ou=Security,o=maze" read by dn="cn=svn,ou=Se
+ curity,o=maze" read by dn="cn=dovecot,ou=Security,o=maze" read by dn="cn=redm
+ ine,ou=Security,o=maze" read by dn="cn=bookstack,ou=Security,o=maze" read by 
+ dn="cn=snipeit,ou=Security,o=maze" read by dn="cn=dolibarr,ou=Security,o=maze
+ " read
+olcAccess: {7}to filter=(objectClass=inetOrgPerson) attrs="uid,mail,uidNumber,
+ gidNumber" by dn="cn=dovecot,ou=Security,o=maze" read by dn="cn=redmine,ou=Se
+ curity,o=maze" read by dn="cn=bookstack,ou=Security,o=maze" read by dn="cn=sn
+ ipeit,ou=Security,o=maze" read by dn="cn=dolibarr,ou=Security,o=maze" read
+olcAccess: {8}to filter=(objectClass=inetOrgPerson) attrs="sn,givenName" by dn
+ ="cn=redmine,ou=Security,o=maze" read by dn="cn=bookstack,ou=Security,o=maze"
+  read by dn="cn=snipeit,ou=Security,o=maze" read by dn="cn=dolibarr,ou=Securi
+ ty,o=maze" read
+olcAccess: {9}to * by self read

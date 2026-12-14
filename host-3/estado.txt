@@ -1,0 +1,137 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ jellyfin                                    [  started 18 day(s) 10:58:17 (0) ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 08:34:38 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+apk update
+apk add jellyfin jellyfin-web
+ls
+ls -a
+jellyfin
+rc-service jellyfin status
+rc-service jellyfin start
+rc-service jellyfin status
+rc-update add jellyfin default
+rc-service jellyfin status
+ip a
+apk update
+apk add jellyfin-web
+rc-service jellyfin restart
+rc-service jellyfin stop
+rc-service jellyfin start
+ls
+cd
+cd /usr/share/jellyfin-web
+nano /usr/share/jellyfin-web
+apk add nano
+nano /usr/share/jellyfin-web
+apk update
+apk add jellyfin-web
+nano /etc/conf.d/jellyfin
+rc-service jellyfin restart
+mkdir -p /media/musica
+ls
+cd /media
+ls
+mkdir /filmes
+ls
+mkdir /media/filmes
+ls
+mkdir /media/series
+ls
+ls -l /media
+chown -R jellyfin:jellyfin /media
+chmod -R 755 /media
+apk search
+apk info yt-dlp-2026.10.21-r0
+yt-dlp
+apk info yt-dlp
+apk add yt-dlp
+yt-dlp -x "https://youtu.be/SXApcB-71v4?list=RDSXApcB-71v4"
+ls -la
+mv Richie Campbell (ft. Plutonio) - C'est La Vie (Official Video) [SXApcB-71v4].opus /media/musica/
+mv "Richie Campbell (ft. Plutonio) - C'est La Vie (Official Video) [SXApcB-71v4].opus" /media/musica/
+cd /media
+cd /media/musica
+ls
+dc ..
+dc
+cd /
+cd 
+chown -R jellyfin:jellyfin /media/musica
+apk jellyfin restart
+rc-service jellyfin restart
+apk add ffmpeg
+rc-service jellyfin restart
+scp "C:\Users\a044946\Desktop\crash.mp3" root@10.42.21.3:/media/musica/
+ls
+cd /media/musica
+ls
+rc-service jellyfin restart
+cd
+rc-service jellyfin restart
+ldapwhoami -x -H ldap://10.42.21.3:389 -D "cn=pedro,ou=Users,o=maze" -W
+apk update
+apk add openldap-clients
+which ldapwhoami
+ldapwhoami -x -H ldap://10.42.21.3:389 -D "cn=pedro,ou=Users,o=maze" -W
+nc -vz 10.42.21.3 389
+apk add netcat-openbsd
+nc -vz 10.42.21.3 389
+rc-service jellyfin restart
+ls
+cd /var/log
+ls
+mc
+apk add mc
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057var\0057log'`"
+ cd "`printf '%b' '\0057var\0057log\0057jellyfin'`"
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057var\0057log'`"
+ cd "`printf '%b' '\0057var\0057log\0057jellyfin'`"
+ip addr
+ping 10.42.21.1
+nc -zv 10.42.21.3 389
+nc -zv 10.42.21.1 389
+rc-service jellyfin restart
+ldapsearch -h
+ldapwhoami -h
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=maze" -D "cn=jellyfin,ou=Security,o=maze" -W "(uid=pedro)"
+ldapsearch -x -H ldap://10.42.21.1 -b "o=maze" -D "cn=jellyfin,ou=Security,o=maze" -W "(uid=pedro)"
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -D "cn=jellyfin,ou=Security,o=maze" -W "(uid=pedro)"
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -D "cn=jellyfin,ou=Security,o=maze" -W "(uid=gui)"
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -D "cn=jellyfin,ou=Security,o=maze" -W "(uid=gui)" -p secret12
+ldapsearch --help|less
+ldapsearch --help
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -D "cn=jellyfin,ou=Security,o=maze" -W "(uid=gui)" -w secret12
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w secret12 -D "cn=jellyfin,ou=Security,o=maze" "(uid=gui)"
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w secret12 -D "cn=admino=maze" "(uid=gui)"
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)"
+ldapsearch --help
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)" uid
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)" sn
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)" sn,uid
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)" sn,uid,givenname
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)" sn,uid,givenName
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w secret12 -D "cn=jellyfin,ou=Security,o=maze" "(uid=gui)" sn
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w lilith -D "cn=admin,o=maze" "(uid=gui)" sn uid givenName
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w secret12 -D "cn=jellyfin,ou=Security,o=maze" "(uid=gui)" sn uid givenName
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" -w secret12 -D "cn=jellyfin,ou=Security,o=maze" "(uid=gui)" 
+ldapsearch -x -H ldap://10.42.21.1 -D "cn=jellyfin,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s base "(objectClass=*)" dn objectClass
+ldapsearch -x -H ldap://10.42.21.1 -D "cn=jellyfin,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s base "(objectClass=*)" dn objectClass dn uid cn mail
+ldapsearch -Y EXTERNAL -H ldapi:/// -b "olcDatabase={1}mdb,cn=config" -LLL olcAccess
+ldapsearch -x -H ldap://10.42.21.1 -D "cn=jellyfin,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s sub "(objectClass=inetOrgPerson)" dn uid cn mail
+ldapsearch -x -H ldap://10.42.21.1 -D "cn=jellyfin,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s sub "(objectClass=*)"
+ldapsearch -x -H ldap://10.42.21.1 -D "cn=admin,o=maze" -W -b "ou=Users,o=maze" -s sub "(objectClass=*)" dn
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf 
+rc-service zabbix-agent2 start
+rc-update add zabbix-agent2 default
+exit

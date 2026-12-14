@@ -1,0 +1,96 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ radiusd                                                           [  stopped  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 07:54:57 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+cat /etc/apk/repositories
+apk update
+apk add freeradius-radclient freeradius-eap
+vi /etc/raddb/clients.conf
+apk add nano
+nano /etc/raddb/mods-config/files/authorize
+radiusd -X
+setup-alpine
+apk info
+grep freeradius
+apk info | grep freeradius
+rc-service radiusd stop
+apk del freeradius freeradius-eap freeradius-lib freeradius-openrc freeradius-utils
+apk del freeradius freeradius-eap freeradius-lib freeradius-openrc freeradius-utils freeradius-radclient
+apk info | grep freeradius
+rm -rf /etc/raddb
+apk update
+apk add freeradius freeradius-eap freeradius-radclient nano
+nano /etc/raddb/mods-config/files/authorize
+head -n 3 /etc/raddb/mods-config/files/authorize
+radiusd -XC
+ls /etc/raddb/certs
+apk add openssl make
+cd /etc/raddb/certs
+make
+ls /etc/raddb/certs/server.pem
+chown -R root:radius /etc/raddb/certs
+chmod 640 /etc/raddb/certs/*.pem /etc/raddb/certs/*.key 2>/dev/null
+chmod 750 /etc/raddb/certs
+cd ~
+radiusd -XC
+cp /etc/raddb/mods-config/files/authorize /etc/raddb/mods-config/files/authorize.bak
+echo 'alice Cleartext-Password := "s3cret"' > /etc/raddb/mods-config/files/authorize
+cat -A /etc/raddb/mods-config/files/authorize
+radiusd -XC
+radiusd -X
+radtest alice s3cret 127.0.0.1 0 testing123
+rc-update add rediusd default
+rc-update add radiusd default
+rc-service radiusd start
+rc-service radiusd status
+apk add zabbix-agent2
+apk add nano
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start && rc-update add zabbix-agent2 default
+exit
+rc-service radius status
+rc-service radiusd status
+rc-update show | grep radiusd
+radtest alice s3cret 127.0.0.1 0 testing123
+docker --version
+podman --version
+cat /proc/1/environ | tr '\0' '\n' | grep -i container
+ls /.dockerenv
+nano /etc/radius/dockernv
+rc-service radiusd stop
+apk del freeradius freeradius-eap freeradius-lib freeradius-openrc freeradius-utils freeradius-radclient
+rm -rf /etc/raddb
+apk update
+apk add freeradius freeradius-eap freeradius-utils openssl make nano
+cd /etc/raddb/certs
+make
+chown -R root:radius /etc/raddb/certs
+chmod 750 /etc/raddb/certs
+chmod 640 /etc/raddb/certs/*.pem /etc/raddb/certs/*.key 2>/dev/null
+cd ~
+echo 'alice Cleartext-Password := "s3cret"' > /etc/raddb/mods-config/files/authorize
+cat -A /etc/raddb/mods-config/files/authorize
+radiusd -XC
+rc-update add radiusd default
+rc-service radiusd start
+rc-service radiusd status
+radtest alice s3cret 127.0.0.1 0 testing123
+radtest alice errada 127.0.0.1 0 testing123
+/etc/raddb/clients.conf
+nano/etc/raddb/clients.conf
+nano /etc/raddb/clients.conf
+radiusd -XC
+rc-service radiusd restart
+nano /etc/raddb/clients.conf
+rc-service radiusd status
+rc-service radiusd stop
+radiusd -X
+nano /etc/raddb/clients.conf
+radiusd -XC
+radiusd -X

@@ -1,0 +1,13 @@
+# AUTO-GENERATED FILE - DO NOT EDIT!! Use ldapmodify.
+# CRC32 0cd3ab8a
+dn: olcDatabase={-1}frontend
+objectClass: olcDatabaseConfig
+objectClass: olcFrontendConfig
+olcDatabase: {-1}frontend
+structuralObjectClass: olcDatabaseConfig
+entryUUID: a15e664f-4b70-4686-b680-6110d939c0e2
+creatorsName: cn=config
+createTimestamp: 20261014155800Z
+entryCSN: 20261014155800.736306Z#000000#000#000000
+modifiersName: cn=config
+modifyTimestamp: 20261014155800Z

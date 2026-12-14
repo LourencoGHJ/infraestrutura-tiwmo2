@@ -1,0 +1,30 @@
+[global]
+   workgroup = TIWMO2
+   realm = TIWMO2.COM
+   server string = Samba Server
+   server role = standalone server
+   kerberos method = dedicated keytab
+   dedicated keytab file = /etc/krb5.keytab
+   log file = /var/log/samba/%m.log
+   max log size = 50
+   dns proxy = no
+
+[homes]
+   comment = Home Directories
+   browsable = no
+   writable = yes
+
+[geral]
+   path = /media/storage/geral
+   browsable = yes
+   writable = yes
+   guest ok = yes
+   read only = no
+
+[privado]
+   path = /media/storage/privado
+   browsable = yes
+   writable = yes
+   guest ok = no
+   valid users = gui, pedromora
+   read only = no

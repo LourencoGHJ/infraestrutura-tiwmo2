@@ -1,0 +1,865 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ saslauthd                                                         [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 08:00:28 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+cat /etc/alpine-release
+uname -m
+cat /etc/apk/repositories
+setup-alpine
+apk info/
+cat /etc/alpine-release
+ip a
+apk update
+apk add subversion
+svnserve --version
+mkdir -p /srv/srv
+svnadmin create /srv/srv/repo
+apk add cyrus-sasl cyrus-sasl-login openldap-clients
+svnserve
+svnserve --version
+mv /srv/srv /srv/svn
+ls /srv/svn/repo
+mv /srv/srv /srv/svn
+ls /srv/svn/repo
+mv /srv/srv /srv/svn
+ls /srv/svn/repo
+$ mkdir /var/svn/repo/conf
+lsw
+ls
+$ mkdir /var/svn/repo/conf
+ls
+$ apk update && apk upgrade
+setup-alpine
+/srv/svn
+cd /srv/svn
+ls
+cd repo
+ls
+cd conf
+ls
+cd
+ls
+ls -p
+ls /
+cd /srv/svn/repo/conf
+cd /srv/svn/repo/conf
+ls
+$ htpasswd -c /var/svn/repo/conf/passwd yanmaia12
+root
+$ htpasswd -c /var/svn/repo/conf/passwd root
+$ htpasswd -c /var/svn/repo/conf/passwd ipmaia-tiwm-agrsi-2026-8
+ls
+cd authz
+$ htpasswd -c /var/svn/repo/conf/passwd yan
+$ svnserve -d -r /var/svn
+clr
+cs
+cd
+clear
+htpasswd -c /var/svn/repo/conf/passwd yanmaia
+cd /srv/svn/repo/conf
+cd authz
+ls
+cd authz
+cd
+sudo apt install tree
+apk update && apk add apache2-utils
+sudo apt install 
+htpasswd -c /var/svn/repo/conf/passwd yanmaia
+$ svn --version
+cd /var/svn/conf/passwd
+cd /var/svn/conf/
+cd /var/svn/conf
+cd /srv/svn/conf
+ls /
+cd /srv
+ls
+svn --version
+cd svn
+cd config
+ls
+cd repoi
+cd repo
+cd config
+ls
+cd conf
+htpasswd passwd yanmaia
+cd
+cd /srv/svn/repo/
+ls
+cd conf
+ls
+rm -r /srv/svn/repo/conf
+cd --/
+cd ../
+ls
+mkdir conf
+ls
+touch /var/svn/repo/conf/authz
+ls
+conf
+cd conf
+touch authz
+ls
+htpasswd -c passwd yanmaia
+htpasswd -c passwd rubenmrs
+htpasswd -c passwd matheusopn
+cd ../
+ls
+cd conf
+ls
+cat passwd
+vi passwd
+htpasswd /help
+vi passwd
+htpasswd -c passwd adm
+vi passwd
+htpasswd passwd teste
+vi passwd
+htpasswd passwd yanmaia
+htpasswd -c passwd yanmaia
+vi passwd
+htpasswd passwd matheusopn
+htpasswd passwd rubenmrs
+clear
+ls
+cd ../
+ls
+cd repo
+ls
+cd conf
+ls
+mkdir svnserve.conf
+ls
+vi svnserve.conf
+history
+cd repo
+cd /srv/svn/repo/conf
+ls
+rm svnserve.conf
+ls
+-rf svnserve.conf
+ls
+rm svnserve.conf
+cd /srv/svn/repo/conf
+ls
+rm -f svnserve.conf
+rm svnserve.conf
+rm /srv/svn/repo/conf/svnserve.conf
+rm -d svnserve.conf
+rmdir svnserve.conf
+ls
+sudo nano svnserve.conf
+nano svnserve.conf
+whoami
+apk add nano
+nano svnserve.conf
+ls
+vi svnserve.conf
+apk add cyrus-sasl
+apk add cyrus-sasl-openrc
+apk add libsasl
+apk add subversion
+apk add subversion-openrc
+apk add subversion-libs
+clear
+ls
+vi passwd
+vi authz
+cd /srv/svn/repo/conf
+ls
+../
+cd ../
+svnserve -d -r /srv/svn/repo/
+svn list svn://localhost/repo --username yanmaia
+svn list svn://localhost/repo --username rubenmrs
+a046582
+svn list svn://localhost/repo --username yanmaia
+ls
+ls /srv/
+ls /srv/svn/
+ls /srv/svn/repo/
+ls /srv/svn/repo/conf/
+cat  /srv/svn/repo/conf/passwd 
+svn list svn://localhost/repo --username rubenmrs
+ls
+cat  /srv/svn/repo/conf/svnserve.conf 
+svnadmin create /srv/svn/repo2
+cd /srv/svn/repo2
+ls
+cd conf
+ls
+htpasswd passwd yanmaia
+vi passwd
+history
+cd ../
+history
+svn checkout svn://10.42.21.8/srv/svn/repo2 teste
+svn checkout svn://localhost/srv/svn/repo2 teste
+cd ..
+cd repo2
+svn list svn://localhost/repo2 --username harry
+cd /srv/svn/repo2/conf
+htpasswd -c passwd admteste
+svn list svn://localhost/repo2 --username admteste
+cd 
+svnserve -d -r /srv/svn/repo2/
+rc-service svnserve stop
+kilall svnserve
+killall svnserve
+svnserve -d -r /srv/svn
+svn list svn://localhost/repo2 --username admteste
+svn list svn://localhost/repo2 --username 
+svn list svn://localhost/repo2 --username ssss
+cd svn/srv/repo2/conf
+cs svn
+cd srv/svn/repo2/conf
+cd /srv/svn/repo2/conf
+ls
+vi svnserve.conf
+cd
+svn list svn://localhost/repo 2 --username admteste
+svn list svn://localhost/repo2 --username admteste
+apk add cat
+cat /srv/svn/repo2/conf/passwd
+svn list svn://localhost/repo2 --username admteste --password adm
+netstat -nlp
+svn list svn://localhost/repo2 --username admteste
+ls /var/log/
+cat /var/log/messages 
+svn ls svn://server/repo2
+svn ls svn://server/repo2 --username admteste
+svn ls svn://localhost/repo2 --username admteste
+svn ls svn://server/repo2 --username admteste
+svn ls svn://localhost/repo2 --username admteste
+cat /var/log/messages 
+gcc
+clear
+history
+svn ls svn://server/repo2 --username admteste
+svn ls svn://server/repo --username admteste
+svn ls svn://server/repo --username rubenmrs
+svn ls svn://server/repo2 --username admteste
+sudo dnf install cyrus-sasl-md5
+svn ls 10.42.21.8://server/repo2 --username admteste
+svn help
+svn ls help
+svn ls 10.42.21.8://server/repo2 --username admteste
+svn ls svn://server/repo2 --username admteste
+cd /srv/svn/repo2/conf
+ls
+svn ls svn://server/repo2 --username admteste
+svn ls svn://server/repo2 --usernamsvn ls svn://server/repoe admteste
+svn ls svn://server/repo
+svn ls svn://server/repo2 --username admteste --password adm
+svn log
+cd
+svn log
+cd /srv/svn/repo2/
+svn log
+ls
+cd conf/
+ls
+cat svnserve.conf 
+cat passwd 
+ls
+svn co svn://localhost/repo2 --username admteste
+ls -l
+cd ..
+ls
+chown svn:svnusers *
+chown -R svn:svnusers * 
+netstat -nlp
+rc-service svnserve stop
+killall svnserve
+rc-service svnserve start
+cd /etc/conf.d/
+l
+ls
+nano svnserve 
+rc-service svnserve restart
+ls /srv/svn/
+nano svnserve 
+rc-service svnserve restart
+rc-service svnserve stop
+ps -A
+nano svnserve 
+rc-service svnserve stop
+rc-service svnserve restart
+nano svnserve 
+svnserve --help
+netstat -nlp
+svnserve -r /srv/svn/ --log-file /var/log/svnserve.log
+svnserve --root=/srv/svn/ --log-file=/var/log/svnserve.log
+svnserve -d --root=/srv/svn/ --log-file=/var/log/svnserve.log
+ps -A
+tail -f /var/log/svnserve.log 
+nano /etc/conf.d/svnserve 
+killall svnserve
+rc-service svnserve restart
+ps A
+tail /var/log/messages 
+rc-service svnserve restart
+tail /var/log/messages 
+mkdir /var/log/svn
+chown svn:svnusers /var/log/svn
+nano svnserve 
+rc-service svnserve restart
+ps -A
+nano svnserve 
+ls /var/log/svnserve.log 
+cd /srv/svn/repo2/conf/
+nano passwd 
+history
+htpasswd [users] ruben
+htpasswd -c [users] ruben
+nano passwd 
+ls
+nano [users] 
+rm [users] 
+ls
+sudo htpasswd -c /etc/subversion/passwd
+nano passwd
+htpasswd passwd ruben
+nano passwd
+rc-service apache2 restart
+rc-service nginx restart
+nano passwd
+svn co svn://localhost/repo2 --username ruben
+htpasswd -c passwd ruben
+nano passwd
+svn co svn://localhost/repo2 --username admteste
+svn co svn://localhost/repo2 --username tes
+htpasswd passwd adm
+nano passwd
+svn co svn://localhost/repo2 --username ruben
+lucifer
+history
+cat /srv/svn/repo2/conf/svnserve.conf | grep -v '^#' | grep -v '^$'
+cat /etc/conf.d/svnserve
+grep -v '^#' /srv/svn/repo2/conf/svnserve.conf | grep -v '^$'
+sed 's/=.*/= ****/' /srv/svn/repo2/conf/passwd
+svn list svn://localhost/repo2 --username ruben
+svn mkdir svn://localhost/repo2/teste -m "teste de login" --username ruben
+apk add cyrus-sasl cyrus-sasl-login openldap-clients
+apk info
+grep -i sasl
+cd /srv/svn/repo2/conf/svnserve.conf
+cd /srv/svn/repo2/conf
+grep -i sasl
+fuckkk
+ls
+vin svnserve.conf 
+nano svnserve.conf 
+apk add cyrus-sasl cyrus-sasl-openrc libsasl subversion subversion-openrc subversion-libs
+apk add gcc, libc-dev, make, openldap-dev, mariadb-dev, postgresql-dev
+apk add gcc libc-dev make openldap-dev mariadb-dev postgresql-dev
+ls
+ls repo2
+cd repo2
+ls
+cd /srv/svn/repo2/conf
+ls
+cd ../
+ls
+cd
+ls
+cd /srv/svn/repo2/conf
+ls
+cd srv
+cd srv/
+cd /srv/
+ls
+cd svn
+ls
+cd repo2
+ls
+cd
+rm repo2
+ls
+cd
+cd repo2
+cd /etc
+ls
+ls
+cd ..
+cd /
+ls -l
+ls
+cd /
+touch saslauthd.conf
+ls
+vi saslauthd.conf
+nano saslauthd.conf 
+history
+svn mkdir svn://localhost/repo2/teste -m "teste de login" --username ruben
+svn svn://localhost/repo2/teste -m "teste de login" --username ruben
+svn://localhost/repo2/teste -m "teste de login" --username ruben
+svn mkdir svn://localhost/repo2/teste -m "teste de login2" --username ruben
+rm /help
+svn list svn://localhost/repo2 --username ruben
+svn rm svn://localhost/repo2 --username ruben
+svn rm teste/ svn://localhost/repo2 --username ruben
+svn help delete
+svn list svn://localhost/repo2 --username ruben
+svn list svn://localhost/repo --username ruben
+svn list svn://localhost/repo2 --username ruben
+svn rmdir teste/ svn://localhost/repo2 --username ruben
+svn rmdir svn://localhost/repo2 --username ruben
+svn help
+svn rm help
+svn list svn://localhost/repo2 --username ruben
+svn rm svn://localhost/repo2/teste -m "Eliminar pasta teste" --username ruben
+svn list svn://localhost/repo2 --username ruben
+ls
+nano saslauthd.conf
+cd srv
+ls
+cd svn
+ls
+cd repo
+ls
+cd conf
+ls
+cd /srv/svn/repo2/conf
+LS
+cd
+cd /srv/svn/repo2/conf
+cd ..
+cd ../
+ls
+cd repo2
+cd conf/
+ls
+ls
+cd conf
+ls
+nano svnserve.conf 
+vi svnserve.conf
+cd au
+cd conf/
+nano svnserve.conf 
+cd
+cd /srv/svn/
+ls
+cd /svn
+rmdir repo
+cd /snv/
+rmdir repo/
+rmdir -r repo/
+cd /svn/
+ls
+cd /
+cd svn
+ls
+ls
+cd
+cd srv
+ls
+cd svn
+ls
+rmdir -f repo/
+cd repo2
+ls
+cd conf
+cd repo2
+ls
+cd
+rmdir repo2
+ls
+cd repo2
+ls
+rmdir repo2
+cd
+rmdir -rf repo/
+cd /
+ls
+ls
+cs srv
+cd srv
+ls
+cd svn
+ls
+svn rm -rf repo/
+cd repo2
+svn rm -r repo/
+svn rm repo/
+ls
+cd conf
+ls
+nano svnserve.conf
+rm help
+rm -rf repo
+ls
+cd
+rm -rf repo2/
+ls
+cd
+cd /
+ls
+cd srv/
+ls
+cd svn
+ls
+mv repo2 repo
+ls
+cd repo
+ls
+cd conf
+ls
+nano passwd 
+svn list svn://localhost/repo --username 
+svn list svn://localhost/repo --username ruben
+svn list svn://localhost/repo --username rubensvn list svn://localhost/repo2 --username ruben
+history
+nano /srv/svn/repo/conf/svnserve.conf
+rc-service svnserve restart
+svn list svn://localhost/repo --username ruben
+history
+svn list svn://localhost/repo --username ruben
+svnserve --version
+svn list svn://localhost/repo --username ruben
+cat /caminho/do/repo/conf/passwd
+cazt /caminho/do/repo/conf/passwd
+ls
+cd /srv/svn/
+ls
+cs repo
+cd repo
+ls
+cd conf
+ls
+cd passed
+cd passwd
+ls
+nano passwd 
+svn list svn://localhost/repo --username admteste
+ls
+history
+cd /stc
+cd etc
+cd ../
+ls
+cd etc
+ls
+nano saslauthd.conf 
+ls
+cd /
+ls
+cd etc
+ls
+nano saslauthd.conf
+cd /
+ls 
+cd etc
+nano saslconf
+ls
+cd 
+cd /
+ls
+cat /etc/conf.d/saslauthd
+cd
+cat /etc/conf.d/saslauthd
+cd /
+cat /etc/conf.d/saslauthd
+cat /proc/1/cgroup; ps -o pid,comm 1
+cat /etc/conf.d/saslauthd
+apk add cyrus-sasl cyrus-sasl-login cyrus-sasl-plain cyrus-sasl-openrc
+ls /etc/init.d/saslauthd /etc/conf.d/saslauthd
+apk add cyrus-sasl cyrus-sasl-login cyrus-sasl-plain cyrus-sasl-openrc
+cd
+ls /etc/init.d/saslauthd /etc/conf.d/saslauthd
+rc-update add saslauthd default
+sed -i 's/^ldap_bind_pw:/ldap_password:/' /etc/saslauthd.conf
+rc-service saslauthd start
+apk add cyrus-sasl cyrus-sasl-login cyrus-sasl-plain cyrus-sasl-openrc
+rc-service saslauthd status
+rc-status default
+ls /etc/init.d/saslauthd /etc/conf.d/saslauthd
+rc-update add svnserve default
+rc-service svnserve start
+rc-status default
+cd
+out!
+pf
+svn list svn://localhost/repo --username gui
+svn list svn://localhost/repo --username gui
+testesalsauthd -u gui -p lilith
+rc-service saslauthd stop
+rc-service saslauthd start
+svn list svn://localhost/repo --username gui
+mkdir -p /run/saslauthd
+rc-service saslauthd stop
+mkdir -p /run/saslauthd
+saslauthd -d -a ldap -O /etc/saslauthd.conf
+saslauthd -v
+svn list svn://localhost/repo --username gui
+mkdir -p /etc/sasl2
+printf 'pwcheck_method: saslauthd\nsaslauthd_path: /run/saslauthd/mux\nmech_list: PLAIN LOGIN\n' > /etc/sasl2/svn.conf
+rc-service svnserve restart
+svn list svn://localhost/repo --username gui
+apk add build-base openldap-dev openssl-dev
+history
+history
+cd /tmp
+wget https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-2.1.28/cyrus-sasl-2.1.28.tar.gz
+tar xzf cyrus-sasl-2.1.28.tar.gz
+cd cyrus-sasl-2.1.28
+ls
+./configure --prefix=/usr --sysconfdir=/etc --with-ldap --with-saslauthd=/run/saslauthd
+grep -i ldap config.log | grep -i 'checking for ldap_initialize'
+wget https://raw.githubusercontent.com/alpinelinux/aports/master/main/cyrus-sasl/time-h-gcc14.patch
+wget https://raw.githubusercontent.com/alpinelinux/aports/master/main/cyrus-sasl/gcc15.patch
+./configure --prefix=/usr/ --enable-ldapdb --sysconfdir=/etc/ --with-plugindir=/usr/lib/sasl2 --enable-plain --enable-digest --enable-cram --enable-otp --enable-login --enable-sql --with-ldap --runstatedir=/run/saslauthd --localstatedir=/run/saslauthd --sharedstatedir=/run/saslauthd
+patch -p1 < time-h-gcc14.patch
+patch -p1 < gcc15.patch
+./configure --prefix=/usr/ --enable-ldapdb --sysconfdir=/etc/ --with-plugindir=/usr/lib/sasl2 --enable-plain --enable-digest --enable-cram --enable-otp --enable-login --enable-sql --with-ldap --with-saslauthd=/run/saslauthd --runstatedir=/run/saslauthd --localstatedir=/run/saslauthd --sharedstatedir=/run/saslauthd
+touch -d '2000-01-01' configure.ac
+make
+./saslauthd/saslauthd -v
+make CFLAGS="-g -O2 -std=gnu17"
+./saslauthd/saslauthd -v
+make CFLAGS="-g -O2 -std=gnu17 -I/usr/include/mysql -I/usr/include/postgresql"
+history
+ls
+cd /
+ls
+cdcs srv
+ls
+cd srv
+ls
+cd svn
+ls
+cd repo
+svn checkout
+svn help
+history
+cd /
+ls
+cd srv
+cd svn
+cd repo
+ls
+cd
+ls
+l
+come let's watch the rain, it's falling down;
+exit
+svn list svn://localhost/repo --username gui
+svn list svn://localhost/repo --username gui
+svn status
+saslauthd -v
+apk add --no-cache nss-pam-ldapd openldap-clients
+nslcd
+saslauthd -v
+svn list svn://localhost/repo --username gui
+saslauthd -v
+sasl help
+svn list svn://localhost/repo --username gui
+sl
+ls
+strace -f saslauthd -d -a ldap
+apk add  strace
+strace -f saslauthd -d -a ldap
+cd
+cd .
+cd /
+ls
+cd svn
+cd srv
+cd svn
+ls
+cd repo
+cd
+ls
+cd srv
+cd svn
+cd srv
+cd repo
+ls
+cd /
+cd srv
+cd svn
+cd repo
+ls
+cd conf
+ls
+apk update && apk add cyrus-sasl-ldap
+apk add --no-cache nss-pam-ldapd cyrus-sasl-plain cyrus-sasl-login
+mkdir -p /etc/sasl2
+cat <<EOF > /etc/sasl2/svn.conf
+pwcheck_method: saslauthd
+mech_list: plain login
+EOF
+grep -vE '^\s*(#|$)' /srv/svn/repo/conf/svnserve.conf
+apk add --no-cache nss-pam-ldapd && ls -la /etc/nslcd.conf /etc/sasl2/svn.conf
+find / -path '*sasl2*' -name 'svn.conf' 2>/dev/null -exec sh -c 'echo "== $1"; cat "$1"' _ {} \;
+bora
+cat /etc/conf.d/saslauthd; cat /etc/saslauthd.conf; rc-service saslauthd status
+apk add --no-cache nss-pam-ldapd && ls -la /etc/nslcd.conf /etc/sasl2/svn.conf
+cd
+cd ..
+cd srv
+cd svn
+cd repo
+ls
+cd conf
+ls
+apk add --no-cache openldap-clients && ldapsearch -x -H ldap://10.42.21.1:389 -s base -b "" namingContexts
+cd ..
+ls
+cd etc
+ls
+cat <<EOF > /etc/nslcd.conf
+uid nslcd
+gid nslcd
+uri ldap://10.42.21.1:389/
+base o=maze
+EOF
+chmod 644 /etc/nslcd.conf
+mkdir -p /etc/pam.d
+cat <<EOF > /etc/pam.d/svn
+auth        required      pam_ldap.so
+account     required      pam_ldap.so
+EOF
+cd conf.d
+killall nslcd saslauthd 2>/dev/null
+mkdir -p /run/saslauthd /var/run/nslcd
+chown nslcd:nslcd /var/run/nslcd
+nslcd
+saslauthd -a pam
+ls
+testesaslauthd -u gui -p lilith -s svn
+testsaslauthd -u gui -p lilith -s svn
+ps -ef | grep [s]aslauthd
+ldapsearch -x -H ldap://10.42.21.1:389 -b "o=maze" "(|(uid=gui)(cn=gui))"
+cat /etc/init.d/saslauthd
+cat <<EOF > /etc/nslcd.conf
+uid nslcd
+gid nslcd
+uri ldap://10.42.21.1:389/
+base o=maze
+binddn cn=admin,o=maze
+bindpw SENHA_DO_ADMIN
+EOF
+killall nslcd 2>/dev/null
+nslcd
+testsaslauthd -u gui -p lilith -s svn
+echo 'SASLAUTHD_OPTS="-a ldap -O /etc/saslauthd.conf"' > /etc/conf.d/saslauthd
+rc-service saslauthd stop; pkill saslauthd; rc-service saslauthd start
+cat <<EOF > /etc/nslcd.conf
+uid nslcd
+gid nslcd
+uri ldap://10.42.21.1:389/
+base o=maze
+binddn cn=admin,o=maze
+bindpw COLOCA_AQUI_A_SENHA_REAL
+EOF
+chown root:nslcd /etc/nslcd.conf
+chmod 640 /etc/nslcd.conf
+saslauthd -v
+apk search -v cyrus-sasl; apk search -v pam-ldap; apk search -v nss-pam-ldapd
+ldapsearch -x -H ldap://10.42.21.1:389 -D "cn=admin,o=maze" -w "lilith" -b "o=maze" "(|(uid=gui)(cn=gui))"
+killall nslcd 2>/dev/null
+nslcd
+testsaslauthd -u gui -p lilith -s svn
+cat <<EOF > /etc/nslcd.conf
+uid nslcd
+gid nslcd
+uri ldap://10.42.21.1:389/
+base o=maze
+binddn cn=admin,o=maze
+bindpw lilith
+EOF
+chown root:nslcd /etc/nslcd.conf
+chmod 640 /etc/nslcd.conf
+killall nslcd saslauthd 2>/dev/null
+mkdir -p /run/saslauthd /var/run/nslcd
+chown nslcd:nslcd /var/run/nslcd
+nslcd
+saslauthd -a pam
+testsaslauthd -u gui -p lilith -s svn
+svn info svn://localhost/repo --username gui --password lilith --no-auth-cache
+history
+echo 'SASLAUTHD_OPTS="-a pam"' > /etc/conf.d/saslauthd
+rc-service saslauthd restart; rc-service svnserve restart
+ps -ef | grep [s]aslauthd
+svn list svn://localhost/repo --username gui
+cat /etc/pam.d/svn
+grep '^gui:' /etc/passwd
+pkill saslauthd; rc-service saslauthd start
+rc-update add saslauthd default; rc-update add svnserve default
+svn list svn://localhost/repo --username gui
+cs
+exit
+netstat -tln | grep 3690
+exit
+cd /
+ls
+cd srv
+cd svn
+ls
+cd repo
+svnlook log /srv/sv/repo
+svnlook log /srv/svn/repo
+svnlook tree /srv/svn/repo
+svnlook cat /srv/svn/repo
+svnlook cat /srv/svn/repo teste.txt
+find / -name "*ldap*"
+ls /usr/lib/libldap.so*
+ls /usr/lib/libldap.so*-l
+ls /usr/lib/libldap.so* -l
+find /usr/ -name "*sasl*"
+apk search sasl
+sudo cp -a /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.{la,so*} /usr/lib/
+cp -a /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.la /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.so* /usr/lib/
+apk search sasl
+find /usr/ -name "*sasl*"
+cp -a /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.la /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.so* /usr/lib/sasl2/
+find /usr/ -name "*sasl*"
+cp -a /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.la /tmp/cyrus-sasl-2.1.28/plugins/.libs/libldapdb.so* /usr/lib/sasl2/
+find /usr/ -name "*sasl*"
+cp -a /tmp/cyrus-sasl-2.1.28/plugins/.deps/ldapdb* /usr/lib/sasl2/
+cp -a /tmp/cyrus-sasl-2.1.28/plugins/.libs/*ldapdb* /usr/lib/sasl2/
+cp -a /tmp/cyrus-sasl-2.1.28/plugins/*ldapdb* /usr/lib/sasl2/
+find /usr/ -name "*sasl*"
+rc-service saslauthd restart
+ls
+cd /
+ls
+cd var
+ls
+cd log
+ls
+nano svnserve.log
+nano messages
+nano messages.0
+nano apk.log
+nano svn
+nanbo svnserve.log
+nano svnserve.log
+nano messages
+tail -f 50 /var/log/messages
+rc-service svnserve status
+cat /etc/sasl2/svn.conf
+vi /etc/conf.d/svnserve
+rc-service svnserve status
+cd /
+rc-service svnserve status
+tail -f 50 /var/log/messages
+exit
+cd /
+ls
+apk add nano
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start && rc-update add zabbix-agent2 default
+nano /etc/zabbix/zabbix_agent2.conf
+rc-status
+exit

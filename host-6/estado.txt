@@ -1,0 +1,471 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ nginx                                                             [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 08:04:49 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+ls
+apk update
+apk add nginx
+ls
+nginx -s reload
+ls
+sudo apk add nginx
+nginx
+rc-service nginx start
+rc-service nginx stop
+rc-service nginx start
+cd
+ls
+sudo apk add nginx@nginx
+apk add nginx@nginx
+cd
+ls
+ls -l
+rc-update 
+rc-service nginx start
+killall nginx
+ps aux | grep nginx
+rc-service nginx start
+rc-status --all
+ls
+rc-service nginx stop
+rc-service nginx start
+ls -l
+rc-status --all
+rc-service nginx start
+rc-service nginx stop
+rc-service nginx start
+sudo apk add openssl curl ca-certificates
+apk add openssl curl ca-certificates
+curl -o /tmp/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub
+openssl rsa -pubin -in /tmp/nginx_signing.rsa.pub -text -noout
+mv /tmp/nginx_signing.rsa.pub /etc/apk/keys/
+apk add nginx@nginx
+apk add nginx
+nginx -s signal
+ls
+ls nginx
+cd usr/
+cd /etc/nginx/
+nginx -s signal
+nginx -s 
+nginx
+cd ../
+cd
+cd /etc/nginx/
+cd
+mkdir /www
+ls
+chown -R nginx:www-data /www
+ls
+/ls
+ls /
+mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
+ls /etc/nginx/
+nano /etc/nginx/nginx.conf.orig 
+cat /etc/nginx/nginx.conf.orig 
+cat /etc/nginx/nginx.conf 
+ls /etc/nginx/
+ls /www/
+apk add nano
+nano /etc/nginx/nginx.conf.orig  
+mv /etc/nginx/nginx.conf.orig /etc/nginx/nginx.conf
+nano etc/nginx/nginx.conf
+nano /etc/nginx/nginx.conf
+mkdir -p /etc/nginx/sites.available /etc/nginx/sites.enabled
+nginx -t
+nginx -T
+nginx -t && rc-service nginx reload
+rc-service nginx status
+ps aux | grep nginx 
+rc-service nginx status
+ls /etc/
+ls /etc/nginx/
+ls /etc/nginx/sites.available/
+nano /etc/nginx/sites.available/teste.conf
+ln -s /etc/nginx/sites.available/teste.conf /etc/nginx/sites.enabled/teste.conf
+nginx -t && rc-service nginx reload
+ls /etc/nginx/sites.available/
+ls /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.enabled/teste.conf
+nano /etc/nginx/sites.available/teste.conf
+nano /etc/nginx/sites.enabled/teste.conf
+nginx -t && rc-service nginx reload
+curl http://127.0.0.1
+nano /etc/nginx/sites.enabled/teste.conf
+ls -l /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.available/teste.conf
+nano /etc/nginx/sites.enabled/teste.conf
+ln -sf ../sites.available/teste.conf /etc/nginx/sites.enabled/teste.conf
+ls -l /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.available/teste.conf
+rc-update add nginx default
+nano /etc/nginx/sites.available/default.conf
+exit
+ls
+nano /etc/nginx/sites.available/teste.conf
+ls -l /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.available/teste.conf
+exit
+ls -l /var/www/
+exit
+nano /etc/nginx/sites.available/teste.conf
+nano /etc/nginx/sites.available/php-teste.conf
+ln -s ../sites.available/php-teste.conf /etc/nginx/sites.enabled/php-teste.conf
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/php-teste.conf
+nginx -t && rc-service nginx reload
+curl -I http://10.42.21.7/info.php
+curl -I http://127.0.0.1/info.php
+exit
+ls -l /etc/nginx/sites.enabled/
+nc -zv 10.42.21.7 9000
+exit
+grep -E grep -E '^listen' /etc/php83/php-fpm.d/www.conf
+grep -E '^listen' /etc/php83/php-fpm.d/www.conf
+exit
+apk add zabbix-webif
+ls /usr/share/webapps/zabbix
+ls /etc/nginx/
+nano /etc/nginx/sites.available/zabbix.conf
+ln -s ../sites.available/zabbix.conf /etc/nginx/sites.enabled/zabbix.conf
+ls -l /etc/nginx/sites.enabled/
+nginx -t && rc-service nginx reload
+curl -I http://localhost/
+rm /etc/nginx/sites.enabled/teste.conf 
+rm /etc/nginx/sites.enabled/php-teste.conf 
+ls -l /etc/nginx/sites.enabled/
+nginx -t && rc-service nginx reload
+curl -s http://localhost/setup.php | grep -i zabbix | head
+nano /etc/nginx/sites.available/zabbix.conf
+nginx -t && rc-service nginx reload
+exit
+ls /srv/
+nano /etc/nginx/sites.available/zabbix.conf
+ls /srv/
+exit
+nano /etc/nginx/sites.available/zabbix.conf
+nginx -t
+nginx -s reload
+rc-service status
+rc-status 
+exit
+nano /etc/nginx/sites.available/zabbix.conf
+nginx -t
+nginx -s reload
+exit
+nano /etc/nginx/sites.available/zabbix.conf
+nginx -t
+nginx -s reload
+exit
+nginx -t
+nano /etc/nginx/sites.available/zabbix.conf
+exit
+tail -n 20 /var/log/nginx/error.log
+exit
+rc-status 
+exit
+nano /etc/nginx/sites.available/zabbix.conf
+rc-status 
+nginx -t
+nginx -s reload
+nano /etc/nginx/sites.available/zabbix.conf 
+exit
+exit
+nano /etc/nginx/sites.available/zabbix.conf 
+exit
+exiut
+exit
+nano /etc/nginx/sites.available/zabbix.conf 
+curl -I http://10.42.21.5:3000/login
+nginx -T
+ls -la /etc/nginx/http.d/
+nano /etc/nginx/sites.available/zabbix.conf 
+ls -l /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.available/remine.conf
+cat /etc/nginx/http.d/zabbix.conf
+cat /etc/nginx/sites.available/zabbix.conf
+exit
+nano /etc/nginx/sites.available/redmine.conf
+nginx -T
+nginx -s reload
+nginx -t
+nginx -T 2>&1 | grep -n 'zabbix.conf'
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+ls -l /etc/nginx/sites.enabled/
+exit
+ls -l /etc/nginx/sites.enabled/zabbix.conf
+vi /etc/nginx/sites.available/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf
+nginx -t
+nano /etc/nginx/sites.available/redmine.conf
+exit
+nginx -T 2>&1 | grep 'redmine.conf'
+ls -l /etc/nginx/sites.enabled/redmine.conf
+unlink /etc/nginx/sites.enabled/redmine.conf
+grep -n 'redmine.conf' /etc/nginx/sites.enabled/zabbix.conf
+vi /etc/nginx/sites.enabled/zabbix.conf
+exit
+nginx -t
+nginx -s reload
+exit
+vi /etc/nginx/sites.enabled/zabbix.conf
+nano /etc/nginx/sites.available/redmine.conf
+nginx -t
+nginx -s reload
+nginx /etc/nginx/sites.enabled/zabbix.conf
+nano /etc/nginx/sites.enabled/zabbix.conf
+nginx -t
+nginx -s reload
+nano /etc/nginx/sites.enabled/zabbix.conf
+nano /etc/nginx/sites.available/redmine.conf
+nginx -t
+nginx -s reload
+nano /etc/nginx/sites.available/redmine.conf
+nginx -s reload
+nginx -t
+nginx -s reload
+nano /etc/nginx/sites.available/redmine.conf
+nginx -t
+nginx -s reload
+nano /etc/nginx/sites.available/redmine.conf
+nginx -s reload
+nginx -t
+nano /etc/nginx/sites.enabled/zabbix.conf
+nginx -t
+nano /etc/nginx/sites.available/redmine.conf
+nginx -t
+nginx -s reload
+nano /etc/nginx/sites.available/redmine.conf
+nginx -s reload
+nano /etc/nginx/sites.available/redmine.conf
+nginx -s reload
+ls -l /etc/nginx/sites.enabled/
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+ls -l /etc/nginx/sites.enabled/
+netstat -tlnp
+exit
+/usr/share/webapps/zabbix/test_conf.php
+nano /usr/share/webapps/zabbix/test_conf.php
+nano /etc/nginx/sites.available/zabbix.conf
+exit
+grep -rnE "proxy_pass|server_name|listen|location" /etc/nginx/
+nginx -T 2>/dev/null | grep -E "server_name|listen|proxy_pass|location "
+tail -n 30 /var/log/nginx/error.log /var/log/nginx/access.log 2>/dev/null
+mount | grep -E "9p|virtiofs|nfs|cifs|bind|incus|srv|share|webapps|zabbix"
+find / -name "zabbix.conf.php" -exec ls -la {} + 2>/dev/null
+cat /etc/nginx/sites.enabled/zabbix.conf
+grep -rn "ZBX_SERVER" /etc/zabbix/ /usr/share/webapps/zabbix/ /srv/ 2>/dev/null
+/srv/apps/zabbix/conf/zabbix.conf.php
+nano /srv/apps/zabbix/conf/zabbix.conf.php
+cat /srv/apps/zabbix/conf/zabbix.conf.php
+chown nobody:nobody /srv/apps/zabbix/conf/zabbix.conf.php
+chmod 600 /srv/apps/zabbix/conf/zabbix.conf.php
+rc-service php-fpm83 restart 2>/dev/null || rc-service php-fpm restart 2>/dev/null
+rc-service nginx restart
+chown nobody:nobody /srv/apps/zabbix/conf/zabbix.conf.php
+chmod 600 /srv/apps/zabbix/conf/zabbix.conf.php
+rc-service php-fpm83 restart 2>/dev/null || rc-service php-fpm restart 2>/dev/null
+rc-service nginx restart
+nc -zv 10.42.21.11 10051
+nano /etc/nginx/sites.enabled/redmine.conf:3
+nano /etc/nginx/sites.enabled/redmine.conf 
+cat /etc/nginx/sites.available/redmine.conf 
+nginx -t
+nano /etc/nginx/sites.enabled/redmine.conf 
+nginx -t
+nano /etc/nginx/sites.enabled/zabbix.conf 
+nginx -t
+nano /etc/nginx/sites.available//redmine.conf 
+nginx -t
+rm -f /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available//redmine.conf nginx -t && rc-service nginx reload || rc-service nginx restart
+nginx -t && rc-service nginx reload || rc-service nginx restart
+nano /etc/nginx/sites.enabled/redmine.conf
+nginx -t && rc-service nginx reload || rc-service nginx restart
+nginx -t
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available//redmine.conf
+nginx -t
+nginx -t && rc-service nginx reloal
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/redmine.conf
+nano /etc/nginx/sites.enabled//redmine.conf
+nginx -t
+nginx -t && rc-service nginx reload
+tail -n 20 /var/log/nginx/error.log
+nano /etc/nginx/sites.available/redmine.conf
+nano /etc/nginx/sites.enabled//redmine.conf
+nano /etc/nginx/sites.enabled/redmine.conf
+apk search opencode
+apk search
+apk search opencode
+apk search open
+apk search opencode
+apk search code
+nano /etc/nginx/sites.enabled/zabbix.conf 
+nano /etc/nginx/sites.available/redmine.con
+nano /etc/nginx/sites.enabled/redmine.con
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf 
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.enabled/zabbix.conf 
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.enabled/redmine.conf
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.enabled/redmine.conf
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/zabbix.conf 
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/zabbix.conf 
+nano /etc/nginx/sites.enable/zabbix.conf 
+ls
+exi
+exit
+ls -l /etc/nginx/sites.enabled/
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+rm -rf /etc/nginx/sites.enable/redmine.conf 
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+ls /etc/nginx/sites.enabled/redmine.conf 
+rm /etc/nginx/sites.enable/redmine.conf 
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+rm /etc/nginx/sites.enable/redmine.conf 
+nano /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.enabled/redmine.conf 
+nano /etc/nginx/sites.available/redmine.conf 
+rm -r /etc/nginx/sites.enable/redmine.conf 
+nginx -t && rc-service nginx reload
+rm -r /etc/nginx/sites.enable/redmine.conf 
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+rm -r /etc/nginx/sites.enabled/redmine.conf 
+ln -s ../sites.available/redmine.conf /etc/nginx/sites.enabled/redmine.conf
+ls /etc/nginx/sites.enabled/redmine.conf 
+ls -l /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.available/redmine.conf 
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.available/zabbix.conf 
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/zabbix.conf 
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.available/zabbix.conf 
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/zabbix.conf 
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.available/zabbix.conf 
+grep -rn "listen 80" /etc/nginx/
+grep -rn "include " /etc/nginx/nginx.conf
+nano /etc/nginx/sites.available/zabbix.conf 
+nginx -t && rc-service nginx reload
+ls /etc/nginx/sites.enabled/redmine.conf 
+ls -l /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.enabled/redmine.conf 
+nginx -t && rc-service nginx reload
+ls -la /etc/nginx/sites.enabled/
+nano /etc/nginx/sites.available/zabbix.conf 
+nginx -t && rc-service nginx reload
+rm /etc/nginx/sites.enabled/redmine.conf
+nginx -t && rc-service nginx reload
+nano /etc/nginx/sites.available/zabbix.conf 
+rc-status 
+rc-service nginx status
+ls -la /srv/socks/php-fpm.sock
+rc-service php-fpm status || rc-service php-fpm83 status || rc-service php-fpm82 status
+exit
+tail -n 30 /var/log/nginx/error.log
+ls -la /srv/apps
+ls -la /srv/apps/zabbix
+nano /etc/nginx/sites.available/zabbix.conf 
+exit
+nginx -t && rc-service nginx reload
+exit
+apk add zabbix-agent2
+nanao /etc/zabbix/zabbix_agent2.conf
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start && rc-update add zabbix-agent2 default
+exit
+wget -qO- http://10.42.21.7/
+nano /etc/nginx/http.d/default.conf
+nginx -t
+nano /etc/nginx/http.d/default.conf
+nano /etc/zabbix/zabbix_agent2.conf
+nano /etc/nginx/sites.available/default.conf 
+cd /etc/nginx/
+ls
+rc-service nginx status
+rc-service nginx restart
+cd sites.available/
+ls
+nano /etc/nginx/sites.available/zabbix.conf 
+nano zabbix.conf
+nano /etc/nginx/sites.available/redmine.conf 
+nano /etc/nginx/sites.available/zabbix.conf
+rc-service nginx status
+cp zabbix.conf phpmyadmin
+nginx -t && rc-service nginx reload
+cp zabbix.conf phpmyadmin.conf
+exit
+ls
+del phpmyadmin
+-h
+nano /etc/nginx/http.d/default.conf
+nano phpmyadmin
+nano phpmyadmin.conf
+rm phmyadmin
+rm phpmyadmin
+nano phpmyadmin.conf
+ls
+nano phpmyadmin.conf
+nano zabbix.conf
+cd ..
+cd sites.enabled/
+ls
+ln -s ../sites.available/redmine.conf 
+ls l
+ls -l
+ln -s ../sites.available/phpmyadmin.conf 
+cd ..
+cd sites.available/
+nano phpmyadmin.conf 
+exit
+ls /srv/apps/
+ls /srv/apps/zabbix/
+ls /srv/socks/
+nano phpmyadmin.conf 
+ls /srv/apps/zabbix/
+cd sites.available/
+cd /etc/nginx/sites.enabled/
+lsd
+ls
+cat zabbix.conf 
+nano zabbix.conf 
+nginx -t && rc-service nginx reload
+nano zabbix.conf 
+nginx -t && rc-service nginx reload
+ls /srv/apps/
+cd sites.available/
+nano phpmyadmin.conf 
+cd nginx
+cd 
+ls
+less zabbix.conf
+ls /srv/socks
+exit
+ls -la /srv/socks/php-fpm.sock
+exit
+cd /usr/share/webapps/
+ls /usr/share/webapps/ -l
+ls /usr/share/webapps/phpmyadmin/ -l

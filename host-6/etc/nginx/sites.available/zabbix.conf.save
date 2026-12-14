@@ -1,0 +1,17 @@
+server {
+    listen 80;
+    server_name _;
+    root /srv/apps;
+    index index.php;
+ 
+    location / {
+        try_files $uri $uri/ =404;
+    }
+ 
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass unix:/srv/socks/php-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_read_timeout 300;
+    }
+}

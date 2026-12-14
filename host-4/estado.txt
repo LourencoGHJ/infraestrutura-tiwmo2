@@ -1,0 +1,1807 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ heimdal-kdc                                                       [  started  ]
+ heimdal-kadmind                                                   [  started  ]
+ heimdal-kpasswdd                                                  [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 08:31:08 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+apk update
+apk add krb5 krb5-server krb5-libs
+nano /etc/krb5.conf
+apk add heimdal nano
+apk del krb5 krb5-server krb5-libs krb5-server-ldap krb5-server-openrc
+apk add heimdal nano
+mkdir -p /var/heimdal
+nano /etc/krb5.conf
+nano /var/heimdal/kdc.conf
+kinit admin/admin@MAIEUTICA.COM
+klist
+ps w | grep -E "kdc|kadmind"
+kadmin -l init MAIEUTICA.COM
+nano /var/heimdal/kdc.conf
+kstash --master-key-file=/var/heimdal/secret.conf
+kadmin -l
+rm -f /var/heimdal/kdc.conf
+mkdir -p /var/heimdal
+kstash --key-file=/var/heimdal/secret.conf
+kadmin -l local_init MAIEUTICA.COM
+rm -rf /var/heimdal/*
+rm -f /etc/krb5.conf
+nano /etc/krb5.conf
+kstash --key-file=/var/heimdal/secret.conf
+kadmin -l -d HDB:/var/heimdal/heimdal init ://kerberos.com
+kadmin -l -r TIWMSO2.KERBEROS.COM init TIWMSO2.KERBEROS.COM
+nano /var/heimdal/kdc.conf
+kstash --key-file=/var/heimdal/secret.conf
+kadmin -l -r TIWMSO2.KERBEROS.COM init TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add admin/admin@TIWMSO2.KERBEROS.COM
+/usr/sbin/kdc &
+kinit admin/admin@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM delete admin/admin@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add admin/admin@TIWMSO2.KERBEROS.COM
+pkill -9 kdc
+/usr/sbin/kdc --addresses=10.42.21.4 &
+kinit admin/admin@TIWMSO2.KERBEROS.COM
+nano /etc/hosts
+nano /etc/krb5.conf
+pkill -9 kdc
+/usr/sbin/kdc &
+kinit admin/admin@TIWMSO2.KERBEROS.COM
+klist
+nano /etc/hosts
+nano /etc/krb5.conf  GNU nano 9.2                                  /etc/hosts                                            
+nano /var/heimdal/kdc.conf
+kadmin -l -r ://kerberos.com
+kadmin -l -r TIWMSO2.KERBEROS.COM
+ls -la /var/heimdal/*.keytabls
+rm -f /etc/krb5.keytab
+kadmin -l -r TIWMSO2.KERBEROS.COM
+pkill -9 kadmin
+pkill -9 kdc
+kadmin -l -r TIWMSO2.KERBEROS.COM
+pkill -9 kadmin
+pkill -9 kdc
+rm -f /var/heimdal/*.db-shm /var/heimdal/*.db-wal /var/heimdal/*.lock
+chmod -R 777 /var/heimdal
+kadmin -l -r TIWMSO2.KERBEROS.COM add --random-key --max-ticket-life="1 day" --max-renewable-life="1 week" ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+rm -f /var/heimdal/heimdal.sqlite*
+rm -f /var/heimdal/heimdal*
+kadmin -l -r TIWMSO2.KERBEROS.COM init TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add admin/admin@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add --random-key ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add --random-key cifs/samba.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add --random-key svn/source.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add --random-key HTTP/nginx.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM ext_keytab -k /var/heimdal/ldap.keytab ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM ext_keytab -k /var/heimdal/samba.keytab cifs/samba.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM ext_keytab -k /var/heimdal/svn.keytab svn/source.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM ext_keytab -k /var/heimdal/nginx.keytab HTTP/nginx.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kadmin -l -r TIWMSO2.KERBEROS.COM add --random-key ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+/usr/sbin/kdc &
+ls -la /var/heimdal/*.keytab
+pkill -9 kadmin
+pkill -9 kdc
+apk add nss-pam-ldapd musl-nscd
+nano /etc/pam.d/mysql
+exit
+hostname
+cat /etc/hosts
+cat /etc/krb5.conf
+cat /var/heimdal/kdc.conf
+ls -la /var/heimdal/
+ps | grep '[k]dc'
+klist
+tail -n 40 /var/heimdal/kdc.log
+ls -l /etc/init.d/ | grep -Ei 'kdc|heimdal|kerberos'
+apk info -L heimdal | grep -Ei 'init.d|conf.d|kdc'
+rc-service heimdal-kdc status
+cat /etc/init.d/heimdal-kdc
+ls -l /etc/conf.d/heimdal-kdc
+cat /etc/conf.d/heimdal-kdc
+rc-update show | grep heimdal
+rc-service heimdal-kdc start
+rc-service heimdal-kdc status
+ps | grep '[k]dc'
+tail -n 20 /var/heimdal/kdc.log
+rc-update add heimdal-kdc default
+rc-update show | grep heimdal
+kinit admin/admin@TIWMSO2.KERBEROS.COM
+klist
+kadmin -l -r TIWMSO2.KERBEROS.COM list "*"
+kadmin -l -r TIWMSO2.KERBEROS.COM get ldap/authdb.tiwmso2.kerberos.com
+kadmin -l -r TIWMSO2.KERBEROS.COM get cifs/samba.tiwmso2.kerberos.com
+kadmin -l -r TIWMSO2.KERBEROS.COM get svn/source.tiwmso2.kerberos.com
+kadmin -l -r TIWMSO2.KERBEROS.COM get HTTP/nginx.tiwmso2.kerberos.com
+ktutil list /var/heimdal/ldap.keytab
+chmod 600 /var/heimdal/secret.conf
+chmod 600 /var/heimdal/secret.conf.old
+chmod 600 /var/heimdal/ldap.keytab
+chmod 600 /var/heimdal/samba.keytab
+chmod 600 /var/heimdal/svn.keytab
+chmod 600 /var/heimdal/nginx.keytab
+chmod 600 /var/heimdal/kdc.conf
+ktutil
+read_kt /var/heimdal/ldap.keytab
+list
+ktutil
+list
+-k
+list
+ktutil
+ktutil -k
+ktutil --keytab=/var/heimdal/ldap.keytab list
+ktutil --keytab=/var/heimdal/samba.keytab list
+ktutil --keytab=/var/heimdal/svn.keytab list
+ktutil --keytab=/var/heimdal/nginx.keytab list
+chmod 600 /var/heimdal/secret.conf
+chmod 600 /var/heimdal/secret.conf.old
+chmod 600 /var/heimdal/ldap.keytab
+chmod 600 /var/heimdal/samba.keytab
+chmod 600 /var/heimdal/svn.keytab
+chmod 600 /var/heimdal/nginx.keytab
+chmod 600 /var/heimdal/kdc.conf
+ls -l /var/heimdal/
+chmod 600 /var/heimdal/kdc.log
+chmod 600 /var/heimdal/log
+ls -l /var/heimdal/
+kinit -k -t /var/heimdal/ldap.keytab ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+ls -l /var/heimdal/kdc.log /var/heimdal/log
+chmod 600 /var/heimdal/kdc.log /var/heimdal/log
+ls -l /var/heimdal/kdc.log /var/heimdal/log
+chmod 600 /var/heimdal/kdc.log /var/heimdal/log
+kadmin -l -r TIWMSO2.KERBEROS.COM get ldap/authdb.tiwmso2.kerberos.com
+tail -n 50 /var/heimdal/kdc.log
+date -u
+chmod 700 /var/heimdal
+chmod 600 /var/heimdal/heimdal
+chmod 600 /var/heimdal/secret.conf
+chmod 600 /var/heimdal/secret.conf.old
+chmod 600 /var/heimdal/kdc.conf
+chmod 600 /var/heimdal/kdc.log
+chmod 600 /var/heimdal/log
+chmod 600 /var/heimdal/*.keytab
+ls -ld /var/heimdal
+ls -l /var/heimdal/
+rc-service heimdal-kdc status
+hostname
+date -u
+rc-service heimdal-kdc status
+c-update show | grep heimdal
+rc-update show | grep heimdal
+ps | grep '[k]dc'
+apk info -v heimdal
+netstat -lnutp
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+rc-update show | grep -E 'heimdal|sshd|ntpd|chrony'
+ip addr
+ifconfig -a
+netstat -lnutp
+cat /etc/alpine-release
+sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|permitemptypasswords|maxauthtries|allowtcpforwarding|x11forwarding)'
+apk info | grep -Ei 'heimdal|krb5|openssl'
+kadmin -l -r TIWMSO2.KERBEROS.COM get admin/admin
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+netstat -lnutp
+ip -br addr
+ip route
+iptables -S 2>/dev/null
+ip6tables -S 2>/dev/null
+nft list ruleset 2>/dev/null
+ip addr show
+kdc --help 2>&1 | head -80
+rc-service iptables status 2>&1
+rc-service nftables status 2>&1
+apk info | grep -Ei 'iptables|nftables|firewall|iproute'
+cat /var/heimdal/kdc.conf
+ps -o pid,ppid,user,args -C kdc
+cat /etc/init.d/heimdal-kdc
+grep -R -n -E 'kdc|addresses|heimdal' \
+  /etc/conf.d /etc/init.d 2>/dev/null
+ps | grep '[k]dc'
+ls -la /etc/conf.d/
+kdc --help 2>&1 | grep -E 'addresses|config-file|ports|disable-des'
+rc-service heimdal-kdc status
+kdc --version 2>&1
+apk info -a heimdal
+ls -l /usr/share/man/man8/kdc.8* /usr/share/man/man5/kdc.conf.5* 2>/dev/null
+grep -n -E 'command|command_args|supervisor|start-stop-daemon|KDC' \
+  /etc/init.d/heimdal-kdc /etc/conf.d/* 2>/dev/null
+mkdir -p /root/kerberos-backup
+cp -p /etc/init.d/heimdal-kdc /root/kerberos-backup/
+cp -p /var/heimdal/kdc.conf /root/kerberos-backup/
+cp -p /etc/krb5.conf /root/kerberos-backup/
+ls -l /root/kerberos-backup/
+rc-service heimdal-kdc status
+kdc --help 2>&1 | grep -A2 -B2 addresses
+ip addr show eth0
+ip addr show lo
+cat /etc/hosts
+cat /etc/krb5.conf
+kdc --help 2>&1 | head -20
+rc-service heimdal-kdc status
+apk info -v
+echo "=== KDC ==="
+rc-service heimdal-kdc status
+echo "=== Administração Kerberos ==="
+rc-service heimdal-kadmind status
+echo "=== Alteração de passwords Kerberos ==="
+rc-service heimdal-kpasswdd status
+echo "=== Arranque automático ==="
+rc-update show | grep heimdal
+echo "=== Versão Heimdal ==="
+kdc --version 2>&1
+echo "=== Portas em escuta ==="
+netstat -lnutp 2>&1
+echo "=== /etc/krb5.conf ==="
+cat /etc/krb5.conf
+echo "=== /var/heimdal/kdc.conf ==="
+cat /var/heimdal/kdc.conf
+echo "=== Script de arranque ==="
+cat /etc/init.d/heimdal-kdc
+echo "=== Portas Kerberos ==="
+netstat -lnut
+echo "=== Principals ==="
+kadmin -l -r TIWMSO2.KERBEROS.COM list "*"
+ssh root@10.42.21.1
+echo "=== 1. Resolução do servidor LDAP ==="
+getent hosts authdb.tiwmso2.kerberos.com
+echo
+echo "=== 2. Resolução e endereços locais ==="
+cat /etc/hosts
+echo
+echo "=== 3. Ferramentas disponíveis ==="
+command -v ldapsearch
+command -v nc
+command -v kinit
+command -v klist
+klist
+nc -zvw3 10.42.21.1 389
+rc-service 
+rc-service kerberos
+ls
+echo "=== 1. Testar consulta LDAP anónima ==="
+apk info -e openldap-clients
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -s base -b "" namingContexts
+kinit TIWMSO2.KERBEROS.COM@TIWMSO2.KERBEROS.COM
+75.126.101.252 authdb.tiwmso2.kerberos.com
+echo "=== Cliente LDAP instalado? ==="
+command -v ldapsearch
+echo
+echo "=== Teste LDAP direto ao IP interno ==="
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -s base -b "" namingContexts
+kinit admin@TIWMSO2.KERBEROS.COM
+kinit admin/admin@TIWMSO2.KERBEROS.COM
+klist
+apk add openldap-clients
+command -v ldapsearch
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -s base -b "" namingContexts
+ls
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -b "o=maze" -s one \
+  "(objectClass=*)" dn objectClass
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -b "ou=Users,o=maze" -s sub \
+  "(objectClass=*)" dn objectClass uid cn
+echo "=== 1. Realm configurado ==="
+cat /etc/krb5.conf
+echo
+echo "=== 2. Tickets Kerberos atuais ==="
+klist
+echo
+echo "=== 3. Principais Kerberos existentes ==="
+kadmin -l -r TIWMSO2.KERBEROS.COM list "*"
+ls
+kerberos-backup
+echo "=== 1. Principal do utilizador gui ==="
+kadmin -l -r TIWMSO2.KERBEROS.COM get gui
+echo
+echo "=== 2. Principal do utilizador pedro ==="
+kadmin -l -r TIWMSO2.KERBEROS.COM get pedro
+echo
+echo "=== 3. Keytab LDAP: existência e permissões ==="
+ls -l /var/heimdal/ldap.keytab
+echo
+echo "=== 4. Principais guardados no keytab ==="
+ktutil -k /var/heimdal/ldap.keytab list
+echo "=== 1. Consultar o principal LDAP no KDC ==="
+kadmin -l -r TIWMSO2.KERBEROS.COM \
+  get ldap/authdb.tiwmso2.kerberos.com
+echo
+echo "=== 2. Testar o keytab LDAP ==="
+kinit -V -k \
+  -t /var/heimdal/ldap.keytab \
+  ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kinit -k \
+  -t /var/heimdal/ldap.keytab \
+  ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kinit -k \
+  -t /var/heimdal/ldap.keytab \
+  ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+kinit -k \
+  -t /var/heimdal/ldap.keytab \
+  ldap/authdb.admin/admin@TIWMSO2.KERBEROS.COM
+klist
+echo "=== 1. Versão do Heimdal ==="
+kinit --version
+echo
+echo "=== 2. Principais e encriptações do keytab ==="
+ktutil -k /var/heimdal/ldap.keytab list
+echo
+echo "=== 3. Metadados do principal LDAP ==="
+kadmin -l -r TIWMSO2.KERBEROS.COM \
+  get ldap/authdb.tiwmso2.kerberos.com
+echo
+echo "=== 4. Data e hora ==="
+date -u
+echo "=== 1. Histórico de comandos relevante ==="
+history | grep -E 'ktutil|keytab|ext_keytab|ldap/authdb|ktutil' | tail -40
+echo
+echo "=== 2. Ficheiros de backup relacionados ==="
+find /root/kerberos-backup -maxdepth 1 -type f -printf '%f\n' 2>/dev/null
+echo
+echo "=== 3. Configuração do KDC ==="
+cat /var/heimdal/kdc.conf
+echo "=== 1. Keytabs existentes ==="
+ls -l /var/heimdal/*.keytab
+echo
+echo "=== 2. Principais e KVNO no keytab Samba ==="
+ktutil -k /var/heimdal/samba.keytab list
+echo
+echo "=== 3. Principais e KVNO no keytab SVN ==="
+ktutil -k /var/heimdal/svn.keytab list
+echo
+echo "=== 4. Principais e KVNO no keytab Nginx ==="
+ktutil -k /var/heimdal/nginx.keytab list
+kinit -k \
+  -t /var/heimdal/samba.keytab \
+  cifs/samba.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+klist
+kdestroy
+kinit -k \
+  -t /var/heimdal/svn.keytab \
+  svn/source.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+ls
+klist
+getent hosts authdb.tiwmso2.kerberos.com
+ldapsearch -x \
+  -H ldap://10.42.21.1:389 \
+  -b "o=maze" \
+  "(objectClass=*)" \
+  dn objectClass cn uid ou
+ls system
+klist
+lsit klisy
+lsit klist
+kinit admin
+ldapsearch -x \
+  -H ldap://10.42.21.1:389 \
+  -b "ou=Users,o=maze" \
+  "(objectClass=*)" \
+  dn uid cn objectClass
+ldapsearch -x \
+  -H ldap://10.42.21.1:389 \
+  -b "ou=Groups,o=maze" \
+  "(objectClass=*)" \
+  dn cn objectClass
+ip route
+nc -zvw3 10.42.21.1 389
+ping -c 3 10.42.21.1
+rc-service slapd status
+shh root 10.42.21.1
+ssh root 10.42.21.1
+exit
+LS
+ls
+kerberos-backup
+cd kerberos-backup
+ls
+cd krb5.conf
+nano  krb5.conf
+nano kdc.conf
+exit
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -b "o=maze" "(objectClass=*)" dn objectClass cn uid ou
+ipmaia-tiwm-agrsi-2026-1:~# netstat -lnpt | grep ':389'
+tcp        0      0 0.0.0.0:389             0.0.0.0:*               LISTEN      17907/slapd
+tcp        0      0 :::389                  :::*                    LISTEN      17907/slapd
+ipmaia-tiwm-agrsi-2026-1:~# ldapsearch -x -H ldap://127.0.0.1:389 \
+>   -b "o=maze" -s base "(objectClass=*)" dn
+# extended LDIF
+#
+# LDAPv3
+# base <o=maze> with scope baseObject
+# filter: (objectClass=*)
+# requesting: dn 
+#
+# search result
+search: 2
+result: 50 Insufficient access
+# numResponses: 1
+ipmaia-tiwm-agrsi-2026-1:~# exit
+Connection to 10.42.21.1 closed.
+❯ ssh root@10.42.21.4
+root@10.42.21.4's password: 
+Welcome to Alpine!
+The Alpine Wiki contains a large amount of how-to guides and general
+information about administrating Alpine systems.
+See <https://wiki.alpinelinux.org/>.
+You can setup the system with the command: setup-alpine
+You may change this message by editing /etc/motd.
+ipmaia-tiwm-agrsi-2026-4:~# ldapsearch -x -H ldap://10.42.21.1:389 \
+>   -b "o=maze" "(objectClass=*)" dn objectClass cn uid ou
+# extended LDIF
+#
+# LDAPv3
+# base <o=maze> with scope subtree
+# filter: (objectClass=*)
+# requesting: dn objectClass cn uid ou 
+#
+# search result
+search: 2
+result: 50 Insufficient access
+# numResponses: 1
+ipmaia-tiwm-agrsi-2026-4:~# 
+exit
+ldapsearch -x -H ldap://10.42.21.1:389 \
+  -b "o=maze" "(objectClass=*)" dn objectClass cn uid ou
+sssd-ldap
+svn checkout svn://10.42.21.8/repo teste --username gui
+sssd-krb5
+kinit gui
+kinit admin
+klist
+apk add subversion
+svn checkout svn://10.42.21.8/repo teste --username gui
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+rc-update show | grep heimdal
+cat /etc/krb5.conf
+cat /var/heimdal/kdc.conf
+svn checkout svn://10.42.21.8/repo teste --username aa
+netstat -lnut
+ps | grep -E '[k]dc|[k]admind|[k]passwdd'
+cat /etc/init.d/heimdal-kdc
+ps -o pid,ppid,user,stat,comm,args
+ps
+/usr/sbin/kdc --help
+ls
+-b
+svn checkout svn://10.42.21.8/repo teste --username gui
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+ps | grep '[k]dc'
+kadmin -l -r TIWMSO2.KERBEROS.COM list "*"
+ls -lah /var/heimdal/
+ls -lah /root/kerberos-backup/
+kinit -c FILE:/tmp/krb5cc_test_samba \
+-k -t /var/heimdal/samba.keytab \
+cifs/samba.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+klist -c FILE:/tmp/krb5cc_test_samba
+kinit -c FILE:/tmp/krb5cc_test_svn \
+-k -t /var/heimdal/svn.keytab \
+svn/source.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+klist -c FILE:/tmp/krb5cc_test_svn
+kinit -c FILE:/tmp/krb5cc_test_nginx \
+-k -t /var/heimdal/nginx.keytab \
+HTTP/nginx.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+klist -c FILE:/tmp/krb5cc_test_nginx
+kadmin -l -r TIWMSO2.KERBEROS.COM get ldap/authdb.tiwmso2.kerberos.com
+ktutil -k /var/heimdal/ldap.keytab list
+kinit -c FILE:/tmp/krb5cc_test_ldap \
+-k \
+-t /var/heimdal/ldap.keytab \
+ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+ls -l --full-time /var/heimdal/ldap.keytab
+stat /var/heimdal/ldap.keytab
+grep -iE 'ldap/authdb|ext_keytab' /var/heimdal/kdc.log | tail -30
+kadmin -l help
+kadmin -l help ext_keytab
+kadmin -l -r TIWMSO2.KERBEROS.COM ext_keytab \
+-k /var/heimdal/ldap-new.keytab \
+ldap/authdb.tiwmso2.kerberos.com
+chmod 600 /var/heimdal/ldap-new.keytab
+ktutil -k /var/heimdal/ldap-new.keytab list
+ls -l /var/heimdal/ldap-new.keytab
+kinit -c FILE:/tmp/krb5cc_test_ldap_new \
+-k \
+-t /var/heimdal/ldap-new.keytab \
+ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+klist -c FILE:/tmp/krb5cc_test_ldap_new
+cp -p /var/heimdal/ldap.keytab \
+/var/heimdal/ldap.keytab.old
+cp /var/heimdal/ldap-new.keytab \
+/var/heimdal/ldap.keytab
+chmod 600 /var/heimdal/ldap.keytab
+ls -l /var/heimdal/ldap.keytab*
+kinit -c FILE:/tmp/krb5cc_ldap_final \
+-k \
+-t /var/heimdal/ldap.keytab \
+ldap/authdb.tiwmso2.kerberos.com@TIWMSO2.KERBEROS.COM
+klist -c FILE:/tmp/krb5cc_ldap_final
+grep -nEi 'default_etypes|permitted_enctypes|allow_weak_crypto|default_etypes_des' \
+/etc/krb5.conf /var/heimdal/kdc.conf
+cat /etc/krb5.conf
+cat /var/heimdal/kdc.conf
+kadmin -l -r TIWMSO2.KERBEROS.COM get ldap/authdb.tiwmso2.kerberos.com
+/usr/sbin/kdc --help 2>&1 | head -80
+/usr/sbin/kdc --version
+rc-service heimdal-kdc status
+cat /etc/init.d/heimdal-kdc
+cp -p /etc/init.d/heimdal-kdc \
+/root/kerberos-backup/heimdal-kdc.before-hardening
+ls -l /root/kerberos-backup/heimdal-kdc*
+/usr/sbin/kdc --detach
+/usr/sbin/kdc --disable-des --detach
+/usr/sbin/kdc --detach
+/usr/sbin/kdc --disable-des --detach
+ps | grep '[k]dc'
+rc-service heimdal-kdc status
+netstat -lnut | grep ':88'
+/usr/sbin/kdc --detach
+/usr/sbin/kdc --disable-des --detach
+ps -o pid,ppid,stat,args | grep '[k]dc'
+ps
+for p in 10159 16141 16167 16195 16221 16273 16299; do
+    echo "===== PID $p ====="
+    grep -E '^(Name|Pid|PPid|State):' /proc/$p/status
+    tr '\000' ' ' < /proc/$p/cmdline
+    echo
+done
+cat /etc/init.d/heimdal-kdc
+echo "===== OpenRC state ====="
+rc-status -a | grep -i heimdal
+echo "===== Runtime files ====="
+ls -la /run/openrc /run
+echo "===== PID file ====="
+cat /run/kdc.pid
+echo "===== OpenRC daemon links ====="
+ls -la /run/openrc/daemons/
+echo "===== OpenRC started services ====="
+ls -la /run/openrc/started/heimdal-kdc
+ls -la /run/openrc/daemons/heimdal-kdc/
+cat /run/openrc/daemons/heimdal-kdc/001
+ps -o pid,ppid,stat,args | awk '$1 == 10159 || $2 == 10159'
+kinit -c FILE:/tmp/krb5cc_recovery_test admin/admin
+klist -c FILE:/tmp/krb5cc_recovery_test
+echo "===== SISTEMA ====="
+cat /etc/os-release
+echo
+echo "===== HOSTNAME ====="
+hostname
+echo
+echo "===== VIRTUALIZACAO ====="
+cat /proc/1/cgroup
+echo
+echo "===== PROCESSO PID 1 ====="
+ps -p 1 -o pid,ppid,comm,args
+echo
+echo "===== FERRAMENTAS DISPONIVEIS ====="
+command -v docker
+command -v podman
+command -v lxc-info
+command -v rc-service
+echo
+echo "===== REDE ====="
+ip -br address
+echo "===== IDENTIFICACAO DO AMBIENTE ====="
+echo "--- PID 1 ---"
+ps -o pid,ppid,comm,args
+echo "--- DMI ---"
+for f in /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name; do
+    [ -r "$f" ] && cat "$f"
+done
+echo "--- INDICADORES DE CONTAINER ---"
+for f in /.dockerenv /run/.containerenv; do
+    [ -e "$f" ] && echo "Encontrado: $f"
+done
+echo "--- VIRTUALIZACAO ---"
+command -v systemd-detect-virt >/dev/null 2>&1 && systemd-detect-virt || echo "systemd-detect-virt indisponivel"
+echo "--- INTERFACES DE REDE ---"
+ip addr show
+echo "--- ROTAS ---"
+ip route
+echo "===== MOUNTINFO ====="
+head -n 25 /proc/1/mountinfo
+echo
+echo "===== FILESYSTEMS ====="
+df -h
+echo
+echo "===== MOUNTS IMPORTANTES ====="
+mount | grep -E '/var/heimdal|/etc|/var|overlay|lxc|docker'
+echo
+echo "===== KERNEL ====="
+uname -a
+echo
+echo "===== VIRTUALIZACAO E CONTROLO ====="
+ls -la /dev/virtio-ports 2>/dev/null
+ls -la /run
+/dev/incus
+/dev/.incus-systemd-credentials
+/dev/.incus-mounts
+/jails/containers/ipmaia-tiwm-agrsi-2026-4/rootfs
+echo "===== DIRETORIOS KERBEROS ====="
+ls -lah /var/heimdal
+echo
+echo "===== BASE DE DADOS ====="
+ls -lah /var/heimdal/heimdal
+echo
+echo "===== CONFIGURACOES ====="
+ls -lah /etc/krb5.conf /var/heimdal/kdc.conf
+echo
+echo "===== PERMISSOES ====="
+stat -c '%A %U:%G %n' /var/heimdal
+stat -c '%A %U:%G %n' /var/heimdal/heimdal
+echo
+echo "===== BACKUPS ====="
+ls -lah /root/kerberos-backup 2>/dev/null
+echo "===== FERRAMENTAS SQLITE ====="
+command -v sqlite3
+command -v sqlite3_analyzer
+echo
+echo "===== FERRAMENTAS HEIMDAL ====="
+command -v kadmin
+command -v kdc
+command -v hprop
+command -v hpropd
+echo
+echo "===== PACOTES INSTALADOS ====="
+apk info | grep -Ei 'heimdal|sqlite'
+echo
+echo "===== TIPO DA BASE DE DADOS ====="
+file /var/heimdal/heimdal
+echo
+echo "===== ESTADO DOS SERVICOS ====="
+rc-service heimdal-kdc status
+rc-update show | grep -i heimdal
+echo "===== ASSINATURA DA BASE DE DADOS ====="
+od -An -tc -N16 /var/heimdal/heimdal
+echo
+echo "===== PACOTE SQLITE ====="
+apk policy sqlite
+echo
+echo "===== BIBLIOTECA SQLITE INSTALADA ====="
+apk info -a sqlite-libs
+apk add sqlite
+sqlite3 --version
+sqlite3 -readonly /var/heimdal/heimdal "PRAGMA quick_check;"
+mkdir -p /var/backups/kerberos/database
+chmod 700 /var/backups/kerberos
+chmod 700 /var/backups/kerberos/database
+sqlite3 -readonly /var/heimdal/heimdal \
+  ".backup '/var/backups/kerberos/database/heimdal-2026-11-03.sqlite'"
+echo "===== BACKUP ====="
+ls -lh /var/backups/kerberos/database/
+chmod 600 /var/backups/kerberos/database/heimdal-2026-11-03.sqlite
+echo "===== VALIDACAO DO BACKUP ====="
+sqlite3 -readonly /var/backups/kerberos/database/heimdal-2026-11-03.sqlite \
+  "PRAGMA quick_check;"
+echo
+echo "===== PERMISSOES ====="
+ls -l /var/backups/kerberos/database/heimdal-2026-11-03.sqlite
+echo "===== CONFIGURACAO KERBEROS ====="
+ls -l /etc/krb5.conf
+ls -l /var/heimdal/kdc.conf
+ls -l /var/heimdal/secret.conf
+echo
+echo "===== KEYTABS ====="
+ls -l /var/heimdal/*.keytab
+mkdir -p /var/backups/kerberos/config
+mkdir -p /var/backups/kerberos/keytabsmkdir -p /var/backups/kerberos/config
+mkdir -p /var/backups/kerberos/keytabs
+chmod 700 /var/backups/kerberos/config
+chmod 700 /var/backups/kerberos/keytabs
+cp -p /etc/krb5.conf /var/backups/kerberos/config/
+cp -p /var/heimdal/kdc.conf /var/backups/kerberos/config/
+cp -p /var/heimdal/secret.conf /var/backups/kerberos/config/
+cp -p /var/heimdal/*.keytab /var/backups/kerberos/keytabs/
+if [ -f /var/heimdal/ldap.keytab.old ]; then
+    cp -p /var/heimdal/ldap.keytab.old /var/backups/kerberos/keytabs/
+fi
+chmod 600 /var/backups/kerberos/config/*
+chmod 600 /var/backups/kerberos/keytabs/*
+echo "===== CONFIGURACOES SALVAGUARDADAS ====="
+ls -l /var/backups/kerberos/config/
+echo
+echo "===== KEYTABS SALVAGUARDADOS ====="
+ls -l /var/backups/kerberos/keytabs/
+echo "===== CONFIGURACOES ====="
+sha256sum \
+  /etc/krb5.conf \
+  /var/backups/kerberos/config/krb5.conf \
+  /var/heimdal/kdc.conf \
+  /var/backups/kerberos/config/kdc.conf \
+  /var/heimdal/secret.conf \
+  /var/backups/kerberos/config/secret.conf
+echo
+echo "===== KEYTABS ====="
+for f in /var/heimdal/*.keytab /var/heimdal/ldap.keytab.old; do
+    [ -f "$f" ] || continue
+    sha256sum "$f" "/var/backups/kerberos/keytabs/${f##*/}"
+done
+echo
+echo "===== BASE DE DADOS ====="
+sha256sum \
+  /var/heimdal/heimdal \
+  /var/backups/kerberos/database/heimdal-2026-11-03.sqlite
+94744846434283679c76eefc0967a191a9bf9960b3faaf78c5  /var/heimdal/nginx.keytab
+2a59d5f4b096bb94744846434283679c76eefc0967a191a9bf9960b3faaf78c5  /var/backups/kerberos/keytabs/nginx.keytab
+1f6cfab1253535cd51698c43863212a71cbf43aa88e0f7b1ced0aae8dc99df7b  /var/heimdal/samba.keytab
+1f6cfab1253535cd51698c43863212a71cbf43aa88e0f7b1ced0aae8dc99df7b  /var/backups/kerberos/keytabs/samba.keytab
+17dbba0728231ad4bb19bf35e71842459fc400f556ca142b9249e0761bce2bd8  /var/heimdal/svn.keytab
+17dbba0728231ad4bb19bf35e71842459fc400f556ca142b9249e0761bce2bd8  /var/backups/kerberos/keytabs/svn.keytab
+931f0c84d07daafa840b8c89e0cecf00f5a561381ea5fa24ba6f2086b6aef202  /var/heimdal/ldap.keytab.old
+931f0c84d07daafa840b8c89e0cecf00f5a561381ea5fa24ba6f2086b6aef202  /var/backups/kerberos/keytabs/ldap.keytab.old
+ipmaia-tiwm-agrsi-2026-4:~# 
+ipmaia-tiwm-agrsi-2026-4:~# echo
+ipmaia-tiwm-agrsi-2026-4:~# echo "===== BASE DE DADOS ====="
+===== BASE DE DADOS =====
+ipmaia-tiwm-agrsi-2026-4:~# sha256sum \
+>   /var/heimdal/heimdal \
+>   /var/backups/kerberos/database/heimdal-2026-11-03.sqlite
+b7336a21a089a8a5afe3dfb077e6ab1c759fc2f798ac112423e08e8dbc9c1c9a  /var/heimdal/heimdal
+ccb587934ea50d2b9cba3ab088ca2f74fad757c321db8962f94b9218b472b401  /var/backups/kerberos/database/heimdal-2026-11-03.sqlite
+echo "===== INTEGRIDADE DA BASE DE DADOS ====="
+sqlite3 -readonly /var/backups/kerberos/database/heimdal-2026-11-03.sqlite "PRAGMA quick_check;"
+echo
+echo "===== PERMISSOES DOS BACKUPS ====="
+ls -ld /var/backups/kerberos
+ls -ld /var/backups/kerberos/database
+ls -ld /var/backups/kerberos/config
+ls -ld /var/backups/kerberos/keytabs
+echo "===== PROCESSOS KDC ====="
+ps -o pid,ppid,comm,args | grep '[k]dc'
+echo
+echo "===== SOCKETS KERBEROS ====="
+netstat -lnut | grep -E ':(88|464)[[:space:]]'
+echo
+echo "===== SERVICO OPENRC ====="
+rc-service heimdal-kdc status
+echo "===== PROCESSO KDC 10159 ====="
+grep -E '^(Name|State|Pid|PPid|Uid|Gid|Threads):' /proc/10159/status
+echo
+echo "===== FICHEIRO PID ====="
+if [ -f /run/kdc.pid ]; then
+    cat /run/kdc.pid
+else
+    echo "Não existe /run/kdc.pid"
+fi
+echo
+echo "===== CONFIGURACAO OPENRC ====="
+cat /etc/init.d/heimdal-kdc
+echo
+echo "===== OPCOES DO KDC ====="
+/usr/sbin/kdc --help 2>&1 | head -60
+echo "===== VERSAO DO KDC ====="
+/usr/sbin/kdc --version 2>&1
+echo
+echo "===== OPCOES DO START-STOP-DAEMON ====="
+start-stop-daemon --help 2>&1 | head -80
+echo
+echo "===== PROCESSOS KDC ====="
+ps -o pid,ppid,comm,args | grep '[k]dc'
+echo "===== IDENTIFICACAO DO SISTEMA ====="
+hostname
+cat /etc/os-release
+echo
+echo "===== AMBIENTE DE VIRTUALIZACAO ====="
+ls -la /dev/incus
+echo
+echo "===== ACESSO A FERRAMENTAS INCUS ====="
+command -v incus || echo "Incus não disponível neste ambiente"
+command -v lxc || echo "LXC não disponível neste ambiente"
+echo "===== INTERFACES DE REDE ====="
+ip addr show
+echo
+echo "===== ROTAS ====="
+ip route show
+echo
+echo "===== RESOLUCAO DNS ====="
+cat /etc/resolv.conf
+echo "===== HOSTNAME E RESOLUCAO LOCAL ====="
+hostname -f
+getent hosts "$(hostname)"
+echo
+echo "===== RESOLUCAO DO DOMINIO KERBEROS ====="
+getent hosts tiwmso2.kerberos.com
+echo
+echo "===== RESOLUCAO DOS SERVIDORES ====="
+getent hosts authdb.tiwmso2.kerberos.com
+getent hosts samba.tiwmso2.kerberos.com
+getent hosts source.tiwmso2.kerberos.com
+getent hosts nginx.tiwmso2.kerberos.com
+echo "===== FERRAMENTAS DNS DISPONIVEIS ====="
+command -v nslookup
+command -v dig
+command -v host
+echo
+echo "===== REGISTOS SRV KERBEROS ====="
+nslookup -type=SRV _kerberos._udp.tiwmso2.kerberos.com
+nslookup -type=SRV _kerberos._tcp.tiwmso2.kerberos.com
+nslookup -type=SRV _kerberos-adm._tcp.tiwmso2.kerberos.com
+echo "===== CONFIGURACAO KERBEROS ====="
+cat /etc/krb5.conf
+echo
+echo "===== PORTAS DO KDC ====="
+netstat -lnut | grep -E ':(88|464|749)[[:space:]]'
+echo
+echo "===== CONFIGURACAO DE REDE ====="
+ip route get 10.69.255.254
+ip route get 10.69.33.47
+echo "===== DATA E HORA DO SISTEMA ====="
+date
+date -u
+echo
+echo "===== FUSO HORARIO ====="
+readlink -f /etc/localtime
+echo
+echo "===== SERVICOS DE SINCRONIZACAO ====="
+rc-status -a | grep -Ei 'chrony|ntp|timesync' || true
+echo
+echo "===== PROCESSOS NTP ====="
+ps | grep -E '[c]hronyd|[n]tpd|[o]penntpd'
+echo "===== INFORMACAO DO RELOGIO ====="
+cat /proc/uptime
+cat /proc/driver/rtc 2>/dev/null || echo "RTC não disponibilizado"
+echo
+echo "===== UTILITARIOS DE TEMPO ====="
+command -v chronyc
+command -v ntpq
+command -v ntpdate
+command -v busybox
+echo
+echo "===== CONFIGURACAO DE SERVICOS ====="
+ls -la /etc/init.d/ | grep -Ei 'chrony|ntp|openntpd'
+echo "===== CONFIGURACAO DO SERVICO NTP ====="
+cat /etc/init.d/ntpd
+echo
+echo "===== PACOTES RELACIONADOS COM NTP ====="
+apk info | grep -Ei 'chrony|ntp|openntpd'
+echo
+echo "===== CONFIGURACAO NTP EXISTENTE ====="
+ls -la /etc/ntp.conf /etc/conf.d/ntpd /etc/ntp 2>/dev/null
+echo "===== CONFIGURACAO NTPD ====="
+cat /etc/conf.d/ntpd
+echo
+echo "===== BINARIO NTPD ====="
+/usr/sbin/ntpd --help 2>&1 | head -40
+echo
+echo "===== ESTADO DO SERVICO ====="
+rc-service ntpd status
+echo "===== PROCESSOS PRINCIPAIS KDC ====="
+ps -o pid,ppid,user,stat,etime,args | grep '[k]dc'
+echo
+echo "===== PIDFILE ====="
+cat /run/kdc.pid 2>/dev/null || echo "PIDFILE inexistente"
+echo
+echo "===== ESTADO OPENRC ====="
+rc-service heimdal-kdc status
+echo "===== REGISTOS DO KDC ====="
+tail -80 /var/heimdal/kdc.log
+echo
+echo "===== REGISTOS OPENRC ====="
+grep -Ei 'heimdal-kdc|kdc' /var/log/messages 2>/dev/null | tail -60
+echo
+echo "===== CONFIGURACAO OPENRC ====="
+rc-update show | grep -i heimdal
+echo "===== SOCKETS KERBEROS ====="
+netstat -lnup | grep ':88 '
+echo
+echo "===== PROCESSOS KDC PRINCIPAIS ====="
+for p in 10159 16141 16167 16195 16221 16273 16299; do
+    echo "--- PID $p ---"
+    grep -E '^(Name|State|Pid|PPid):' "/proc/$p/status" 2>/dev/null
+done
+netstat -lnup | grep ':88 '
+echo "===== OPCOES DE ARRANQUE DO KDC ====="
+strings /usr/sbin/kdc | grep -Ei 'worker|master process|daemon-child|detach|SO_REUSEPORT' | head -40
+echo
+echo "===== CONFIGURACAO DO SERVICO ====="
+cat /etc/init.d/heimdal-kdc
+echo "===== PACOTE HEIMDAL ====="
+apk info -W /usr/sbin/kdc
+echo
+echo "===== VERSAO E PACOTES ====="
+apk info | grep -Ei 'heimdal|krb5'
+echo
+echo "===== OPCOES DO START-STOP-DAEMON ====="
+start-stop-daemon --help 2>&1 | head -45
+apk info -L heimdal-openrc | grep -E 'init.d|conf.d|heimdal'
+cat /etc/init.d/heimdal-kdc
+echo "===== KADMIND ====="
+cat /etc/init.d/heimdal-kadmind
+echo
+echo "===== KPASSWDD ====="
+cat /etc/init.d/heimdal-kpasswdd
+echo "===== CONFIGURAÇÕES HEIMDAL ====="
+ls -la /etc/conf.d/heimdal* 2>/dev/null
+echo
+echo "===== ESTADO OPENRC ====="
+rc-update show | grep -E 'heimdal|kadmind|kpasswdd'
+mkdir -p /etc/heimdal/conf.d \
+         /etc/heimdal/keytabs \
+         /var/backups/kerberos/scripts
+chmod 700 /etc/heimdal /etc/heimdal/keytabs
+chmod 700 /var/backups/kerberos/scripts
+ls -ld /etc/heimdal /etc/heimdal/conf.d /etc/heimdal/keytabs /var/backups/kerberos/scripts
+chmod 700 /etc/heimdal/conf.d
+stat -c '%a %U:%G %n' /etc/heimdal /etc/heimdal/conf.d /etc/heimdal/keytabs /var/backups/kerberos/scripts
+/usr/sbin/kadmind --help 2>&1 | head -50
+echo "===== KDC CONFIG ====="
+cat /var/heimdal/kdc.conf
+echo
+echo "===== CONFIGURAÇÃO KRB5 ====="
+cat /etc/krb5.conf
+echo
+echo "===== FICHEIROS HEIMDAL ====="
+find /etc/heimdal /var/heimdal -maxdepth 2 -type f -printf '%m %u:%g %p\n' 2>/dev/null
+apk info -L heimdal | grep -Ei 'kadmind|kdc\.conf|krb5\.conf|example|sample|man/'
+/usr/sbin/kadmind --version
+echo "===== FERRAMENTAS KADMIN ====="
+command -v kadmin
+command -v kadmin.local
+echo
+echo "===== OPÇÕES KADMIN ====="
+kadmin --help 2>&1 | head -45
+echo
+echo "===== OPÇÕES KADMIN LOCAL ====="
+kadmin -l --help 2>&1 | head -45
+echo "===== ACL KADMIND ====="
+ls -la /var/heimdal/kadmind.acl /etc/heimdal/kadmind.acl 2>/dev/null
+echo
+echo "===== FICHEIROS DE CONFIGURAÇÃO ====="
+find /var/heimdal /etc/heimdal -maxdepth 2 -type f 2>/dev/null
+strings /usr/sbin/kadmind | grep -Ei 'kadmind\.acl|acl_file|acl file|default acl|allow.*admin|deny'
+kadmin -l -r TIWMSO2.KERBEROS.COM get admin/admin
+sqlite3 -readonly /var/heimdal/heimdal "PRAGMA quick_check;"
+dmesg | grep -iE 'kadmin|segfault' | tail -10
+echo "===== DEPENDÊNCIAS KADMIN ====="
+ldd /usr/bin/kadmin
+echo
+echo "===== VERSÕES DAS BIBLIOTECAS ====="
+apk info -v | grep -Ei 'heimdal|sqlite|musl'
+apk audit --system
+echo $?
+kadmin -l -r TIWMSO2.KERBEROS.COM get admin/admin
+/usr/bin/kadmin -l -r TIWMSO2.KERBEROS.COM list
+echo "===== DATABASE PERMISSIONS ====="
+stat /var/heimdal/heimdal
+echo
+echo "===== DATABASE FILES ====="
+ls -lah /var/heimdal/
+echo
+echo "===== HEIMDAL ENVIRONMENT ====="
+env | grep -Ei 'KRB|HEIMDAL|HDB'
+stat /var/backups/kerberos/database/heimdal-2026-11-03.sqlite
+echo "===== KDC PROCESSOS ATIVOS ====="
+ps | grep '[k]dc'
+echo
+echo "===== FICHEIROS ABERTOS PELOS PROCESSOS ====="
+for p in $(pgrep -x kdc); do
+    echo "--- PID $p ---"
+    ls -l /proc/$p/fd 2>/dev/null
+done
+echo "===== PROCESSO KDC 10159 ====="
+cat /proc/10159/status | grep -E 'Name|State|Pid|PPid|Uid'
+echo
+echo "===== DESCRITORES ====="
+ls -la /proc/10159/fd
+echo
+echo "===== DIRETÓRIO DE TRABALHO ====="
+readlink /proc/10159/cwd
+ls
+cd -b
+-b
+hostname
+ssh root@10.42.21.1
+echo "===== BASE DE DADOS KERBEROS ====="
+stat /var/heimdal/heimdal
+echo
+echo "===== PROCESSOS KDC ====="
+ps | grep '[k]dc'
+echo "===== FICHEIRO ABERTO PELO KDC ====="
+stat -L /proc/10159/fd/3
+echo
+echo "===== FICHEIRO ATUAL ====="
+stat /var/heimdal/heimdal
+echo
+echo "===== DESCRITOR DO PROCESSO ====="
+cat /proc/10159/fdinfo/3
+echo "===== BASES DE DADOS E BACKUPS ====="
+find /var/heimdal /var/backups /root -type f \
+  \( -name 'heimdal*' -o -name '*.sqlite' -o -name '*.db' -o -name '*.bak' \) \
+  -exec stat -c '%n | %s bytes | %y' {} \; 2>/dev/null
+echo "===== CONFIGURAÇÃO DA BASE DE DADOS ====="
+cat /var/heimdal/kdc.conf
+echo
+echo "===== DIRETÓRIOS KERBEROS ====="
+ls -lah /var/heimdal/
+ls -lah /var/backups/kerberos/database/
+echo
+echo "===== FICHEIROS SQLITE NO SISTEMA ====="
+find / -type f \( -name '*.sqlite' -o -name '*.sqlite3' -o -name '*.db' \) \
+  -size +0c -exec stat -c '%n | %s bytes' {} \; 2>/dev/null
+echo "===== CONFIGURAÇÃO DA BASE DE DADOS ====="
+cat /var/heimdal/kdc.conf
+echo
+echo "===== DIRETÓRIOS KERBEROS ====="
+ls -lah /var/heimdal/
+ls -lah /var/backups/kerberos/database/
+echo
+echo "===== OUTRAS BASES DE DADOS SQLITE ====="
+find / -type f \( -name '*.sqlite' -o -name '*.sqlite3' -o -name '*.db' \) \
+  -size +0c -exec stat -c '%n | %s bytes' {} \; 2>/dev/null
+echo "===== ERROS DA BASE DE DADOS ====="
+grep -inE 'sqlite|database|principal|error|failed|corrupt|unable|cannot' \
+/var/heimdal/kdc.log | tail -n 60
+sudo kadmin -l init TIWMSO2.KERBEROS.COM
+nano  kadmin -l init TIWMSO2.KERBEROS.COM
+echo "===== CHAVE MESTRA ====="
+ls -lah /var/heimdal/heimdal.mkey*
+echo
+echo "===== ESTADO DOS SERVIÇOS ====="
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+echo
+echo "===== SERVIÇOS NO ARRANQUE ====="
+rc-update show
+echo "===== KADMIND ====="
+cat /etc/init.d/heimdal-kadmind
+echo
+echo "===== KPASSWDD ====="
+cat /etc/init.d/heimdal-kpasswdd
+echo
+echo "===== CONFIGURAÇÃO DOS SERVIÇOS ====="
+ls -lah /etc/conf.d/heimdal*
+echo "===== EXECUTÁVEIS ====="
+ls -l /usr/sbin/kadmind /usr/sbin/kpasswdd
+echo
+echo "===== VERSÕES ====="
+apk info -v heimdal heimdal-openrc
+echo
+echo "===== PORTAS DOS SERVIÇOS ====="
+ss -lntup | grep -E ':(749|464|88)\b'
+echo "===== PROCESSOS KERBEROS ====="
+ps | grep -E '[k]admind|[k]passwdd'
+echo
+echo "===== PORTAS TCP/UDP ====="
+netstat -lntup 2>/dev/null | grep -E ':(749|464|88)[[:space:]]'
+echo "===== KADMIND ====="
+/usr/sbin/kadmind --help 2>&1 | head -n 35
+echo
+echo "===== KPASSWDD ====="
+/usr/sbin/kpasswdd --help 2>&1 | head -n 35
+echo "===== CONFIGURAÇÃO KERBEROS ====="
+ls -l /var/heimdal/kdc.conf /var/heimdal/secret.conf
+echo
+echo "===== KEYTABS ====="
+ls -lh /var/heimdal/*.keytab
+echo
+echo "===== FICHEIRO DA CHAVE MESTRA ====="
+ls -lh /var/heimdal/heimdal.mkey*
+echo "===== HISTÓRICO DA CHAVE MESTRA ====="
+grep -inE 'mkey|master key|master-key|create|initialize|database|sqlite' \
+/var/heimdal/log /var/heimdal/kdc.log | tail -n 70
+echo "===== PROCURAR CHAVES MESTRAS ====="
+find / -type f \( \
+  -iname '*mkey*' -o \
+  -iname '*master*key*' -o \
+  -iname '*heimdal*' \
+\) -exec stat -c '%n | %s bytes' {} \; 2>/dev/null
+mkdir -p /root/kerberos-recovery
+chmod 700 /root/kerberos-recovery
+cp -p /var/heimdal/kdc.conf /root/kerberos-recovery/
+cp -p /var/heimdal/secret.conf /root/kerberos-recovery/
+cp -p /var/heimdal/*.keytab /root/kerberos-recovery/
+ls -lah /root/kerberos-recovery/
+echo "===== FERRAMENTAS DE ADMINISTRAÇÃO ====="
+command -v kadmin
+command -v kstash
+command -v kdc
+echo
+echo "===== COMANDOS DE INICIALIZAÇÃO ====="
+kadmin --help 2>&1 | head -n 35
+echo
+echo "===== KSTASH ====="
+kstash --help 2>&1 | head -n 25
+grep -RniE 'kstash|master.?key|database.*sqlite|kadmin.*init' \
+  /usr/share/doc/heimdal* /usr/share/man 2>/dev/null | head -n 60
+grep -RniE 'kstash|master.?key|database.*sqlite|kadmin.*init' \
+  /usr/share/doc/heimdal* /usr/share/man 2>/dev/null | head -n 60
+kadmin -l --help
+apk info -L heimdal | grep -Ei 'man/|doc/|example|sample|kadmin|kstash|kdc'
+strings /usr/bin/kadmin | grep -Ei 'init|create|database|stash|master.key|master key' | sort -u
+kadmin -l help
+kstash --help
+for bin in "$(command -v kstash)" "$(command -v kdc)"; do
+    echo "===== $bin ====="
+    ls -l "$bin"
+    strings "$bin" | grep -Ei 'm-key|mkey|master.?key|key.?file|heimdal\.mkey|stash' | sort -u | head -n 60
+done
+echo "===== KERBEROS ====="
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+echo "===== PORTAS ====="
+netstat -lntup 2>/dev/null | grep -E ':(88|464|749)\b'
+sudo apt update
+sudo apt install krb5-kdc krb5-admin-server krb5-user
+sudo nano /etc/hosts
+sudo apt update && sudo apt install krb5-kdc krb5-admin-server krb5-config -y
+nano  apt update && sudo apt install krb5-kdc krb5-admin-server krb5-config -y
+echo "===== IDENTIFICAÇÃO DO SERVIDOR ====="
+hostname
+cat /etc/alpine-release
+echo "===== SERVIÇOS INSTALADOS ====="
+apk info | grep -Ei 'heimdal|openldap|samba|subversion|nginx'
+echo "===== ESTADO DOS SERVIÇOS KERBEROS ====="
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+echo "===== ESTRUTURA KERBEROS ====="
+ls -lah /var/heimdal/
+echo "===== CONFIGURAÇÃO ====="
+ls -lah /etc/krb5.conf /var/heimdal/kdc.conf
+echo "===== BACKUPS ====="
+ls -lah /root/kerberos-recovery/
+ls -lah /var/backups/kerberos/database/ 2>/dev/null
+find /root /home /var/backups /opt /srv /mnt \
+  -type f \( -name '*.sqlite' -o -name '*.sqlite3' -o -name '*.db' -o -name 'heimdal' \) \
+  -size +0c -exec ls -lh {} \; 2>/dev/null
+cat /var/heimdal/kdc.conf
+kstash --random-key
+ls -lh /var/heimdal/m-key
+cp -p /var/heimdal/m-key /root/kerberos-recovery/m-key
+ls -l /root/kerberos-recovery/m-key
+echo "===== PROCESSOS KDC ====="
+ps | grep '[k]dc'
+echo "===== BASE DE DADOS ====="
+stat /var/heimdal/heimdal
+echo "===== CHAVE-MESTRA ====="
+stat /var/heimdal/m-key
+ps -o pid,ppid,stat,comm | grep '[k]dc'
+echo "===== LISTENERS KERBEROS ====="
+netstat -lntup 2>/dev/null | grep -E ':(88|464|749)\b'
+echo "===== SERVIÇO OPENRC ====="
+rc-service heimdal-kdc status
+echo "===== CONFIGURAÇÃO OPENRC ====="
+cat /etc/init.d/heimdal-kdc
+echo "===== START-STOP-DAEMON ====="
+start-stop-daemon --help
+echo "===== PID FILES ====="
+ls -lah /run/*kdc* /var/run/*kdc* 2>/dev/null
+echo "===== PROCESSO PRINCIPAL ====="
+cat /proc/10159/status | head -n 12
+echo "===== DESCRITORES DO PROCESSO ====="
+ls -l /proc/10159/fd
+echo "===== PID REGISTADO ====="
+cat /run/kdc.pid
+echo "===== DATA DO PID FILE ====="
+stat /run/kdc.pid
+echo "===== PROCESSOS PRINCIPAIS ====="
+for p in 10159 16141 16167 16195 16221 16273 16299; do
+    echo "--- PID $p ---"
+    tr '\0' ' ' < /proc/$p/cmdline
+    echo
+done
+start-stop-daemon --stop --test --verbose \
+  --exec /usr/sbin/kdc
+echo "===== SCRIPT KDC ====="
+cat /etc/init.d/heimdal-kdc
+echo "===== CONFIGURAÇÃO OPENRC ====="
+rc-update show | grep heimdal
+cp -p /etc/init.d/heimdal-kdc \
+  /root/kerberos-recovery/heimdal-kdc.original
+ls -l /root/kerberos-recovery/heimdal-kdc.original
+echo "===== OPÇÕES DO KDC ====="
+kdc --help 2>&1 | head -n 45
+echo "===== SUPERVISOR OPENRC ====="
+command -v supervise-daemon
+echo "===== VERSÃO OPENRC ====="
+openrc --version
+supervise-daemon --help
+RC_SVCNAME=heimdal-kdc supervise-daemon --help
+RC_SVCNAME=heimdal-kdc supervise-daemon heimdal-kdc --help
+grep -RniE 'supervise-daemon|supervisor|respawn' \
+  /etc/rc.conf /etc/rc.conf.d /etc/init.d 2>/dev/null | head -n 50
+echo "===== CONFIGURAÇÃO DO KDC ====="
+cat /var/heimdal/kdc.conf
+echo "===== CHAVE-MESTRA ====="
+ls -l /var/heimdal/m-key
+echo "===== CÓPIA DE SEGURANÇA ====="
+ls -lh /root/kerberos-recovery/
+rc-service heimdal-kdc stop
+klist
+echo "===== PROCESSOS KDC ====="
+ps | grep '[k]dc'
+echo "===== PORTAS KERBEROS ====="
+netstat -lntup 2>/dev/null | grep -E ':(88|464|749)\b'
+echo "===== ESTADO OPENRC ====="
+rc-service heimdal-kdc status
+kadmin -l -k /var/heimdal/m-key init TIWMSO2.KERBEROS.COM
+echo "===== BASE DE DADOS ====="
+ls -lah /var/heimdal/heimdal
+file /var/heimdal/heimdal
+echo "===== BIBLIOTECAS ====="
+ldd /usr/bin/kadmin
+echo "===== PACOTES HEIMDAL ====="
+apk info -v | grep -E 'heimdal|sqlite'
+echo "===== SQLITE DATABASE ====="
+sqlite3 -readonly /var/heimdal/heimdal \
+  "PRAGMA database_list; SELECT name, type FROM sqlite_master;"
+echo "===== DATABASE HEADER ====="
+od -An -tx1 -N32 /var/heimdal/heimdal
+echo "===== CONFIGURAÇÃO HEIMDAL ====="
+ls -lah /var/heimdal/secret.conf /var/heimdal/m-key
+kadmin -l
+init TIWMSO2.KERBEROS.COM
+mv /var/heimdal/heimdal \
+   /root/kerberos-recovery/heimdal.empty
+ls -lh /root/kerberos-recovery/heimdal.empty
+echo "===== KDC.CONF ====="
+cat /var/heimdal/kdc.conf
+echo "===== KRb5.CONF ====="
+cat /etc/krb5.conf
+echo "===== ESTADO DOS FICHEIROS ====="
+ls -lah /var/heimdal/
+cp -a /var/heimdal/kdc.conf \
+  /root/kerberos-recovery/kdc.conf.before-domain-change
+cp -a /etc/krb5.conf \
+  /root/kerberos-recovery/krb5.conf.before-domain-change
+echo "===== BACKUPS ====="
+ls -lh /root/kerberos-recovery/*before-domain-change
+cat > /var/heimdal/kdc.conf <<'EOF'
+[kdc]
+    database = {
+        dbname = sqlite:/var/heimdal/heimdal
+        realm = TIWMO2.COM
+    }
+[logging]
+    kdc = FILE:/var/heimdal/kdc.log
+EOF
+cat > /etc/krb5.conf <<'EOF'
+[libdefaults]
+    default_realm = TIWMO2.COM
+    dns_lookup_realm = false
+    dns_lookup_kdc = false
+    rdns = false
+    ticket_lifetime = 24h
+    renew_lifetime = 7d
+    forwardable = true
+[realms]
+    TIWMO2.COM = {
+        kdc = 10.42.21.4
+        admin_server = 10.42.21.4
+    }
+[domain_realm]
+    .tiwmo2.com = TIWMO2.COM
+    tiwmo2.com = TIWMO2.COM
+EOF
+echo "===== KDC ====="
+cat /var/heimdal/kdc.conf
+echo "===== KERBEROS ====="
+cat /etc/krb5.conf
+echo "===== VERSÃO KADMIN ====="
+kadmin --version 2>&1
+echo "===== VERSÃO KDC ====="
+/usr/sbin/kdc --version 2>&1
+echo "===== SQLITE ====="
+sqlite3 --version
+echo "===== BINÁRIOS ====="
+apk info -W /usr/bin/kadmin
+apk info -W /usr/sbin/kdc
+echo "===== MÓDULOS HDB ====="
+find /usr/lib /usr/libexec -type f \
+  \( -iname '*hdb*' -o -iname '*sqlite*' -o -iname '*lmdb*' \) \
+  2>/dev/null
+echo "===== PACOTES RELACIONADOS ====="
+apk search -v 'heimdal*'
+apk search -v '*lmdb*'
+apk search -v '*db*'
+echo "===== CONFIGURAÇÃO HEIMDAL ====="
+env | grep -E 'KRB5|HEIMDAL|HDB'
+echo "===== BIBLIOTECAS HDB ====="
+find /usr/lib -maxdepth 3 -type f \
+  \( -name 'libhdb*' -o -name '*heimdal*' \)
+echo "===== CONFIGURAÇÃO DO PACOTE ====="
+apk info -a heimdal
+echo "===== KADMIN HELP ====="
+kadmin --help
+echo "===== KADMIN LOCAL ====="
+kadmin -l --help
+kadmin -l -v
+cat /var/heimdal/kdc.conf
+ls -lah /var/heimdal/
+echo "===== CONFIGURAÇÃO DA CHAVE ====="
+grep -nE '^[[:space:]]*(database|dbname|mkey_file|key_file|realm)[[:space:]]*=' /var/heimdal/secret.conf /var/heimdal/kdc.conf
+sed -E 's/(password|secret|key)[[:space:]]*=[[:space:]]*.*/\1 = [REDACTED]/I' /var/heimdal/secret.conf
+file /var/heimdal/secret.conf /var/heimdal/m-key /var/heimdal/heimdal
+for f in /var/heimdal/secret.conf /var/heimdal/m-key /var/heimdal/heimdal; do
+    if [ -f "$f" ]; then
+        echo "EXISTE: $f"
+        stat -c 'Tamanho: %s bytes | Permissões: %a | Proprietário: %U:%G' "$f"
+        od -An -tx1 -N16 "$f"
+    else
+        echo "NÃO EXISTE: $f"
+    fi
+done
+kstash --help
+kstash --version
+kadmin  --version
+**find / -name "*krb5-server-ldap*" 2>/dev/null**
+grep -rnw / -e "krb5-server-ldap" 2>/dev/null
+ldd /usr/lib/libhdb.so.9.2.0
+sqlite3 --version
+sqlite3 /var/heimdal/heimdal "PRAGMA integrity_check;"
+sqlite3 -readonly /var/heimdal/heimdal "SELECT name, type FROM sqlite_master ORDER BY type, name;"
+kadmin -l -r TIWMO2.COM -c /var/heimdal/kdc.conf -v
+kadmin -l -r TIWMO2.COM -c /var/heimdal/kdc.conf -v list
+grep -iE 'error|fail|sqlite|database|hdb|segmentation|kadmin' /var/heimdal/kdc.log | tail -40
+apt-get install sqlite3
+sqlite3 /var/heimdal/heimdal "PRAGMA integrity_check;"
+kadmin -l list '*'
+sqlite3 /var/heimdal/heimdal ".tables"
+echo "===== CONFIGURAÇÃO ATUAL ====="
+grep -nE 'database|dbname|mkey_file|acl_file|realm' /var/heimdal/kdc.conf
+echo "===== CONFIGURAÇÃO ORIGINAL ====="
+grep -nE 'database|dbname|mkey_file|acl_file|realm' /root/kerberos-recovery/kdc.conf
+grep -RniE 'mkey_file|acl_file|dbname|database|sqlite' \
+/etc/heimdal /etc/krb5.conf /var/heimdal \
+/usr/share/doc/heimdal 2>/dev/null | head -80
+find /root/kerberos-recovery /etc /var/heimdal \
+-type f \( -name 'kdc.conf*' -o -name 'heimdal.mkey*' -o -name 'kadmind.acl*' \) \
+-print 2>/dev/null
+nano kdc.conf
+nano /var/heimdal/kdc.conf
+systemctl stop heimdal-kdc kadmind
+systemctl disable heimdal-kdc kadmind
+find /root/kerberos-recovery /etc /var/heimdal \
+-type f \( -name 'kdc.conf*' -o -name 'heimdal.mkey*' -o -name 'kadmind.acl*' \) \
+-print 2>/dev/null
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+echo "===== KDC.CONF ATUAL ====="
+cat /var/heimdal/kdc.conf
+echo "===== BACKUPS ====="
+ls -lah /root/kerberos-recovery/
+echo "===== SERVIÇOS ====="
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+rc-service heimdal-kpasswdd status
+cat /var/heimdal/kdc.conf
+cat /etc/krb5.conf
+apk info -L heimdal | grep -E '/(kadmin|kdc|kadmind|kstash|hprop|kinit)$'
+rm -f /var/heimdal/heimdal
+rm -f /var/heimdal/heimdal.mkey
+/usr/sbin/kstash --master-key-file=sqlite:/var/heimdal/heimdal.mkey
+/usr/bin/kadmin -l init TIWMO2.COM
+/usr/bin/kadmin -l add admin/admin
+rc-service heimdal-kdc start
+rc-service heimdal-kadmind start
+rc-update add heimdal-kdc default
+rc-update add heimdal-kadmind default
+kadmin -l list '*'
+kinit admin/admin@TIWMO2.COM
+klist
+kadmin -l add --random-key cifs/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com@TIWMO2.COM
+kadmin -l ext -k /etc/samba/samba.keytab cifs/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com@TIWMO2.COM
+kadmin -l ext -k /etc/samba/samba.keytab host/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com@TIWMO2.COM
+kadmin -l add --random-key ldap/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com@TIWMO2.COM
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+ss -tulpn | grep -E ':(88|464|749)\b'
+kadmin -l list '*'
+netstat -tulpn | grep -E ':(88|464|749)'
+# Criar a pasta do Samba se não existir e exportar a chave cifs
+mkdir -p /etc/samba
+/usr/bin/kadmin -l ext -k /etc/samba/samba.keytab cifs/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com@TIWMO2.COM
+kinit admin/admin@TIWMO2.COM
+rc-status -a
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+ss -lntup | grep -E ':88|:749'
+klist
+kadmin -l list '*'
+kinit admin/admin@TIWMO2.COM
+ls -lah /var/heimdal/
+umask 077
+mkdir -p /root/backups
+tar -czpf /root/backups/kerberos-backup-$(date +%Y%m%d-%H%M%S).tar.gz \
+-C / \
+var/heimdal \
+etc/krb5.conf
+ls -lh /root/backups/
+tar -tzf /root/backups/kerberos-backup-*.tar.gz | head -40
+gzip -t /root/backups/kerberos-backup-20261107-223141.tar.gz && echo "BACKUP INTEGRITY: OK"
+sha256sum /root/backups/kerberos-backup-20261107-223141.tar.gz
+exit
+kinit gui@TIWMO2.COM
+klist
+kadmin -l get gui@TIWMO2.COM
+kadmin -l add gui@TIWMO2.COM
+kinit gui@TIWMO2.COM
+klist
+kinit gui@TIWMO2.COM
+kdestroy
+kinit gui@TIWMO2.COM
+klist
+cat > /usr/local/bin/kerberos-status <<'EOF'
+#!/bin/sh
+echo "======================================"
+echo "       FORGE - KERBEROS STATUS"
+echo "======================================"
+if klist -s 2>/dev/null; then
+    PRINCIPAL=$(klist 2>/dev/null | awk '/Principal:/ {print $2}')
+    echo "[AUTHENTICATED] $PRINCIPAL"
+    echo "[STATUS] KERBEROS TICKET VALID"
+else
+    echo "[NOT AUTHENTICATED]"
+    echo "[STATUS] NO VALID TICKET"
+fi
+echo "======================================"
+EOF
+chmod 700 /usr/local/bin/kerberos-status
+kerberos-status
+echo '
+/usr/local/bin/kerberos-status
+' >> /root/.profile
+kinit gui@TIWMO2.COM
+kerberos-status
+cat /usr/local/bin/kerberos-status
+cat > /usr/local/bin/kerberos-status <<'EOF'
+#!/bin/sh
+if klist -s 2>/dev/null; then
+    echo "Kerberos: ATIVO"
+    klist 2>/dev/null | awk '
+        /Principal:/ {print "Utilizador: " $2}
+        /krbtgt\// {print "Ticket: Válido"}
+        /krbtgt\// {print "Expiração: " $3, $4, $5, $6}
+    '
+else
+    echo "Kerberos: INATIVO"
+    echo "Utilizador: Nenhum"
+    echo "Ticket: Não encontrado"
+fi
+EOF
+chmod 700 /usr/local/bin/kerberos-status
+kerberos-status
+exit
+kadmin -l list '*ldap*'
+ls -l /var/heimdal/*ldap*
+for f in /var/heimdal/ldap.keytab /var/heimdal/ldap-new.keytab /var/heimdal/ldap.keytab.old; do
+    echo "===== $f ====="
+    klist -k "$f"
+done
+command -v ktutil
+ktutil
+ktutil -k /var/heimdal/ldap.keytab list
+ktutil -k /var/heimdal/ldap-new.keytab list
+ktutil -k /var/heimdal/ldap.keytab.old list
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+kadmin -l list '*ldap*'
+ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com
+kadmin -l add --random-key ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ktutil
+ktutil --help
+apk info -a heimdal
+man ktutil
+ktutil --version
+ktutil --verbose
+kadmin -l help
+kadmin -l ext_keytab --keytab=/var/heimdal/ldap-forge.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ls -l /var/heimdal/ldap-forge.keytab
+ktutil -k /var/heimdal/ldap-forge.keytab list
+command -v scp
+scp /var/heimdal/ldap-forge.keytab root@10.42.21.1:/root/ldap-forge.keytab
+ssh root@10.42.21.1
+kadmin -l list '*'
+ktutil -k /var/heimdal/ldap-forge.keytab list
+exit
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+kadmin -l list '*'
+list ´*´
+klist
+command -v scp
+kinit gui@TIWMO2.COM
+addprinc pedrosilva@TIWM02.COM
+kadmin -l
+ssh root@10.42.21.1
+ssh root@10.42.21.4
+kadmin -l
+kinit pedromora@TIWMO2.COM
+testparm -s --parameter-name='passdb backend'
+exit
+get pedromora@TIWMO2.COM
+kadmin -l
+slapcat -n 1 -a '(uid=pedromora)' | grep -E '^(dn:|objectClass:|uid:|uidNumber:|gidNumber:|homeDirectory:)'
+exit
+kadmin -l list '*'
+kadmin -l
+exit
+kadmin -l
+ls -l /etc/krb5.keytab
+klist -k /etc/krb5.keytab
+ktutil -k /etc/krb5.keytab list
+nc -zv 10.42.21.2 22
+kadmin.local -q "addprinc -randkey cifs/://tiwmo2.com@TIWMO2.COM"
+kadmin.local -q "ktadd -k /tmp/samba.keytab cifs/://tiwmo2.com@TIWMO2.COM"
+scp /tmp/samba.keytab root@10.42.21.2:/etc/krb5.keytab
+exit
+ktutil
+exit
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+klist -k /etc/openldap/ldap.keytab
+ktutil -k /etc/openldap/ldap.keytab list
+ls -l /etc/openldap/ldap.keytab
+ssh root@10.42.21.1
+exit
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ssh root@10.42.21.1
+kadmin -l
+ls -l /etc/krb5.keytab
+ktutil -k /etc/krb5.keytab list
+nc -zvw3 10.42.21.2 22
+scp /etc/krb5.keytab root@10.42.21.2:/root/samba-cifs.keytab
+exit
+ssh root@10.42.21.4
+ssh root@10.42.21.1
+kadmin -l get pedromora@TIWMO2.COM
+kinit pedromora@TIWMO2.COM
+shh
+getent passwd pedromora
+exit
+rc-service krb5kdc status
+rc-service kadmind status
+rc-service krb5kdc start
+kinit nome_do_utilizador
+kinit Gui
+ls -l /etc/init.d/*krb* /etc/init.d/*heimdal* /etc/init.d/*kadm* 2>/dev/null
+apk update
+apk add krb5-server krb5
+cat /etc/hosts
+nano /etc/krb5.conf
+kinit Gui
+kinit gui@TIWMO2.COM
+kinit
+echo "*/admin@IPMAIA.LOCAL *" > /var/lib/krb5kdc/kadm5.acl
+kdb5_util create -s -r IPMAIA.LOCAL
+rc-service krb5kdc start
+rc-service kadmind start
+rc-update add krb5kdc default
+rc-update add kadmind default
+rc-service heimdal-kdc status
+rc-service heimdal-kadmind status
+cat /etc/krb5.conf
+kadmin -l list "*"
+ktutil list
+kinit pedrosilva
+klist
+exit
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "dc=tiwmo2,dc=com"
+smbclient //://tiwmo2.com -k -c "ls"
+kadmin -l ext_keytab -k /tmp/ldap.keytab ldap/://tiwmo2.com
+kadmin -l ext_keytab -k /tmp/samba.keytab cifs/://tiwmo2.com
+scp /tmp/ldap.keytab root@IP_DO_LDAP:/etc/openldap/ldap.keytab
+scp /tmp/samba.keytab root@IP_DO_SAMBA:/etc/krb5.keytab
+kadmin -l ext_keytab -k /tmp/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+kadmin -l ext_keytab -k /tmp/samba.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+scp /tmp/ldap.keytab root@ipmaia-tiwm-agrsi-2026-1.tiwmo2.com:/etc/openldap/ldap.keytab
+scp /tmp/samba.keytab root@ipmaia-tiwm-agrsi-2026-2.tiwmo2.com:/etc/krb5.keytab
+rm -f /tmp/ldap.keytab /tmp/samba.keytab
+nc -zvw3 10.42.21.1 389
+ldapsearch -x -LLL -H ldap://10.42.21.1 -b "o=maze" -s base "(objectClass=*)" dn
+ping -c 1 10.42.21.1
+ping -c 1 10.42.21.2
+cat <<EOF >> /etc/hosts
+10.42.21.1  ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ipmaia-tiwm-agrsi-2026-1
+10.42.21.2  ipmaia-tiwm-agrsi-2026-2.tiwmo2.com ipmaia-tiwm-agrsi-2026-2
+10.42.21.4  ipmaia-tiwm-agrsi-2026-4.tiwmo2.com ipmaia-tiwm-agrsi-2026-4
+EOF
+kadmin -l ext_keytab -k /tmp/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+kadmin -l ext_keytab -k /tmp/samba.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+scp /tmp/ldap.keytab root@ipmaia-tiwm-agrsi-2026-1.tiwmo2.com:/etc/openldap/ldap.keytab
+kadmin -l ext_keytab -k /tmp/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+kadmin -l ext_keytab -k /tmp/samba.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+scp /tmp/ldap.keytab root@ipmaia-tiwm-agrsi-2026-1.tiwmo2.com:/etc/openldap/ldap.keytab
+scp /etc/hosts root@ipmaia-tiwm-agrsi-2026-1.tiwmo2.com:/etc/hosts
+scp /tmp/samba.keytab root@ipmaia-tiwm-agrsi-2026-2.tiwmo2.com:/etc/krb5.keytab
+ssh root@10.42.21.1
+status
+service status
+exit
+kinit gui@TIWMO2.COM
+exit
+klist
+nano /tmp/krb5
+rc-service krb5kdc start
+rc-service status
+rc-service 
+exit
+ rc-status
+ls /rc
+exit
+rc-status
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start
+rc-update add zabbix-agent2 default
+exit
+kdc --builtin-hdb
+rc-status -a
+kadmin -l list-principals
+kadmin -l help
+kadmin -l list '*'
+grep -RniE 'Kerberos: INATIVO|Ticket: Não encontrado' /etc/profile /etc/profile.d /root/.profile /root/.bashrc /etc/motd 2>/dev/null
+exit
+grep -RniE 'Kerberos: INATIVO|Ticket: Não encontrado' /etc/profile /etc/profile.d /root/.profile /root/.bashrc /etc/motd 2>/dev/null
+grep -nEi 'PrintMotd|PrintLastLog|ForceCommand|Banner' /etc/ssh/sshd_config
+grep -RniE 'Kerberos:|Utilizador:|Ticket:' /etc/ssh /etc/init.d /etc/local.d /root 2>/dev/null
+sed -n '1448,1468p' /root/.ash_history
+cat /usr/local/bin/kerberos-status
+cat > /usr/local/bin/kerberos-status <<'EOF'
+#!/bin/sh
+echo "========================================"
+echo "       PROJECT FORGE - KERBEROS"
+echo "========================================"
+for service in heimdal-kdc heimdal-kadmind; do
+    if rc-service "$service" status >/dev/null 2>&1; then
+        printf "%-20s ATIVO\n" "$service"
+    else
+        printf "%-20s INATIVO\n" "$service"
+    fi
+done
+echo "----------------------------------------"
+if klist -s 2>/dev/null; then
+    echo "Ticket:              VALIDO"
+    klist 2>/dev/null | awk '
+        /Default principal:/ {
+            print "Utilizador:          " $3
+        }
+        /krbtgt\// {
+            print "TGT:                 ENCONTRADO"
+            print "Inicio:              " $1, $2
+            print "Expiracao:           " $3, $4
+            print "Servico:             " $5
+        }
+    '
+else
+    echo "Ticket:              NAO ENCONTRADO"
+    echo "Utilizador:          Nenhum"
+fi
+echo "========================================"
+EOF
+exit
+kerberos-status services
+ls /etc/init.d/ | grep -Ei 'kerberos|heimdal|kdc|kadm|krb'
+status-services
+status
+klist
+kerberos-status services
+ls /etc/init.d/ | grep -Ei 'kerberos|heimdal|kdc|kadm|krb'
+rc-service heimdal-kpasswdd status
+rc-service
+rc-update show | grep heimdal
+rc-update add heimdal-kpasswdd default
+rc-service heimdal-kpasswdd start
+rc-status -a | grep heimdal
+cat > /usr/local/bin/kerberos-status <<'EOF'
+#!/bin/sh
+services="heimdal-kdc heimdal-kadmind heimdal-kpasswdd"
+for service in $services; do
+    if rc-service "$service" status >/dev/null 2>&1; then
+        state="STARTED"
+    else
+        state="STOPPED"
+    fi
+    printf "%-19s %s\n" "$service" "$state"
+done
+if [ "$1" != "services" ]; then
+    if klist -s 2>/dev/null; then
+        klist 2>/dev/null | awk '
+            /Default principal:/ {print "User                " $3}
+            /krbtgt\// {print "Ticket              VALID"}
+        '
+    else
+        printf "%-19s %s\n" "User" "NONE"
+        printf "%-19s %s\n" "Ticket" "NONE"
+    fi
+fi
+EOF
+chmod 700 /usr/local/bin/kerberos-status
+kerberos-status
+kerberos-status services
+kerberos-status
+exit
+hostname
+cat /etc/krb5.conf
+kadmin -l get gui
+kadmin -l get pedromora
+kadmin -l get cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+exit
+kadmin -l ext_keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+kadmin -l help
+kadmin -l help ext_keytab
+kadmin -l ext_keytab -k /tmp/cifs-test.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+klist -e -k /tmp/cifs-test.keytab
+ktutil -k /tmp/cifs-test.keytab list
+sha256sum /tmp/cifs-test.keytab
+sha256sum /etc/krb5.keytab
+exit
+kadmin -l get gui
+kinit gui@TIWMO2.COM
+klist
+kadmin -l get cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+exit
+hostname
+ip -br addr
+rc-service heimdal-kdc status
+ps -o pid,ppid,stat,args | grep '[k]dc'
+cat /etc/krb5.conf
+cat /var/heimdal/kdc.conf
+kadmin -l -r TIWMO2.COM list "*"
+kadmin -l -r TIWMO2.COM get gui
+kadmin -l -r TIWMO2.COM get ldap/authdb.tiwmso2.kerberos.com
+kinit gui
+klist
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+kinit gui
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+exit
+ssh root@10.42.21.4
+kadmin -l
+cat /etc/krb5.conf
+ls -la /var/lib/heimdal /etc/heimdal 2>/dev/null
+kadmin -l
+cat /etc/krb5.conf
+ls -la
+var/lib/heimdal
+ls -la /etc/heimdal/conf.d /var/heimdal /var/db/heimdal 2>/dev/null
+cat /etc/heimdal/conf.d/* 2>/dev/null
+ps aux | grep heimdal
+ktutil -k /var/heimdal/samba.keytab list
+ktutil -k /var/heimdal/ldap.keytab list
+cat /var/heimdal/kdc.conf
+scp /var/heimdal/samba.keytab root@10.42.21.2:/etc/krb5.keytab
+kadmin -c /var/heimdal/kdc.conf -l
+scp /tmp/samba.keytab root@10.42.21.2:/etc/krb5.keytab
+rc-service heimdal-kdc restart
+rc-service heimdal-kadmind restart
+file /var/heimdal/heimdal 2>/dev/null || head -c 50 /var/heimdal/heimdal | cat -v
+cat /var/heimdal/kdc.log | tail -n 15
+kadmin -c /var/heimdal/kdc.conf -l list "*"
+ktutil -k /tmp/samba.keytab list
+ktutil -k /tmp/ldap.keytab list
+scp /tmp/ldap.keytab root@10.42.21.1:/etc/openldap/ldap.keytab
+cat /etc/samba/smb.conf
+cat /etc/openldap/ldap.conf 2>/dev/null
+kinit -kt /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM && klist
+rc-update add heimdal-kdc default
+rc-update add heimdal-kadmind default
+rc-update add heimdal-kpasswdd default
+date
+cat /etc/krb5.conf
+sed -i 's/10.42.21.4/https://tiwmo2.com' /etc/krb5.conf
+KDC="$(hostname).tiwmo2.com"
+sed -i "s/10.42.21.4/${KDC}/g" /etc/krb5.conf
+cat /etc/krb5.conf
+scp /etc/krb5.conf root@10.42.21.1:/etc/krb5.conf
+scp /etc/krb5.conf root@10.42.21.2:/etc/krb5.conf

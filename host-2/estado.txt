@@ -1,0 +1,1310 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ nscd                                                              [  started  ]
+ nslcd                                                             [  started  ]
+ samba                                                             [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 08:42:58 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+sudo apt update
+apt update
+sudo apt install samba smbclient
+~$ sudo apt update
+apt-get install samba smbclient swat samba-doc
+sudo apt update
+sudo apt install samba
+apk update
+apk add samba
+mkdir /media/storage
+chmod 0777 /media/storage
+vi/etc/samba/smb.conf
+vi /etc/samba/smb.conf
+route -n
+ping 10.42.0.10
+apk update
+apk add samba
+mkdir -p /svr/samba/share
+mkdir -p /media/storage/geral
+mkdir -p /media/storage/privado
+chmod -R 0777 /media/storage
+ls /media/storage
+vi /etc/samba/smb.conf
+ls /media/storage
+vi /etc/samba/smb.conf
+smbd --daemon
+ps aux | grep smbd
+ls /media/storage
+adduser -D pedro
+smbpasswd -a pedro
+adduser -D weslley
+smbpasswd -a weslley
+vi /etc/samba/smb.conf
+ls /media/storage
+ls /media/storage/privado
+smbcontrol all reload-config
+ls /media/storage/privado
+ls /media/storage
+net use * /delete /yes
+ls /media/storage
+apk add linux-pam
+lbb /bin/login
+apk add shadow-login
+vi /etc/samba/smb.conf
+vi /etc/pam.d/login
+mkdir -p /etc/pam.d
+vi /etc/pam.d/login
+ls
+ls /media/storage
+apk samba-winbind pam_winbind krb5-libs
+apk add samba-winbind pam_winbind krb5-libs
+apk samba-winbind pam_winbind krb5-libs
+apk add samba-winbind pam_winbind krb5-libs
+apk add samba-winbind pam-winbind krb5-libs
+vi /etc/samba/smb.conf
+apk add nsd
+/etc/nsd/nsd.conf
+vi /etc/nsd/nsd.conf
+mkdir -p /etc/nsd
+/etc/nsd/nsd.conf
+vi /etc/nsd/nsd.conf
+/etc/nsd/nsd.conf
+vi /etc/nsd/nsd.conf
+mkdir -p /etc/alpinelinux.org
+vi /etc/alpinelinux.org
+ /etc/alpinelinux.org.zone
+vi /etc/alpinelinux.org.conf
+echo "=== SISTEMA ==="
+cat /etc/alpine-release
+uname -a
+echo "=== HOSTNAME ==="
+hostname -f 2>/dev/null || hostname
+echo "=== PACOTES RELEVANTES ==="
+apk info | grep -Ei 'samba|winbind|openldap|krb5|heimdal|pam|nsd|bind'
+echo "=== SERVIÇOS OPENRC ==="
+rc-status -a
+echo "=== PROCESSOS SAMBA ==="
+ps aux | grep -E '[s]mbd|[n]mbd|[w]inbindd|[n]sdc'
+cat /etc/samba/smb.conf
+testparm -s
+idmap config * : backend = tdb
+echo "=== UTILIZADORES UNIX ==="
+getent passwd weslley
+getent passwd pedro
+echo "=== CONTAS SAMBA ==="
+pdbedit -L
+echo "=== BACKEND E CONFIGURAÇÃO ==="
+smbd -b | grep -Ei 'CONFIGFILE|PRIVATE_DIR|STATEDIR|LOCKDIR'
+idmap config * : backend = tdb
+pdbedit -L -v pedro
+idmap config * : backend = tdb
+testparm -s --parameter-name="passdb backend"
+ls -lah /var/lib/samba/private/passdb.tdb
+df -h /var/lib/samba
+command -v tdbbackup
+apk info -e samba-common-tools
+apk info -L samba-common-tools | grep -E '/(tdbbackup|tdbtool)$'
+apk search -v '*tdb*'
+apk info -e tdb
+apk info -L tdb
+apk policy tdb
+apk fetch -o /tmp tdb && tar -tzf /tmp/tdb-1.4.15-r1.apk
+apk add tdb
+tdbbackup --help
+tdbbackup -r -s .forge-backup-20261114 /var/lib/samba/private/passdb.tdb
+ls -lah /var/lib/samba/private/passdb.tdb*
+tdbbackup -v /var/lib/samba/private/passdb.tdb.forge-backup-20261114
+tdbdump /var/lib/samba/private/passdb.tdb.forge-backup-20261114 | grep -E 'USER_|INFO/'
+cp -p /etc/samba/smb.conf /root/smb.conf.forge-backup-20261114
+cmp -s /etc/samba/smb.conf /root/smb.conf.forge-backup-20261114 && echo "CONFIG BACKUP: OK" || echo "CONFIG BACKUP: DIVERGENTE"
+smbd -b | grep -i LDAP
+find /etc/openldap /usr/share -iname '*samba*.ldif' -o -iname '*samba*.schema' 2>/dev/null
+exit
+testparm -s --parameter-name="server role" && testparm -s --parameter-name="passdb backend"
+smbd -b | grep -E 'HAVE_LDAP|pdb_ldapsam_init|HAVE_KERBEROS|HAVE_GSSAPI'
+pdbedit -L
+testparm -s --parameter-name="workgroup"
+testparm -s --parameter-name="netbios name"
+cat /etc/krb5.conf
+nc -zv 10.42.21.4 88
+ls -l /etc/krb5.conf*
+cp -p /etc/krb5.conf /etc/krb5.conf.forge-backup
+ls -l /etc/krb5.conf*
+cat > /etc/krb5.conf <<'EOF'
+[libdefaults]
+    default_realm = TIWMO2.COM
+    dns_lookup_realm = false
+    dns_lookup_kdc = false
+    rdns = false
+    ticket_lifetime = 24h
+    renew_lifetime = 7d
+    forwardable = true
+[realms]
+    TIWMO2.COM = {
+        kdc = 10.42.21.4
+        admin_server = 10.42.21.4
+    }
+[domain_realm]
+    .tiwmo2.com = TIWMO2.COM
+    tiwmo2.com = TIWMO2.COM
+EOF
+cat /etc/krb5.conf
+kinit gui@TIWMO2.COM
+apk info | grep -E 'krb5|heimdal'
+apk search -x krb5
+apk info -L krb5
+apk info -e krb5 && apk info -e krb5-libs
+command -v kinit; command -v klist; command -v kadmin
+apk add krb5
+command -v kinit; command -v klist; command -v kadmin
+kinit gui@TIWMO2.COM
+klist
+nc -zv 10.42.21.1 389
+ldapsearch -x -H ldap://10.42.21.1 -b "" -s base namingContexts
+apk search -x openldap-clients
+apk add openldap-clients
+ldapsearch -x -H ldap://10.42.21.1 -b "" -s base namingContexts
+ldapsearch -x -H ldap://10.42.21.1 -b "o=maze" -s base
+ldapwhoami -x -H ldap://127.0.0.1
+exit
+klist
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+apk info | grep -E 'sasl|heimdal|krb5'
+apk search cyrus-sasl
+apk add cyrus-sasl-gssapiv2
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+cat /etc/hosts
+hostname -f
+exit
+hostname
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+cat /etc/hosts
+echo '10.42.21.1 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ipmaia-tiwm-agrsi-2026-1' >> /etc/hosts
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "o=maze" -s base dn objectClass
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "" -s base namingContexts
+ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config -s sub '(olcDatabase=*)' olcDatabase olcSuffix olcRootDN
+-H ldapi:///
+exit
+getent group 100
+getent passwd pedro weslley
+getent group 1000 1001
+ls -ldn /media/storage/geral /media/storage/privado
+getfacl -p /media/storage/geral /media/storage/privado
+testparm -s --parameter-name='passdb backend' && testparm -s --parameter-name='security' && testparm -s --parameter-name='server role'
+find /usr/lib /usr/libexec -type f -name 'pdb_*.so' 2>/dev/null
+smbd -b | grep -E 'MODULESDIR|PRIVATE_DIR|CONFIGFILE'
+find /usr/lib/samba -type f | grep -E '/pdb_|passdb'
+apk info -W /usr/sbin/smbd
+apk info -L samba-server | grep -Ei 'pdb|ldap|modules|samba/'
+nm -D /usr/sbin/smbd 2>/dev/null | grep -i 'pdb_ldapsam'
+command -v nm; command -v readelf; file /usr/sbin/smbd
+strings /usr/sbin/smbd | grep -i -E 'ldapsam|pdb_ldapsam'
+apk info | grep '^samba'
+apk info -L samba-server-libs
+grep -R -a -l 'pdb_ldapsam' /usr/lib/samba /usr/lib 2>/dev/null
+apk info -W /usr/lib/samba/pdb/ldapsam.s
+apk info -W /usr/lib/samba/pdb/ldapsam.so
+ldd /usr/lib/samba/pdb/ldapsam.so
+ls -l /usr/lib/samba/pdb/ldapsam.so
+smbd -b | grep -E 'MODULESDIR|PRIVATE_DIR'
+smbd -b | grep -i 'MODULE'
+smbd --help
+testparm --help
+testparm -s /etc/samba/smb.conf
+testparm --parameter-name="passdb backend" -s /etc/samba/smb.conf
+testparm --parameter-name="ldap admin dn" -s /etc/samba/smb.conf
+testparm --show-all-parameters | grep -E '^(passdb backend|ldap admin dn|ldap suffix|ldap user suffix|ldap group suffix|ldap machine suffix|ldap ssl|ldap passwd sync)'
+7
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -E '^dn: cn=\{[0-9]+\}(core|cosine|nis|inetorgperson|samba)\.ldif$'
+exit
+ping 10.42.21.4
+ping -c 4 10.42.21.4
+nc -zv 10.42.21.4 88
+rc-service slapd * status: started
+pedromora@TIWM.COM
+karmin -l
+kinit pedromora@TIWMO2.COM
+testparm -s --parameter-name='passdb backend'
+testparm --show-all-parameters 2>/dev/null | grep -E '^[[:space:]]*(passdb backend|ldap admin dn|ldap suffix|ldap user suffix|ldap group suffix|ldap ssl|kerberos method|realm|security)[[:space:]]'
+grep -inE '^\s*(workgroup|security|realm|passdb backend|ldap admin dn|ldap suffix|ldap user suffix|ldap group suffix|kerberos method)\s*=' /etc/samba/smb.conf
+cat /etc/samba/smb.conf
+ls -lh /root/smb.conf.forge-backup-20261114 /var/lib/samba/private/passdb.tdb.forge-backup-20261114
+ldapwhoami -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock
+kanil -l
+rc-services ´*´
+exit
+testparm -s
+klist
+hostname -r
+hostname -f
+sudo systemctl status smbd nmbd
+systemctl list-units --type=service --state=running | grep -E "smb|nmb|winbind"
+sudo systemctl status samba-ad-dc
+ps aux | grep -E "smbd|nmbd|winbind"
+hostname -f
+etc/samba/smb.conf
+cat etc/samba/smb.conf
+cd etc/samba/
+getent hosts ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+vi /etc/samba/smb.conf
+samba*
+getent hosts ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+ping -c 4 10.42.21.4
+cat /etc/hosts
+echo '10.42.21.2 ipmaia-tiwm-agrsi-2026-2.tiwmo2.com ipmaia-tiwm-agrsi-2026-2' >> /etc/hosts
+getent hosts ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+cat /etc/hosts
+cat /etc/host
+cat /etc/hosts
+vi /etc/hosts
+exit
+cat /etc/hosts
+ping -c 4 tiwm02.com
+getent hosts ipmaia-tiwm-agrsi-2026-4.tiwmo2.com
+ping -c 4 ipmaia-tiwm-agrsi-2026-4
+exit 
+chmod 600 /etc/krb5.keytab
+useradd -m pedromora 2>/dev/null || true
+systemctl restart smbd nmbd
+smbclient //://tiwmo2.com -k
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+smbclient //://tiwmo2.com --use-kerberos=required
+exit
+vi /etc/nsd/nsd.conf
+nsd-checkconf /etc/nsd/nsd.conf
+rc-service samba status
+rc-update add samba
+rc-service samba start
+rc-service smbd status
+rc-service samba start
+rc-update add samba default
+smbclient -L //://tiwmo2.com --use-kerberos=required
+rc-update show -v | grep -i samba
+vi /etc/nsd/nsd.conf
+ps aux | grep -E '[s]mbd|[n]mbd|[w]inbindd'
+ss -lntp | grep -E ':(139|445)\b'
+nc -zv 127.0.0.1 445
+smbclient -L localhost -U pedro
+pdbedit -L
+pdbedit -x -u pedro
+vi /etc/samba/smb.conf
+pdbedit -L
+pdbedit -x -u weslley
+pdbedit -L
+exit
+klist
+klist
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+klist
+env | grep -E '^(KRB5|SASL|LDAP)'
+ls -l /tmp/krb5cc_0
+kgetcred ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+smbclient -k //servidor/partilha
+kinit -R
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+apk info -e cyrus-sasl-gssapiv2
+ldd /usr/lib/sasl2/libgssapiv2.so
+nsd-checkconf /etc/nsd/nsd.conf
+ldapsearch -VV
+vi /etc/nsd/nsd.conf
+find /usr/lib/sasl2 -maxdepth 1 -type f -name '*gssapi*' -ls
+find /usr/lib/sasl2 -maxdepth 1 -name '*gssapi*' -print
+saslpluginviewer -c
+ls -la /usr/lib/sasl2/
+gss-client --help
+gss-client -d ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ldap teste
+nc -zv 10.42.21.1 389
+LDAPNOINIT=1 ldapwhoami -d 1 -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+gss-client -d -port 389 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ldap teste
+ẽxit
+exit
+smbclient -L localhost -N
+testparm -s
+grep -nE '^[[:space:]]*(realm|workgroup|valid users|server role|passdb backend)' /etc/samba/smb.conf
+cp -p /etc/samba/smb.conf /root/smb.conf.forge-backup-20261118 && ls -l /root/smb.conf.forge-backup-20261118
+sed -i \
+  -e 's/^realm =TIWM02\.com$/realm = TIWMO2.COM/' \
+  -e 's/^[[:space:]]*workgroup = TIWM02$/   workgroup = TIWMO2/' \
+  /etc/samba/smb.conf
+grep -nE '^[[:space:]]*(realm|workgroup)' /etc/samba/smb.conf
+testparm -s
+testparm -sv 2>/dev/null | grep -iE '^[[:space:]]*(security|passdb backend|kerberos method|dedicated keytab file|realm|server role|workgroup)[[:space:]]*='
+smbd -V && test -f /usr/lib/samba/pdb/ldapsam.so && echo "Módulo ldapsam disponível" || echo "Módulo ldapsam indisponível"
+ldapsearch -x -H ldap://10.42.21.1:389 -b "o=maze" -s base dn
+Ṽ
+klist
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+KRB5CCNAME=FILE:/tmp/krb5cc_0 kvno ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+KRB5CCNAME=FILE:/tmp/krb5cc_0 klist -e
+ldapwhoami -VV
+ls -l /usr/lib/sasl2/
+ldd /usr/lib/sasl2/libgssapiv2.so.3.0.0
+apk info -e cyrus-sasl-gssapiv2
+klist -l
+gss-client -d -port 389 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ldap teste
+kadmin -l get ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ssh root@10.42.21.4
+samba --version
+apk info | grep -i samba
+smbd --version
+rc-status
+ps aux | grep -E '[s]mbd|[n]mbd|[w]inbindd'
+cat /etc/samba/smb.conf
+testparm -s
+hostname
+cat /etc/nsswitch.conf
+apk info | grep -Ei 'ldap|nss|pam|krb|heimdal|sasl|winbind'
+cat /etc/krb5.conf
+getent hosts ipmaia-tiwm-agrsi-2026-2.tiwmo2.com
+nc -zvw3 10.42.21.4 88
+kinit pedromora@TIWMO2.COM
+klist
+ls -l /etc/krb5.keytab
+ls -ld /etc
+kadmin -l
+ssh root@10.42.21.4
+vi /etc/nsd/nsd.conf
+ls -l /root/samba-cifs.keytab
+kinit pedromora@TIWMO2.COM
+ktutil -k /root/samba-cifs.keytab list
+ktutil --help
+ktutil -h
+install -o root -g root -m 600 /root/samba-cifs.keytab /etc/krb5.keytab
+kinit -k -t /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+klist
+kvno cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+smbd -b | grep -i KRB5
+env | grep -E '^(KRB5|KRB5_KTNAME)='
+testparm -sv 2>/dev/null | grep -Ei 'kerberos|keytab|security|realm|dedicated keytab'
+kinit -k -t /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+klist
+command -v smbclient
+smbclient -L localhost --use-kerberos=required --no-pass
+smbclient -d 5 -L localhost --use-kerberos=required --no-pass 2>&1 | grep -Ei 'gssapi|gss-krb5|mechanism|spnego|kerberos|error|failed'
+smbclient -L ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required --no-pass
+kinit pedromora@TIWMO2.COM
+klist
+smbclient -L ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required --no-pass
+kvno cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+klist
+ldd /usr/bin/smbclient | grep -Ei 'gssapi|krb5|heimdal|not found'
+apk info -e heimdal-libs krb5-libs samba-client
+apk info -a heimdal-libs krb5-libs
+ldd /usr/lib/samba/libgssapi-private-samba.so
+smbclient --version
+testparm -sv 2>/dev/null | grep -Ei 'kerberos method|dedicated keytab file|security|realm'
+testparm -sv 2>/dev/null | grep -Ei 'passdb backend|server role|map to guest|obey pam restrictions'
+pdbedit -L | cut -d: -f1
+vi /etc/nsd/nsd.conf
+getent passwd pedromora
+grep -RniE 'ldap|winbind|sss|nslcd|libnss' /etc/samba /etc/nsswitch.conf /etc/nslcd.conf 2>/dev/null
+rc-status -a
+apk search -v '*nss*ldap*' '*nslcd*' '*sssd*' '*winbind*'
+apk info -a nss-pam-ldapd
+apk search -v 'musl-nscd' 'nss-*' '*musl*'
+apk info -a musl-nscd
+apk info -a samba-libnss-winbind
+apk info -a samba-winbind
+apk info -e samba-winbind samba-libnss-winbind
+winbindd --version
+grep -nEi 'winbind|idmap|ldap|security|workgroup|realm|server role' /etc/samba/smb.conf
+rc-service winbind status
+find /etc/init.d -maxdepth 1 -type f -iname '*winbind*' -print
+apk info -L samba-winbind
+apk info -L samba-server-openrc
+cat /etc/init.d/samba
+cat /etc/conf.d/samba
+daemon_list="smbd nmbd"
+rc-service samba.winbindd status
+daemon_list="smbd nmbd"
+rc-update show -v
+rc-service samba status
+rc-service winbind status
+pgrep -a winbindd
+testparm -sv 2>/dev/null | grep -Ei 'winbind|idmap config|ldap suffix|ldap server'
+cat /etc/alpine-release
+ldd /usr/bin/getent
+apk info -a musl
+apk info -e libwbclient samba-libnss-winbind
+rc-status
+rc-server
+samba-version
+samba: version
+apk info -L libwbclient
+ls -l /usr/lib/samba/idmap/ldap.so
+winbindd --help
+grep -nEi 'passdb backend|ldap|idmap|winbind|security|server role' /etc/samba/smb.conf
+ldapsearch -x -LLL -H ldap://10.42.21.1 -b "ou=Users,o=maze" "(uid=pedromora)" dn uid uidNumber gidNumber homeDirectory loginShell
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "ou=Users,o=maze" "(objectClass=*)" dn uid
+exit
+apk add samba-winbind pam-winbind krb5-libs
+getent passwd pedromora
+apk info -e nss-pam-ldapd samba-libnss-winbind samba-winbind
+nc -zvw3 10.42.21.1 389
+ldapsearch -x -LLL -H ldap://10.42.21.1 -D "cn=admin,o=maze" -W -b "uid=pedromora,ou=Users,o=maze" -s base "(objectClass=posixAccount)" uid uidNumber gidNumber homeDirectory
+ls -l /lib/libnss* /usr/lib/libnss* 2>/dev/null
+apk search -v 'nss-pam-ldapd' 'samba-libnss-winbind' 'musl-nscd'
+apk info -a nss-pam-ldapd
+apk add nss-pam-ldapd
+ls -l /etc/nslcd.conf /etc/nsswitch.conf /etc/init.d/nslcd
+grep -nEv '^[[:space:]]*(#|$)' /etc/nslcd.conf
+grep -nEi '^[[:space:]]*(binddn|bindpw|sasl|ssl|tls|map|filter|scope|base)' /etc/nslcd.conf
+cp -p /etc/nslcd.conf /etc/nslcd.conf.backup
+cat > /etc/nslcd.conf <<'EOF'
+uid nslcd
+gid nslcd
+uri ldap://10.42.21.1/
+base o=maze
+base passwd ou=Users,o=maze
+base group ou=Groups,o=maze
+scope sub
+EOF
+cat /etc/nslcd.conf
+rc-status
+grep '^nslcd:' /etc/passwd
+rc-service nslcd start
+getent passwd pedromora
+systemctl status winbind
+wbinfo -t
+rc-service nslcd status
+logread | grep -i nslcd | tail -20
+getent passwd pedromora
+apk info -L nss-pam-ldapd | grep -E 'libnss|nslcd'
+cat /etc/nsswitch.conf
+getent.ldap passwd pedromora
+ls -l /usr/bin/getent* /usr/sbin/getent* /usr/libexec/getent* 2>/dev/null
+vi /etc/nsd/nsd.conf
+/usr/bin/getent.ldap passwd pedromora
+ls -l /usr/share/nslcd-utils/getent.py; command -v python3
+python3 --version
+apk info -L nss-pam-ldapd | grep -E 'getent|libnss|nslcd'
+head -n 1 /usr/bin/getent.ldap
+vi /etc/nsd/nsd.conf
+nsd-checkconf /etc/nsd/nsd.conf
+vi /etc/nsd/nsd.conf
+nsd-checkconf /etc/nsd/nsd.conf
+vi /etc/nsd/nsd.conf
+ls -l /usr/bin/python*
+nsd-checkconf /etc/nsd/nsd.conf
+nsdc rebuild
+rc-service nsd start
+rc-update add nsd
+vi /etc/nsd/nsd.conf
+nsd-checkconf /etc/nsd/nsd.conf
+rc-service nsd start
+rc-update add nsd
+vi /etc/samba/smb.conf
+vi /etc/krb5.conf
+apk search opencode
+vi /etc/nsd/nsd.conf
+klist
+rd 
+exit
+add samba-winbind samba-winbind-clients netcat-openbsd
+apk samba-winbind samba-winbind-clients netcat-openbsd
+apk  add samba-winbind samba-winbind-clients netcat-openbsd
+nc -zv -w 3 10.42.21.4 88
+nc -zv -w 3 10.42.21.4 389
+nc -zv -w 3 10.42.21.4 445
+nc -zv -w 3 10.42.21.1 389
+kinit teste@TIWMO2.COM
+kinit teste@TIWM02.COM
+apk add nss-pam-ldapd
+vi /etc/nslcd.conf
+chmod 600 /etc/krb5.keytab
+ktutil list
+vi /etc/nsswitch.conf
+grep -iE "realm|security|kerberos|dedicated keytab" /etc/samba/smb.conf
+ktutil -k /etc/krb5.keytab list
+rc-service nslcd start
+rc-update add  nslcd default
+klist -k /etc/krb5.keytab
+cat /etc/krb5.conf
+grep -vE '^#|^;|^$' /etc/samba/smb.conf
+getnet passwd
+getent passwd
+ktutil -k /etc/krb5.keytab list
+getent group
+id gui
+id pedromora
+cp /etc/samba/smb.conf /etc/samba/smb.conf.bak
+sed -i '/realm = ://tiwmo2.com \   kerberos method = dedicated keytab\n   dedicated keytab file = /etc/krb5.keytab' /etc/samba/smb.conf
+sed -i 's/://tiwm.com' /etc/samba/smb.conf
+testparm -s
+rc-service samba restart
+kinit gui
+smbclient //://tiwmo2.com -k -c "ls"
+ls -l /etc/krb5.keytab
+cat /etc/nsswitch.conf
+adduser -D -H -u 1000 gui
+adduser -D -H pedromora
+getent passwd pedromora
+apk add openldap-clients
+adduser -D -H -u 1000 gui
+adduser -D -H pedromora
+adduser -D -H -u 1000 gui
+adduser -D -H pedromora
+cat << 'EOF' > /etc/samba/smb.conf
+[global]
+   workgroup = TIWMO2
+   realm = TIWMO2.COM
+   server string = Samba Server
+   server role = standalone server
+   kerberos method = dedicated keytab
+   dedicated keytab file = /etc/krb5.keytab
+   log file = /var/log/samba/%m.log
+   max log size = 50
+   dns proxy = no
+[homes]
+   comment = Home Directories
+   browsable = no
+   writable = yes
+[geral]
+   path = /media/storage/geral
+   browsable = yes
+   writable = yes
+   guest ok = yes
+   read only = no
+[privado]
+   path = /media/storage/privado
+   browsable = yes
+   writable = yes
+   guest ok = no
+   valid users = gui, pedromora
+   read only = no
+EOF
+testparm -s
+rc-service samba restart
+kinit gui
+ldapsearch -X -H ldap://10.42.21.1 -b "ou=Users,o=maze"
+klist
+smbclient //://tiwmo2.com --use-kerberos=required -c "ls"
+ipmaia-tiwm-agrsi-2026-2:~# cat << 'EOF' > /etc/samba/smb.conf
+> [global]
+>    workgroup = TIWMO2
+>    realm = TIWMO2.COM
+>    server string = Samba Server
+>    server role = standalone server
+>    kerberos method = dedicated keytab
+>    dedicated keytab file = /etc/krb5.keytab
+>    log file = /var/log/samba/%m.log
+>    max log size = 50
+>    dns proxy = no
+> 
+> [homes]
+>    comment = Home Directories
+>    browsable = no
+>    writable = yes
+> 
+> [geral]
+>    path = /media/storage/geral
+>    browsable = yes
+>    writable = yes
+>    guest ok = yes
+>    read only = no
+> 
+> [privado]
+>    path = /media/storage/privado
+>    browsable = yes
+>    writable = yes
+>    guest ok = no
+>    valid users = gui, pedromora
+>    read only = no
+> EOF
+ipmaia-tiwm-agrsi-2026-2:~# 
+ipmaia-tiwm-agrsi-2026-2:~# testparm -s
+Load smb config files from /etc/samba/smb.conf
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+WARNING: The 'netbios name' is too long (max. 15 chars).
+SUGGESTION: You may want to use 'sync machine password to keytab' parameter instead of 'kerberos method'.
+Server role: ROLE_STANDALONE
+# Global parameters
+[global]
+        dedicated keytab file = /etc/krb5.keytab
+        dns proxy = No
+        kerberos method = dedicated keytab
+        log file = /var/log/samba/%m.log
+        max log size = 50
+        realm = TIWMO2.COM
+        server role = standalone server
+        server string = Samba Server
+        workgroup = TIWMO2
+        idmap config * : backend = tdb
+[homes]
+        browseable = No
+        comment = Home Directories
+        read only = No
+[geral]
+        guest ok = Yes
+        path = /media/storage/geral
+        read only = No
+[privado]
+        path = /media/storage/privado
+        read only = No
+        valid users = gui pedromora
+ipmaia-tiwm-agrsi-2026-2:~# rc-service samba restart
+ * Stopping smbd ...                                                                             [ ok ]
+ * Stopping nmbd ...                                                                             [ ok ]
+ * Starting smbd ...                                                                             [ ok ]
+ * Starting nmbd ...                                                                             [ ok ]
+ipmaia-tiwm-agrsi-2026-2:~# kinit gui
+Password for gui@TIWMO2.COM: 
+kinit: Password incorrect while getting initial credentials
+ipmaia-tiwm-agrsi-2026-2:~# kinit gui
+Password for gui@TIWMO2.COM: 
+ipmaia-tiwm-agrsi-2026-2:~# klist
+Ticket cache: FILE:/tmp/krb5cc_0
+Default principal: gui@TIWMO2.COM
+Valid starting     Expires            Service principal
+12/02/26 16:05:56  12/03/26 16:05:45  krbtgt/TIWMO2.COM@TIWMO2.COM
+        renew until 12/09/26 16:05:45
+ipmaia-tiwm-agrsi-2026-2:~# smbclient //://tiwmo2.com --use-kerberos=required -c "ls"
+do_connect: Connection to : failed (Error NT_STATUS_NOT_FOUND)
+ipmaia-tiwm-agrsi-2026-2:~# smbclient //://tiwmo2.com --use-kerberos=required -c "ls"
+do_connect: Connection to : failed (Error NT_STATUS_NOT_FOUND)
+ipmaia-tiwm-agrsi-2026-2:~# 
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze"
+sudo apt update
+sudo apt install samba smbclient nslcd nscd libnss-ldapd libpam-ldapd
+sudo dnf install samba samba-client nss-pam-ldapd nscd
+apk update
+apk add samba nss-pam-ldapd musl-nscd
+rc-update add samba
+rc-update add nslcd
+rc-update add musl-nscd
+rc-service samba start
+rc-service nslcd start
+rc-service musl-nscd start
+apk add musl-nscd-openrc
+rc-update add nscd
+rc-service nscd start
+rc-update add samba
+rc-status
+cat << 'EOF' > /etc/nsswitch.conf
+passwd: files ldap
+group:  files ldap
+shadow: files ldap
+EOF
+rc-service nscd restart
+rc-status
+/usr/sbin/nscd -d
+rc-status
+rc-service nscd zap
+/usr/sbin/nscd -d
+rc-status
+nano /var/run/nscd
+cd /var/run
+exit
+rc-status
+mkdir -p /var/run/nscd
+chmod 755 /var/run/nscd
+rm -f /var/run/nscd/*
+rc-service nslcd restart
+rc-service nscd restart
+rc-service nsd stop
+rc-update del nsd
+rc-status
+find / -name "libnss_ldap*" 2>/dev/null
+/usr/sbin/nscd --help
+ln -sf /usr/lib/libnss_ldap.so.2 /lib/libnss_ldap.so.2
+mkdir -p /var/run/nscd
+rc-service nscd zap
+rc-service nscd start
+rc-status
+ps aux | grep nscd
+kinit -k -t /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+/usr/sbin/nscd -d
+cat /etc/init.d/nscd
+cat /etc/nsswitch.conf
+exit
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf
+apk add nano
+nano /etc/zabbix/zabbix_agent2.conf
+exit
+rc-service zabbix-agent2 start
+rc-update add zabbix-agent2 default
+nano /etc/zabbix/zabbix_agent2.conf
+rc-status
+rc-update add zabbix-agent2 default
+nano /etc/zabbix/zabbix_agent2.conf
+exit
+vi /etc/nslcd.conf
+cat /etc/nsswitch.conf
+vi/ etc/krb5.conf
+vi /etc/krb5.conf
+vi/ etc/krb5.conf
+cat /etc/nsswitch.conf
+vi /etc/nslcd.conf
+cat /etc/nsswitch.conf
+vi /etc/nslcd.conf
+cat /etc/nsswitch.conf
+vi /etc/krb5.conf
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+kinit gui@TIWMO2.COM
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+getent passwd gui
+rc-service nslcd status
+cat /etc/nslcd.conf
+ldapsearch -x -LLL -H ldap://10.42.21.1 -b "ou=Users,o=maze" "(uid=gui)" uid uidNumber gidNumber homeDirectory
+ldapsearch -x -LLL -H ldap://10.42.21.1 -D "cn=admin,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=posixAccount)" uid uidNumber gidNumber homeDirectory
+grep -E '^(passwd|group):' /etc/nsswitch.conf
+exit
+ipmaia-tiwm-agrsi-2026-1:~# ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "uid=nslc
+d-reader,ou=Security,o=maze" -s base "(objectClass=*)" dn objectClass uid
+Enter LDAP Password: 
+dn: uid=nslcd-reader,ou=Security,o=maze
+objectClass: top
+objectClass: account
+objectClass: simpleSecurityObject
+uid: nslcd-reader
+ipmaia-tiwm-agrsi-2026-1:~# 
+testparm -s
+klist -k /etc/krb5.keytab
+kinit -k -t /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+klist
+getent passwd gui
+apk info -e nss-pam-ldapd; ls -l /lib/libnss_ldap.so.2 /usr/lib/libnss_ldap.so.2 2>/dev/null
+ldd /usr/lib/libnss_ldap.so.2
+rc-service nslcd status
+sed -E '/^[[:space:]]*bindpw[[:space:]]/d' /etc/nslcd.conf
+ldapsearch -x -LLL -H ldap://10.42.21.1 -b "ou=Users,o=maze" "(uid=gui)" uid uidNumber gidNumber homeDirectory
+ldapsearch -x -LLL -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=posixAccount)" uid uidNumber gidNumber homeDirectory loginShell
+exit
+smbclient -L localhost -k
+kinit gui@TIWMO2.COM
+klist
+smbclient -L localhost --use-kerberos=required
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+ls -lt /var/log/samba/
+pdbedit -L
+smbd -b | grep -i ldap
+exit
+testparm -s
+smbd -b | grep -i 'PASSDB'
+testparm -s --parameter-name="passdb backend"
+smbd -b | grep -i 'pdb_ldapsam'
+pdbedit -L
+smbd -b | grep -i ldap
+smbd --version
+man smb.conf | col -b | grep -i -A 8 -B 3 'ldapsam:trusted'
+testparm --parameter-name="ldapsam:trusted"
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required -d 5
+ls -lh /var/log/samba/
+rc-service samba status
+ps | grep '[s]mbd'
+klist -k /etc/krb5.keytab
+testparm -s --parameter-name="security"
+pdbedit -L -v
+klist
+kinit -k -t /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+klist
+kinit gui@TIWMO2.COM
+klist
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+testparm -s --parameter-name="log level"
+smbcontrol all debug 5
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+tail -n 100 /var/log/samba/log.smbd
+find /var/log/samba -maxdepth 1 -type f -name '*.log' -mmin -10 -printf '%TY-%Tm-%Td %TH:%TM %s %f\n'
+ls -lt /var/log/samba/
+tail -n 100 /var/log/samba/smbd.log
+grep -i -E 'kerberos|gssapi|spnego|auth|denied|gui|NT_STATUS' /var/log/samba/smbd.log
+ls -lt /var/log/samba/
+tail -n 40 /var/log/samba/nmbd.log
+tail -n 80 /var/log/samba/smbd.log
+ss -lntp | grep ':445'
+netstat -lnt | grep ':445'
+pgrep -a winbind
+getent passwd gui
+id gui
+cat /etc/nslcd.conf
+rc-service nslcd status
+ldapwhoami -x -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W
+ldapsearch -x -LLL -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "ou=Users,o=maze" "(uid=gui)" uid uidNumber gidNumber homeDirectory
+ldapsearch -x -LLL -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=*)" dn
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=*)" dn uid uidNumber gidNumber homeDirectory
+ldapsearch -x -LLL -H ldap://10.42.21.1 -D "cn=admin,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=*)" dn uid uidNumber gidNumber homeDirectory
+logread | grep -i nslcd | tail -n 20
+rc-service nslcd status
+grep -E '^(uri|base|binddn|bindpw|scope)' /etc/nslcd.conf
+ldapsearch -Y EXTERNAL -H ldapi:/// -LLL -b "olcDatabase={1}mdb,cn=config" -s base olcAccess
+testparm -s --parameter-name="passdb backend"
+ldapsearch -Y EXTERNAL -H ldapi:/// -LLL -b "olcDatabase={1}mdb,cn=config" -s base olcAccess
+exit
+hostname
+klist
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+tail -n 60 /var/log/samba/smbd.log
+smbclient -d 10 -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required 2>&1 | grep -iE 'gse|gss|krb5|spnego|session setup|error|denied'
+klist -e -k /etc/krb5.keytab
+exit
+ktutil -k /etc/krb5.keytab list
+ktutil list -k /etc/krb5.keytab
+testparm -s --parameter-name="kerberos method"
+kinit -k -t /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+klist
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+testparm -s --parameter-name="security"
+testparm -sv 2>/dev/null | grep -iE 'server role|security|realm|workgroup|kerberos|passdb backend|dedicated keytab|winbind'
+rc-service winbind status
+apk info -e samba-winbind
+command -v winbindd
+pgrep -a winbindd
+ls -l /etc/init.d/ | grep -i samba
+cat /etc/init.d/samba
+rc-service samba.winbindd status
+rc-service -l | grep samba
+smbd -b | grep -iE 'idmap_ldap|pdb_ldapsam'
+testparm -s --parameter-name="idmap config * : backend"
+getent passwd gui
+rc-status -a
+rc-service nscd status
+logread 2>/dev/null | grep -i nscd | tail -n 20
+cat /etc/nscd.conf
+apk info -e nscd
+ls -l /etc/init.d/nscd
+cat /etc/init.d/nscd
+/usr/sbin/nscd
+ls -l /usr/sbin/nscd
+ldd /usr/sbin/nscd
+cat /etc/nsswitch.conf
+rc-service nslcd status
+rc-status -a
+getent passwd gui
+rc-update show | grep nscd
+rc-update del nscd default
+rc-status -a
+getent passwd gui
+tail -n 30 /var/log/messages
+grep -iE 'nslcd|ldap' /var/log/messages | tail -n 30
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" "(uid=gui)" dn uid uidNumber gidNumber
+cat /etc/nslcd.conf
+ldapwhoami -x -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W
+ldapsearch -x -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "ou=Users,o=maze" "(uid=gui)" dn uid uidNumber gidNumber homeDirectory loginShell
+slapcat -F /etc/openldap/slapd.d -b "cn=config" | grep -A 35 -B 5 'olcDatabase={1}mdb'
+exit
+klist -k -e /etc/krb5.keytab
+kinit gui@TIWMO2.COM
+kvno cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM
+smbclient -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+klist
+smbclient -d 5 -L //ipmaia-tiwm-agrsi-2026-2.tiwmo2.com --use-kerberos=required
+tail -n 60 /var/log/samba/log.smbd
+ls -lah /var/log/samba/
+cat /var/log/samba/smbd.log
+tail -n 50 /var/log/samba/.log
+testparm -s --parameter-name='security'
+testparm -s --parameter-name='server role'
+pdbedit -L
+getent passwd gui
+rc-service nslcd status
+grep -i nslcd /var/log/messages | tail -n 20
+logread | grep -i nslcd | tail -n 20
+ldapsearch -x -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "ou=Users,o=maze" "(uid=gui)" dn uid uidNumber gidNumber homeDirectory loginShell
+ldapsearch -x -H ldap://10.42.21.1 -b "ou=Users,o=maze" "(uid=gui)" dn uid uidNumber gidNumber
+eexit
+exit
+echo "===== SAMBA VERSION ====="
+smbd --version
+echo "===== SAMBA CONFIG ====="
+testparm -s
+echo "===== SAMBA SERVICES ====="
+rc-service samba status 2>/dev/null
+rc-service smbd status 2>/dev/null
+echo "===== INSTALLED PACKAGES ====="
+apk info | grep -Ei 'samba|ldap|krb5|heimdal'
+echo "===== SAMBA LDAP TOOLS ====="
+command -v smbldap-populate
+command -v smbldap-usermod
+echo "===== NETWORK ====="
+ss -lntp | grep -E ':139|:445'
+exit
+echo "===== SAMBA USERS ====="
+pdbedit -L
+echo "===== SYSTEM USER ====="
+getent passwd gui
+echo "===== USER GROUPS ====="
+id gui
+echo "===== SMB SHARES ====="
+smbclient -L localhost -U gui
+echo "===== NSS CONFIGURATION ====="
+cat /etc/nsswitch.conf
+echo "===== LDAP CONFIG FILES ====="
+ls -la /etc/nslcd* /etc/ldap.conf 2>/dev/null
+echo "===== NSLCD PACKAGE ====="
+apk info | grep -i nslcd
+echo "===== NSLCD SERVICE ====="
+rc-service nslcd status
+echo "===== LDAP CLIENT CONFIGURATION ====="
+grep -v -Ei '^[[:space:]]*(bindpw|rootpw|password)' /etc/nslcd.conf 2>/dev/null
+echo "===== LDAP CONNECTIVITY ====="
+ldapsearch -x -H ldap://10.42.21.1:389 \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber
+echo "===== CURRENT CONFIG ====="
+grep -E '^(uid|gid|uri|base|binddn|scope)' /etc/nslcd.conf
+echo "===== BACKUP CONFIG ====="
+grep -E '^(uid|gid|uri|base|binddn|scope)' /etc/nslcd.conf.backup
+echo "===== NSLCD PROCESS ====="
+ps | grep '[n]slcd'
+echo "===== NSLCD LOGS ====="
+logread 2>/dev/null | grep -i nslcd | tail -30
+echo "===== NSS LDAP MODULE ====="
+ls -l /lib/libnss_ldap* /usr/lib/libnss_ldap* 2>/dev/null
+getent passwd gui
+hostname -f
+klist
+getent passwd gui
+getent group
+cat /etc/nslcd.conf
+rc-service nslcd status
+grep -iE 'ldap|bind|error|denied' /var/log/messages | tail -30
+getent passwd gui
+id gui
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "uid=nslcd-reader,ou=Security,o=maze" \
+-W \
+-b "ou=Users,o=maze" \
+"(uid=gui)" uid uidNumber gidNumber homeDirectory loginShell
+rc-service nslcd restart
+getent passwd gui
+id gui
+vi /etc/nslcd.conf
+nano  /etc/nslcd.conf
+chown root:root /etc/nslcd.conf
+chmod 600 /etc/nslcd.conf
+rc-service nslcd restart
+getent passwd gui
+id gui
+cat /etc/nslcd.conf
+cat /etc/nsswitch.conf
+logread | grep -i nslcd | tail -30
+getent -s ldap passwd gui
+ls -l /lib/libnss_ldap.so.2
+ls -l /usr/lib/libnss_ldap.so.2
+ldd /usr/lib/libnss_ldap.so.2
+apk info | grep -Ei 'nss|ldap|musl'
+ps aux | grep '[n]slcd'
+nslcd -t
+cat /etc/nslcd.conf | sed '/^bindpw /d'
+which getent.ldap
+getent.ldap passwd gui
+getent.ldap group
+cat /etc/alpine-release
+apk info -L nss-pam-ldapd | grep -E 'getent|libnss'
+ls -l /usr/bin/getent.ldap
+file /usr/bin/getent.ldap
+head -n 5 /usr/bin/getent.ldap
+python3 /usr/share/nslcd-utils/getent.py passwd gui
+python3 --version
+which python
+which python3
+apk info | grep python
+apk add python3
+python3 --version
+ls -l /usr/bin/python
+ln -s /usr/bin/python3 /usr/bin/python
+getent.ldap passwd gui
+getent.ldap group
+getent passwd gui
+id gui
+testparm -s
+smbd -b | grep -iE 'WITH|IDMAP|WINBIND'
+apk info | grep -Ei 'samba|winbind'
+wbinfo -t
+rc-service samba status
+rc-service winbind status
+pdbedit -L
+ps aux | grep -E '[s]mbd|[w]inbindd'
+testparm -s --parameter-name='passdb backend'
+testparm -s --parameter-name='security'
+testparm -s --parameter-name='kerberos method'
+grep -E '^(gui|pedro|pedromora|weslley):' /etc/passwd
+getent passwd 1000
+getent passwd 1001
+getent passwd 1002
+ls -ld /media/storage/privado
+ls -ld /media/storage/geral
+klist -kte /etc/krb5.keytab
+cat /etc/passwd
+cat /etc/group
+apk info -L samba-winbind | grep -E 'init.d|winbindd'
+ls -l /etc/init.d/ | grep -E 'samba|smb|winbind'
+smbd -b | grep -E 'WITH_WINBIND|idmap'
+cat /etc/init.d/samba
+winbindd --version
+winbindd --help
+ps | grep -E '[s]mbd|[w]inbindd'
+testparm -s
+apk info | grep -E 'samba|winbind|ldap|krb5'
+smbd -b | grep -E 'CONFIGFILE|PRIVATE_DIR|STATEDIR|CACHEDIR|LOCKDIR'
+find /usr/lib/samba -maxdepth 2 -type f | grep -E 'idmap|auth'
+apk info -L pam-winbind
+apk info -L samba-winbind | head -80
+smbd -b | grep -i PAM
+apk info -L samba-server | grep -E 'pam|smbd'
+ls -l /usr/lib/security/ 2>/dev/null
+apk search pam-ldap
+cat /etc/pam.d/samba 2>/dev/null
+ls -la /etc/pam.d/
+pdbedit -L
+net conf list
+cat /etc/pam.d/login
+cat /etc/samba/smb.conf
+smbd --show-build
+smbd --help
+find /usr/lib/samba -maxdepth 2 -type f
+net getlocalsid
+ls -l /usr/lib/samba/pdb/ldapsam.so
+pdbedit --help
+pdbedit -L -b ldapsam
+net help changesecretpw
+net help setlocalsid
+testparm -sv 2>/dev/null | grep -iE 'ldap|passdb|security|realm|server role'
+ldapsearch -x -ZZ \
+-H ldap://10.42.21.1 \
+-D "uid=nslcd-reader,ou=Security,o=maze" \
+-W \
+-b "ou=Users,o=maze" \
+"(uid=gui)" dn uid uidNumber gidNumber
+ldapsearch -x \
+-H ldap://10.42.21.1 \
+-D "uid=nslcd-reader,ou=Security,o=maze" \
+-W \
+-b "ou=Users,o=maze" \
+"(uid=gui)" dn uid uidNumber gidNumber
+echo "===== IDENTIDADE ====="
+hostname -f
+echo "===== CONFIGURACAO SAMBA ====="
+testparm -sv 2>/dev/null | grep -iE \
+'workgroup|realm|security|server role|passdb backend|ldap suffix|ldap admin dn|ldap user suffix|ldap ssl'
+echo "===== PROCESSOS ====="
+ps | grep -E '[s]mbd|[w]inbindd'
+echo "===== MODULOS PASSDB ====="
+ls -l /usr/lib/samba/pdb/
+echo "===== UTILIZADORES LDAP ====="
+getent passwd gui
+getent group
+echo "===== ESTADO SAMBA ====="
+pdbedit -L
+echo "===== VERSAO SAMBA ====="
+smbd --version
+echo "===== PACOTES INSTALADOS ====="
+apk info | grep -Ei 'samba|ldap|nslcd|nss|smbldap'
+echo "===== FERRAMENTAS SMBLDAP ====="
+command -v smbldap-populate
+command -v smbldap-useradd
+command -v smbldap-usermod
+command -v ldapsearch
+echo "===== NSSWITCH ====="
+cat /etc/nsswitch.conf
+echo "===== CONFIG LDAP (SEM SEGREDOS) ====="
+if [ -f /etc/ldap.conf ]; then
+  grep -vEi 'password|secret' /etc/ldap.conf
+fi
+if [ -f /etc/nslcd.conf ]; then
+  grep -vEi 'password|secret' /etc/nslcd.conf
+fi
+echo "===== CONFIG SAMBA (SEM SEGREDOS) ====="
+grep -vEi 'password|secret' /etc/samba/smb.conf
+echo "===== DIRETORIOS SMBLDAP ====="
+ls -la /etc/smbldap-tools/ 2>/dev/null
+echo "===== CONTATO COM LDAP ====="
+ldapsearch -x -H ldap://10.42.21.1 \
+  -b "" -s base namingContexts
+hostname -f
+cat /etc/os-release
+smbd -V
+testparm -s
+ls -l /etc/krb5.keytab
+klist -k /etc/krb5.keytab
+echo "===== KRB5.CONF ====="
+cat /etc/krb5.conf
+echo "===== DNS DO KERBEROS ====="
+getent hosts 10.42.21.4
+echo "===== PORTA KERBEROS ====="
+nc -zv 10.42.21.4 88
+cat /etc/samba/smb.conf
+kinit -kt /etc/krb5.keytab cifs/ipmaia-tiwm-agrsi-2026-2.tiwmo2.com@TIWMO2.COM && klist
+ldapsearch -H ldap://10.42.21.1 -x -b "dc=tiwmo2,dc=com" -s base
+ldapsearch -H ldap://10.42.21.1 -x -s base -b "" namingContexts
+nano /etc/samba/smb.conf
+ldapsearch -H ldap://10.42.21.1 -x -s base -b "" namingContexts
+ldapsearch -H ldap://10.42.21.1 -x -b "o=maze" "(objectClass=*)" dn
+cat /etc/samba/smb.conf
+ldapsearch -H ldap://10.42.21.1 -x -b "o=maze" "(objectClass=*)" dn
+cp /etc/samba/smb.conf /etc/samba/smb.conf.bak
+cat << 'EOF' > /etc/samba/smb.conf
+[global]
+   workgroup = TIWMO2
+   realm = TIWMO2.COM
+   server string = Samba Server
+   server role = standalone server
+   kerberos method = dedicated keytab
+   dedicated keytab file = /etc/krb5.keytab
+   log file = /var/log/samba/%m.log
+   max log size = 50
+   dns proxy = no
+   # Ligacao ao OpenLDAP sem certificados CA
+   passdb backend = ldapsam:ldap://10.42.21.1
+   ldap ssl = off
+   ldap suffix = o=maze
+   ldap admin dn = cn=admin,o=maze
+   ldap user suffix = ou=Users
+   ldap group suffix = ou=Groups
+   ldap passwd sync = yes
+[homes]
+   comment = Home Directories
+   browsable = no
+   writable = yes
+[geral]
+   path = /media/storage/geral
+   browsable = yes
+   writable = yes
+   guest ok = yes
+   read only = no
+[privado]
+   path = /media/storage/privado
+   browsable = yes
+   writable = yes
+   guest ok = no
+   valid users = gui, pedromora
+   read only = no
+EOF
+nano /etc/samba/smb.conf
+smbpasswd -w lucifer
+rc-service samba restart
+pdbedit -L
+smbpasswd -w bGlsaXRo
+rc-service samba restart
+pdbedit -L
+smbpasswd -w lilith
+rc-service samba restart
+pdbedit -L
+grep olcRootPW /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+ldapsearch -H ldap://10.42.21.1 -D "cn=admin,o=maze" -w lilith -b "o=maze" "(objectClass=*)" dn objectClass sambaDomainName
+getent passwd gui pedromora
+cp /etc/samba/smb.conf.bak /etc/samba/smb.conf
+rc-service samba restart
+apk info | grep -E "nss|nslcd|ldap"
+cat /etc/nslcd.conf /etc/nsswitch.conf 2>/dev/null
+rc-service nslcd restart
+rc-update add nslcd default
+getent passwd gui pedromora
+rc-service samba restart
+ldapsearch -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -w lilith -b "ou=Users,o=maze" uid
+ldapsearch -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -w lucifer -b "ou=Users,o=maze" uid
+sed -i 's/bindpw lucifer/bindpw lilith/' /etc/nslcd.conf
+rc-service nslcd restart
+getent passwd gui pedromora
+sed -i 's/bindpw lilith/bindpw lucifer/' /etc/nslcd.conf
+rc-service nslcd restart
+apk add musl-nscd && rc-service musl-nscd restart && rc-update add musl-nscd default
+getent passwd gui pedromora
+rc-service nscd restart && rc-update add nscd default
+getent passwd gui pedromora
+rc-service nslcd stop
+timeout 3 nslcd -d &
+sleep 1
+getent passwd gui
+rc-service nslcd start
+find / -name "libnss_ldap*" 2>/dev/null
+ls -la /var/run/nslcd /run/nslcd /var/run/nscd 2>/dev/null
+ps aux | grep nscd
+cat /etc/init.d/nscd
+nscd -d & sleep 1; killall nscd 2>/dev/null
+cat << 'EOF' > /etc/nsswitch.conf
+passwd: ldap
+group:  ldap
+shadow: ldap
+EOF
+rc-service nscd restart
+getent passwd gui pedromora
+rc-service samba restart
+kinit gui
+smbclient https://tiwmo2.com --use-krb5-ccache -c "ls"
+smbclient https://tiwmo2.com --use-kerberos=required -c "ls"
+smbclient '\\\\https://tiwmo2.com\\privado' --use-kerberos=required -c "ls"
+SRV="https://tiwmo2.com"
+smbclient "\\\\${SRV}\\privado" --use-kerberos=required -c "ls"
+SRV=$(hostname -f)
+smbclient "\\\\${SRV}\\privado" --use-kerberos=required -c "ls"
+DOM="tiwmo2.com"
+SRV="$(hostname).${DOM}"
+grep -q "${SRV}" /etc/hosts || echo "10.42.21.2 ${SRV} $(hostname)" >> /etc/hosts
+smbclient "\\\\${SRV}\\privado" --use-kerberos=required -c "ls"
+rc-update add nslcd default
+rc-update add nscd default
+rc-update add samba default
+getent group
+id gui
+id pedromora
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\privado" --use-kerberos=required -c "mkdir teste_ldap; ls"
+ls -la /media/storage/privado
+sed -i 's|base group ou=Groups,o=maze|base group o=maze|' /etc/nslcd.conf
+rc-service nslcd restart
+rc-service nscd restart
+getent group samba-admins
+cat << 'EOF' >> /etc/samba/smb.conf
+[seguranca-admin]
+   comment = Acesso Total (Grupo Security LDAP)
+   path = /media/storage
+   browsable = yes
+   writable = yes
+   guest ok = no
+   valid users = @samba-admins
+   force user = root
+   read only = no
+EOF
+rc-service samba restart
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+rc-service nscd restart
+getent group samba-admins
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+rc-service nscd restart
+getent group samba-admins
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+rc-service nscd restart
+getent group samba-admins
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+sed -i '/^base group/d' /etc/nslcd.conf
+rc-service nslcd restart
+rc-service nscd restart
+getent group samba-admins
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+echo "base group ou=Groups,o=maze" >> /etc/nslcd.conf
+rc-service nslcd restart
+rc-service nscd restart
+getent group samba-admins
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+cat /etc/nslcd.conf
+ldapsearch -H ldap://10.42.21.1 -D "uid=nslcd-reader,ou=Security,o=maze" -w lucifer -b "ou=Groups,o=maze"
+sed -i 's/valid users = @samba-admins/valid users = gui/' /etc/samba/smb.conf
+rc-service samba restart
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+klist
+SRV="$(hostname).tiwmo2.com"
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+kdestroy
+klist
+smbclient "\\\\${SRV}\\seguranca-admin" --use-kerberos=required -c "ls"
+deluser pedro
+chown -R gui:users /media/storage/privado
+chmod -R 770 /media/storage/privado

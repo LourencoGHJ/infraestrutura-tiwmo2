@@ -1,0 +1,13 @@
+# AUTO-GENERATED FILE - DO NOT EDIT!! Use ldapmodify.
+# CRC32 1229fd82
+dn: cn=config
+objectClass: olcGlobal
+cn: config
+olcAuthzRegexp: {0}uid=([^,]*),cn=gssapi,cn=auth uid=$1,ou=Users,o=maze
+structuralObjectClass: olcGlobal
+entryUUID: e1c92e5b-8124-4fe2-a225-611f0ec241c0
+creatorsName: cn=config
+createTimestamp: 20261014155800Z
+entryCSN: 20261014155800.695887Z#000000#000#000000
+modifiersName: cn=config
+modifyTimestamp: 20261014155800Z

@@ -1,0 +1,2248 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ slapd                                                             [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 09:03:01 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+cat /etc/resolv.conf 
+ping ipmaia-tiwm-agrsi-2026-2
+ping ipmaia-tiwm-agrsi-2026-2.incus
+ping slashdot.org
+route -n
+ping slashdot.org
+ps -A
+grep dhcpcd /etc/ -r
+ping slashdot.org
+route -n
+ping slashdot.org
+route del default gw 10.69.255.254
+ping slashdot.org
+route -n
+traceroute -n slashdot.org
+incus config show ipmaia-tiwm-agrsi-2026-1
+traceroute -n slashdot.org
+route -n
+traceroute -n slashdot.org
+ping slashdot.org
+route -n
+lxc shell authdb
+ssh root@10.42.21.1
+apk add openldap openldap-back-mdb openldap-overlay-deref openldap-overlay-dyngroup openldap-overlay-dynlist openldap-overlay-memberof openldap-overlay-ppolicy openldap-overlay-refint openldap-overlay-unique
+apk add openldap-clients
+rc-service slapd start
+rc-update add slapd
+apk add git g++ make perl-dev perl-term-readkey perl-yaml-syck perl-digest-md5 perl-ldap perl-io-socket-ssl perl-authen-
+sasl perl-metacpan-client perl-app-cpanminus perl-text-autoformat perl-algorithm-diff perl-tie-hash-method readline read
+apk add git g++ make perl-dev perl-term-readkey perl-yaml-syck perl-digest-md5 perl-ldap perl-io-socket-ssl perl-authen-sasl perl-metacpan-client perl-app-cpanminus perl-text-autoformat perl-algorithm-diff perl-tie-hash-method readline readline-dev readline-static
+git clone https://github.com/mahlonsmith/shelldap.git
+cpanm Term::ReadLine::Gnu
+cpanm Term::Shell
+cpanm Tie::IxHash
+rc-service slapd stop
+rc-service slapd start
+ls
+shelldap
+apk add heimdal nano --> Instala pacotes do heimdal e o nano editor de ficheiros
+ls
+cat Instala 
+ls -l
+ls
+shelldap
+ls shelldap/
+ls shelldap/shelldap 
+cd/root/shelldap
+cd shelldap/
+ls
+leave
+abort
+q
+ls
+q
+exit
+cd/root/shelldap
+cp shelldap /usr/local/bin/shelldap
+ls
+shelldap/
+cd shelldap/
+ls
+./shelldap
+openldap
+rc-service
+rc-service shelldap 
+exit
+rc-service shelldap 
+rc-service openldap
+rc-service openldap start
+rc-service slapd start
+ssh root@10.42.21.4
+ls
+nano
+getent passwd
+nano
+apk add nano
+nano /etc/openldap/slapd.conf
+ls
+nano shelldap
+cd shelldap
+ls
+cp shelldap /usr/bin
+shelldap 
+shelldap
+exit
+ls
+cd usr
+shelldap
+cd /etc/openldap/slapd.conf
+nano /etc/openldap/slapd.conf
+ls
+cd etc
+cd /etc
+cd /openldap
+cd /etc/openldap
+ls
+slapd.ldif
+nano slapd.ldif
+cd /usr
+ls
+cd  /usr/lib
+ls
+/usr/lib/openldap
+cd openldap
+ls
+ls *.so
+ls *.so|cat
+cd /
+cd
+rc-service update
+rc-service restart
+slapadd
+slapadd -n0 -l /etc/openldap/slapd.ldif
+ls
+mkdir slapd.d
+.cd
+cd
+slapadd -n0 -l /etc/openldap/slapd.ldif -h
+slapadd -n0 -l /etc/openldap/slapd.ldif -v
+slapadd -n0 -l /etc/openldap/slapd.ldif -d
+slapadd -n0 -l /etc/openldap/slapd.ldif -d 1
+ls
+cd /etc/openldap/slapd.d/
+ls
+touch cn=config.ldif
+cd ..
+ls
+slapadd -n0 -l slapd.ldif
+ls
+ls schema/
+cat slapd.ldif 
+ls
+rm -rf slapd.d/
+slapadd -n0 -l slapd.ldif
+ls
+mkdir slapd.d
+slapadd -n0 -l slapd.ldif
+ls
+ls slapd.
+ls slapd.d/
+ls
+cat slapd.ldif 
+cp slapd.ldif slapd.ldif.bak
+nano slapd.ldif
+slapadd -n0 -l slapd.ldif
+nano slapd.ldif
+slapadd -n0 -l slapd.ldif
+nano slapd.ldif
+cp slapd.ldif config.ldif
+nano config.ldif 
+head slapd.ldif > config.ldif 
+nano config.ldif 
+slapadd -n0 -l config.ldif 
+rm slapd.d/
+rm -rf slapd.d/
+slapadd -n0 -l config.ldif  -F /etc/openldap/slapd.d
+mkdir slapd.d
+slapadd -n0 -l config.ldif  -F /etc/openldap/slapd.d
+ls
+ls slapd.d/
+rm slapd.d/*
+slapadd -n0 -l slapd.ldif  -F /etc/openldap/slapd.d
+nano slapd.ldif
+slapadd -n0 -l slapd.ldif  -F /etc/openldap/slapd.d
+ls
+slapadd -n0 -l config.ldif  -F /etc/openldap/slapd.d
+ls slapd.d/
+ls slapd.d/cn=config
+rm -rf slapd.d/*
+slapadd -n0 -l config.ldif  -F /etc/openldap/slapd.d -v
+rm -rf slapd.d/*
+slapadd -n0 -l slapd.ldif  -F /etc/openldap/slapd.d -d 1
+nano slapd.ldif
+slapadd -n0 -l slapd.ldif  -F /etc/openldap/slapd.d -d 1
+rm -rf slapd.d/*
+slapadd -n0 -l slapd.ldif  -F /etc/openldap/slapd.d -d 1
+ls
+ls slapd.d/
+ls slapd.d/cn=config
+ls slapd.d/cn=config/cn=schema
+rm -rf slapd.d/*
+cat slapd.ldif
+nano slapd.ldif
+cd /etc/openldap/schema/
+ls
+cat slapd.ldif
+ls
+ls slapd.d/
+slapadd -n0 -l slapd.ldif  -F /etc/openldap/slapd.d
+cd
+rc-service slapd stop
+rc-service slapd start
+ps .A
+cd 
+cd /etc/openldap
+ls
+cd /etc/openldap/slapd.ldif
+cat slapd.ldif
+shelldap
+shelldap --help
+cd shelldap/
+ls
+cat README.md 
+cat README.md |less
+l
+ls
+exit
+nano ~/.shelldap.rc
+shelldap 
+mv ~/.shelldap.rc ~/.shelldap-1.rc
+cd ..
+ls
+shelldap -F .shelldap-1.rc 
+shelldap
+shelldap --help
+ls
+cd shelldap/
+ls
+./shelldap 
+./shelldap  --help
+shelldap -f ~/.shelldap-1.rc 
+nano ~/.shelldap-1.rc 
+cd /etc/openldap/
+nano slapd.ldif
+nano ~/.shelldap-1.rc 
+shelldap -f ~/.shelldap-1.rc 
+nano ~/.shelldap-1.rc 
+shelldap -f ~/.shelldap-1.rc 
+nano ~/.shelldap-1.rc 
+ls
+nano slapd.ldif
+cd slapd.d/
+ls
+grep admin * -r
+cd cn=config/
+ls
+less olcDatabase=\{1\}mdb.ldif
+nano olcDatabase=\{1\}mdb.ldif
+netstat -nlp
+slapcat
+slapcat -n0
+slapcat -n1
+slapcat -n0
+slapcat -n1
+slap cat -n0
+slapcat -n0
+slapcat -n1
+nano 
+nano root.ldif
+slapcat -n1
+slapadd -l root.ldif
+nano root.ldif
+slapadd -l root.ldif
+slapcat -n1
+ls
+shelldap -f ~/.shelldap-1.rc 
+ls -l /var/lib/openldap/
+ls -l /var/lib/openldap/openldap-data/
+cd /etc/
+ls
+cd openldap/
+ls
+ls -l
+chown -R ldap:ldap slapd.d/
+rc-service slapd restart
+shelldap -f ~/.shelldap-1.rc 
+nano ~/.shelldap-1.rc 
+slapcat -n0
+slapcat -n1
+ls
+shelldap
+ls
+cd shelldap
+ls
+shelldap
+rc-service slapd restart
+shelldap -f ~/.shelldap-1.rc 
+shelldap -v -f ~/.shelldap-1.rc 
+cd shelldap
+cd shelldap/shellda
+cd shelldap/shelldap
+cat shelldap
+cd
+cd /var/log/
+ls
+cat messages
+cd /etc/openldap
+tail -f messages
+ls
+slapd.conf
+cat slapd.conf
+cat slapd.d
+nano slapd.d
+ls
+cat slapd.ldif
+ldapsearch 
+slapcat 
+slapcat -n0
+nano slapd.d/cn=config
+nano slapd.d/cn=config.ldif 
+ks slapd.d/cn=config/
+ls slapd.d/cn=config/
+cat slapd.d/cn=config/olcDatabase={0}config.ldif
+cat slapd.d/cn=config/olcDatabase={1}mdb.ldif
+slapcat -n1
+slapindex 
+rc-service slapd restart
+shelldap -v -f ~/.shelldap-1.rc 
+slapcat -n1
+nano /etc/conf.d/slapd 
+cd
+rc-service slapd restart
+ls /run/
+ls /run/ -l
+nano /etc/conf.d/slapd 
+rc-service slapd restart
+shelldap -v -f ~/.shelldap-1.rc 
+cd slapd.d/
+mc
+ls
+apk add mc
+ls
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057etc\0057openldap'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+rc-service slapd restart
+shelldap -v -f ~/.shelldap-1.rc 
+slapcat -n0 |less
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+rc-earu9
+ cd "`printf '%b' '\0057etc\0057openldap'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057openldap'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root\0057\0056config\0057mc'`"
+ cd "`printf '%b' '\0057root\0057\0056config\0057mc\0057mcedit'`"
+rc-service slapd restart
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+slapcat -n0 |less
+ cd "`printf '%b' '\0057root\0057shelldap'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057shelldap'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057shelldap'`"
+shelldap -v -f ~/.shelldap-1.rc 
+./shelldap
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+slapindex 
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057shelldap'`"
+rc-service slapd restart
+shelldap -v -f ~/.shelldap-1.rc 
+ cd "`printf '%b' '\0057root\0057shelldap\0057\0056git'`"
+ cd "`printf '%b' '\0057root\0057shelldap\0057\0056git\0057objects'`"
+ cd "`printf '%b' '\0057root\0057shelldap\0057\0056git\0057objects\0057pack'`"
+rc-service slapd stop
+slapd --help
+slapd -d 1
+shelldap -v -f ~/.shelldap-1.rc 
+slapd
+slapd --help
+slapd -d
+slapd -d 0
+slapd --help
+ls -l /r
+ls -l /run/
+ls -l /run/openldap/
+ls -l /var/lib/
+ls -l /var/lib/openldap/
+ls -l /var/lib/openldap/openldap-data/
+slapd -d 1
+ps -A
+killall slapd
+ps -A
+killall slapd
+rc-service slapd restart
+ls /run/
+ls /run/ -l
+ls /run/open -l
+ls /run/openldap/ -l
+chown ldap:ldap /run/openldap/slapd.sock 
+rc-service slapd restart
+ls /run/openldap/ -l
+rc-service slapd stop
+slapd -d 1
+ps -A
+nano /etc/conf.d/slapd 
+rc-service slapd restart
+~mv ~/.shelldap-1.rc /var/lib/openldap/
+mv ~/.shelldap-1.rc /var/lib/openldap/
+fg
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+cd /etc
+ls
+cd conf.d/
+ls
+cd slapd
+cat slapd
+cd
+shelldap
+shelldap --help
+cd shelldap
+shelddap --help
+shelldap --help
+shelldap -D cn=admin, dn=lilith,o=maze
+shelldap -D
+shelldap -D cn=admin,o=maze
+shelldap -D cn=admin,o=maze -H ldapi:///
+shelldap -D cn=admin,o=maze -h localhost
+shelldap -D cn=admin,o=maze -h localhost --promptpassword 
+shelldap -D cn=admin,o=maze -h localhost --promptpassw
+shelldap -D cn=admin,o=maze -h localhost --promptpass
+shelldap 
+nano ~/.shelldap.rc 
+shelldap 
+fg
+history
+shelldap
+nano /etc/profile.d/10editor.sh
+shelldap
+user
+-sh: user
+-sh
+(objectClass=inetOrgPerson)
+slapcat
+shelldap -H ldapi:/// -D "cn=config" -W
+shelldap -H ldapi:/// -D "cn=config" 
+shelldap -H ldapi:/// -D "cn=config" -W
+shelldap --server localhost --binddn "cn=admin,o=maze" --prompt
+shelldap -H ldapi:/// -D "cn=config" -W
+shelldap --server localhost --binddn "cn=admin,o=maze" --prompt
+slapcat
+shelldap --server localhost --binddn "cn=admin,o=maze" --prompt
+nano security.ldif
+rc-service slapd restart
+slapadd -l security.ldif
+slapadd -l security.ldif -d
+slapadd -l security.ldif -d 0
+ls
+nano security.ldif 
+slapadd -l security.ldif
+nano security.ldif 
+slapadd -l security.ldif
+rc-service slapd restart
+slapcat
+ls
+nano perms.ldif
+slapcat
+shelldap --server localhost --binddn "cn=admin,o=maze" --prompt
+shelldap
+rc-service slapd restart
+slapadd -l perms.ldif
+slapadd -l perms.ldif -d
+slapadd -l perms.ldif -d 0
+slapadd -l perms.ldif -d 1
+nano perms.ldif
+slapadd -l perms.ldif --help
+slapadd -l perms.ldif -d
+slapadd -l perms.ldif -d 0
+Ls
+-l
+nano perms.ldif
+slapadd -l perms.ldif -d 0
+nano perms.ldif
+slapadd -l perms.ldif -d 0
+nano perms.ldif
+slapcat
+slapadd -l perms.ldif -d 0
+slapadd -l perms.ldif -d 1
+nano perms.ldif
+slapadd -l perms.ldif -d 1
+slapadd -l perms.ldif -d 0
+nano perms.ldif
+cat perms.ldif
+nano perms.ldif
+slapadd -l perms.ldif -d 0
+slapadd -l perms.ldif -d 1
+cat /etc/alpine-release
+apk info | grep openldap
+ps | grep '[s]lapd'
+ls -la /etc/openldap/
+rc-service slapd status
+ssh root@10.42.21.4
+shelldap
+ls
+shelldap
+cat perms.ldif
+cd
+shelldap
+ls
+shelldap
+nano ldap.conf
+ls
+shelldap
+openldap
+cd /etc/
+ls
+cat ldap.conf
+cat ldap.config
+cd ..
+cd
+nano /etc/openldap/slapd.conf
+echo "=== Sistema operativo ==="
+cat /etc/alpine-release
+echo "=== Pacotes LDAP ==="
+apk info -v | grep -Ei 'openldap|ldap|sasl|tls'
+echo "=== Serviço LDAP ==="
+rc-service slapd status
+echo "=== Portas LDAP ==="
+netstat -lnut
+echo "=== Configuração de autenticação ==="
+ls -ld /etc/openldap
+echo "=== Versão Alpine ==="
+cat /etc/alpine-release
+echo "=== Pacotes LDAP ==="
+apk info -v | grep -Ei 'openldap|ldap|sasl|tls'
+echo "=== Ficheiros de configuração ==="
+find /etc/openldap -maxdepth 3 -type f -print
+echo "=== Configuração de arranque ==="
+cat /etc/conf.d/slapd 2>/dev/null
+echo "=== Processo slapd ==="
+ps | grep '[s]lapd'
+echo "=== 1. Configuração de base ==="
+cat /etc/openldap/ldap.conf
+echo
+echo "=== 2. Bases de dados e diretório de dados ==="
+grep -E '^(dn:|olcDatabase:|olcSuffix:|olcRootDN:|olcDbDirectory:|olcAccess:|olcTLS|olcSecurity:|olcRequires:)' \
+  /etc/openldap/slapd.d/cn=config/olcDatabase=\{1\}mdb.ldif
+echo
+echo "=== 3. Configuração global e módulos ==="
+grep -E '^(dn:|olcTLS|olcSecurity:|olcDisallows:|olcRequires:|olcArgsFile:|olcPidFile:|olcModuleLoad:)' \
+  /etc/openldap/slapd.d/cn=config.ldif \
+  /etc/openldap/slapd.d/cn=config/cn=module\{0\}.ldif
+echo
+echo "=== 4. Certificados existentes ==="
+find /etc/ssl /etc/openldap -maxdepth 3 -type f \
+  \( -iname '*.crt' -o -iname '*.pem' -o -iname '*.key' -o -iname '*.cer' \) \
+  -print 2>/dev/null
+echo
+echo "=== 5. Portas LDAP ==="
+netstat -lnut 2>/dev/null | grep -E ':(389|636)[[:space:]]' || true
+echo "=== 1. ACL da base de dados ==="
+grep -n -A 8 -B 2 '^olcAccess:' \
+  /etc/openldap/slapd.d/cn=config/olcDatabase=\{1\}mdb.ldif
+echo
+echo "=== 2. Configuração global completa ==="
+cat /etc/openldap/slapd.d/cn=config.ldif
+echo
+echo "=== 3. Configuração LDAP tradicional ==="
+grep -n -E '^[[:space:]]*(access|security|olcAccess|TLS|require|allow|disallow|database|suffix|rootdn|rootpw)' \
+  /etc/openldap/slapd.conf
+echo
+echo "=== 4. Configuração TLS nas bases de dados ==="
+grep -RniE 'olcTLS|olcSecurity|olcAccess|olcRequires|olcDisallows' \
+  /etc/openldap/slapd.d/cn=config 2>/dev/null
+echo
+echo "=== 5. Estado do serviço ==="
+rc-service slapd status
+suffix "dc=my-domain,dc=com"
+rootdn "cn=Manager,dc=my-domain,dc=com"
+rootpw secret
+ly
+ls
+shelldap
+exit
+kinit TIWMSO2.KERBEROS.COM@TIWMSO2.KERBEROS.COM
+shelldap --server --help
+shelldap --help
+sheldap
+shelldap
+shelldap --server
+klist
+shelldap
+klist
+shelldap
+rc-service shelldap stop
+rc-service openldap stop
+rc-service ldap stop
+rc-service slapd stop
+nano perms.ldif
+ls
+cd /etc
+ls
+cd openldap
+ls
+cd slapd.d
+ls
+cd ..
+cat slapd.d
+cd slapd.d
+ls
+cat cn=contif.ldif
+cat cn=config.ldif
+cd cn=config/
+ls
+cat perms.ldif
+nano olcDatabase={1}mdb.ldif
+ls
+nano olcDatabase={0}config.ldif
+nano olcDatabase=\{
+nano olcDatabase={2}monitor.ldif
+ldapmodify olcDatabase={1}mdb.ldif
+nano olcDatabase={1}mdb.ldif
+ls
+nano olcDatabase={-1}frontend.ldif
+nano olcDatabase={2}monitor.ldif
+nano cn=module{0}.ldif
+nano cn=schema.ldif
+cd cn=schema
+ls
+cd ..
+ls
+nano cn=config.ldif
+cd ..
+ls
+nano ldap.conf
+cd
+cd cn=config
+cd /etc/openldap/cn=config/olcDatabase={1}mdb
+cd /etc/openldap/cn=config/olcDatabase={1}mdb.ldif
+cd /etc/openldap/cn=config
+cd /etc
+cd openldap
+ls
+cd slapd.d
+ls
+cd cn=config
+ls
+nano olcDatabase={1}mdb
+nano olcDatabase={1}mdb.ldif
+nano perms.ldif
+slapmodify -n0 -l perms.ldif
+nano perms.ldif
+rc-service slapd start
+slapmodify -n0 -l perms.ldif
+rc-service slapd start
+nano perms.ldif
+ls
+nano olcDatabase={1}mdb.ldig
+nano olcDatabase={1}mdb.ldif
+slapadd -n0 -l perms.ldif
+rc-service slapd stop
+slapadd -n0 -l perms.ldif - h
+slapadd -n0 -l perms.ldif -d
+slapadd -n0 -l perms.ldif -d0
+slapadd -n0 -l perms.ldif -d1
+rc-service slapd status
+netstat -lnpt | grep ':389'
+ss -lntp | grep ':389'
+slapcat -n0 
+slapschema 
+slaptest 
+ls
+nano perms.ldif 
+ping -c 3 10.42.21.1
+ping -c 3 10.42.21.4
+ssh root@10.42.21.4
+slapmodify  -n0 -l perms.ldif -d1
+rc-service slapd start
+nano perms.ldif 
+slapmodify  -n0 -l perms.ldif -d1
+rc-service slapd start
+ls -l /etc/openldap/slapd.
+ls -l /etc/openldap/slapd.d/
+ls -l /etc/openldap/slapd.d/cn=config
+chown -R ldap:ldap /etc/openldap/slapd.d
+rc-service slapd start
+rc-service slapd status
+ls -l /etc/init.d/slapd
+ps | grep '[s]lapd'
+ls -la /etc/openldap/slapd.d
+rc-service slapd start
+netstat -lnpt | grep ':389'
+ldapsearch -x -H ldap://127.0.0.1:389 \
+  -b "o=maze" -s base "(objectClass=*)" dn
+exit
+cat perms.ldif
+cd
+shelldap
+hostname
+cat /etc/os-release
+exit
+echo "===== PACOTES LDAP ====="
+apk info | grep -Ei 'openldap|389-ds|ldap'
+echo
+echo "===== PROCESSOS LDAP ====="
+ps | grep -Ei '[s]lapd|[n]slcd|[s]aslauthd'
+echo "===== PORTAS LDAP ====="
+netstat -lntup | grep -E ':(389|636)\b'
+echo
+echo "===== SERVIÇO OPENLDAP ====="
+rc-service slapd status
+echo "===== CONFIGURAÇÃO LDAP ====="
+slapcat -n 0 | grep -E 'olcSuffix:|olcRootDN:|olcSaslRealm:|olcSaslHost:|olcAuthzRegexp:'
+echo
+echo "===== MECANISMOS SASL ====="
+apk info | grep -Ei 'cyrus-sasl|sasl'
+echo "===== PACOTES SASL DISPONÍVEIS ====="
+apk search -v '*sasl*'
+echo
+echo "===== PLUGINS SASL INSTALADOS ====="
+find /usr/lib /usr/lib/sasl2 -iname '*gssapi*' -o -iname '*sasl*' 2>/dev/null
+apk add cyrus-sasl-gssapiv2
+echo "===== PLUGIN GSSAPI ====="
+find /usr/lib/sasl2 -maxdepth 1 -type f -o -type l | sort
+echo
+echo "===== PACOTE INSTALADO ====="
+apk info -e cyrus-sasl-gssapiv2
+echo "===== HOSTNAME ====="
+hostname -f
+echo
+echo "===== CONFIGURAÇÃO KERBEROS ====="
+cat /etc/krb5.conf
+echo
+echo "===== RESOLUÇÃO DNS ====="
+getent hosts authdb.tiwmso2.kerberos.com
+ip route get 10.69.33.47
+nano /etc/krb5.conf
+echo "===== 1. ROTA PARA O KDC ====="
+ip route get 10.69.33.47
+echo
+echo "===== 2. TESTE ICMP ====="
+ping -c 3 -W 2 10.69.33.47
+echo
+echo "===== 3. TESTE TCP KERBEROS (88) ====="
+nc -vz -w 3 10.69.33.47 88
+echo
+echo "===== 4. TESTE UDP KERBEROS (88) ====="
+nc -vzu -w 3 10.69.33.47 88
+cp -p /etc/krb5.conf /etc/krb5.conf.backup-20261104
+cp -p /etc/krb5.conf /etc/krb5.conf.backup-20261104 && echo "Backup criado com sucesso."
+nano /etc/krb5.conf
+cat /etc/krb5.conf
+cat > /etc/krb5.conf <<'EOF'
+[libdefaults]
+    default_realm = TIWMSO2.KERBEROS.COM
+    dns_lookup_realm = false
+    dns_lookup_kdc = false
+    rdns = false
+    ticket_lifetime = 24h
+    renew_lifetime = 7d
+    forwardable = true
+[realms]
+    TIWMSO2.KERBEROS.COM = {
+        kdc = 10.69.33.47
+        admin_server = 10.69.33.47
+    }
+[domain_realm]
+    .tiwmso2.kerberos.com = TIWMSO2.KERBEROS.COM
+    tiwmso2.kerberos.com = TIWMSO2.KERBEROS.COM
+EOF
+cat /etc/krb5.conf
+command -v kinit
+echo "===== PACOTES HEIMDAL ====="
+apk info | grep -i heimdal
+echo
+echo "===== EXECUTÁVEIS KERBEROS ====="
+ls -l /usr/bin/kinit /usr/bin/klist /usr/bin/kvno 2>/dev/null
+apk search -v '*heimdal*'
+apk add heimdal
+command -v kinit
+echo "===== CLIENTE KERBEROS ====="
+command -v kinit
+kinit --version 2>&1 | head -n 3
+echo
+echo "===== CONFIGURAÇÃO DO REALM ====="
+grep -A4 'TIWMSO2.KERBEROS.COM' /etc/krb5.conf
+kinit admin/admin
+klist
+KRB5_TRACE=/dev/stderr kinit admin/admin
+echo "===== BASE DE DADOS KERBEROS ====="
+stat /var/heimdal/heimdal
+echo
+echo "===== PROCESSOS KDC ====="
+ps | grep '[k]dc'
+ssh root@10.42.21.4
+kinit admin/admin@TIWMSO2.KERBEROS.COM
+kinit TIWMSO2.KERBEROS.COM
+ls
+knit gui
+knit admin
+kinit TIWMSO2.KERBEROS.COM
+ex
+exit
+# Exportar a chave do LDAP para a pasta de produção
+mkdir -p /etc/openldap
+/usr/bin/kadmin -l ext -k /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-4.tiwmo2.com@TIWMO2.COM
+chown ldap:ldap /etc/openldap/ldap.keytab 2>/dev/null || true
+rc-service slapd status
+ldapsearch -x -H ldap://127.0.0.1:389 -b "o=maze" -s base "(objectClass=*)" dn objectClass
+ldapsearch -x -D "cn=admin,o=maze" -W -H ldap://127.0.0.1:389 -b "o=maze" -s base "(objectClass=*)"
+# Obter bilhete primeiro se estiver noutra máquina
+kinit admin/admin@TIWMO2.COM
+nano /etc/krb5.conf
+# Testar a conectividade básica
+ping -c 3 10.42.21.4
+# Testar se a porta do Kerberos está acessível via UDP (comum no BusyBox/Alpine)
+nc -zuv 10.42.21.4 88
+echo "10.42.21.4 ipmaia-tiwm-agrsi-2026-4.tiwmo2.com ipmaia-tiwm-agrsi-2026-4" >> /etc/hosts
+kinit admin/admin@TIWMO2.COM
+klist
+export KRB5_TRACE=/dev/stderr
+kinit admin/admin@TIWMO2.COM
+export KRB5_TRACE=/dev/stderr
+kinit admin/admin@TIWMO2.COM
+nano /etc/krb5.conf
+kdestroy 2>/dev/null
+kinit admin/admin@TIWMO2.COM
+kdestroy 2>/dev/null
+kinit admin/admin@TIWMO2.COM
+cat /etc/krb5.conf
+nano /etc/krb5.conf
+kdestroy 2>/dev/null
+kinit admin/admin@TIWMO2.COM
+cat /etc/krb5.conf
+cat << 'EOF' > /etc/krb5.conf
+[libdefaults]
+    default_realm = TIWMO2.COM
+    dns_lookup_realm = false
+    dns_lookup_kdc = false
+    rdns = false
+    ticket_lifetime = 24h
+    renew_lifetime = 7d
+    forwardable = true
+[realms]
+    TIWMO2.COM = {
+        kdc = tcp/10.42.21.4:88
+        kdc = udp/10.42.21.4:88
+        admin_server = tcp/10.42.21.4:749
+    }
+[domain_realm]
+    .tiwmo2.com = TIWMO2.COM
+    tiwmo2.com = TIWMO2.COM
+EOF
+cat /etc/krb5.conf
+kinit admin/admin@TIWMO2.COM
+klist
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "o=maze" -s base "(objectClass=*)" \
+dn objectClass
+ldapsearch -H ldap://10.42.21.4 -b "o=maze" "(objectClass=*)"
+grep -nE 'olcDatabase|olcSuffix|olcRootDN|olcRootPW|olcAccess' /etc/openldap/slapd.conf
+find /etc/openldap/slapd.d -type f
+# Descobrir o Sufixo (Base) e o DN do Administrador
+grep -E 'olcSuffix|olcRootDN' /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+# Ver a password cifrada definida para o administrador
+grep 'olcRootPW' /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+ldapsearch -x -H ldap://127.0.0.1:389 -D "cn=admin,o=maze" -W -b "o=maze" -s base "(objectClass=*)"
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "o=maze" "(objectClass=*)" dn objectClass
+vi /etc/krb5.conf
+vi /etc/hosts
+cat /etc/krb5.conf
+cat /etc/hosts
+ping -c 4 10.42.21.4
+nc -zv 10.42.21.4 88
+rc-service slapd status
+ss -lntp | grep ':389'
+kdestroy
+kinit admin/admin@TIWMO2.COM
+klist
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "o=maze" -s sub "(objectClass=*)" dn
+ldapsearch -LLL -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "uid=gui,ou=Users,o=maze" \
+"(objectClass=*)" \
+dn objectClass uid cn sn givenName mail uidNumber gidNumber homeDirectory loginShell
+ldapsearch -LLL -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "uid=gui,ou=Users,o=maze" \
+dn objectClass uid cn sn givenName mail uidNumber gidNumber homeDirectory loginShell
+ldapsearch -LLL -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "uid=gui,ou=Users,o=maze" \
+"(objectClass=posixAccount)" userPassword
+command -v ldappasswd
+exit
+ldapsearch -Y GSSAPI -H ldap://127.0.0.1:389 -b "o=maze" -s base
+klist
+kdestroy
+kinit admin/admin@TIWMO2.COM
+klist
+ldapsearch -Y GSSAPI -H ldap://127.0.0.1:389 -b "o=maze" -s base
+kadmin -l list '*ldap*'
+exit
+hostname -f
+cat /etc/hosts
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+getent hosts 10.42.21.1
+cat >> /etc/hosts <<'EOF'
+10.42.21.1 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ipmaia-tiwm-agrsi-2026-1
+EOF
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+hostname
+hostname -f
+hostname
+hostname -f
+cat /etc/hostname
+cp -p /etc/hostname /etc/hostname.backup
+echo 'ipmaia-tiwm-agrsi-2026-1.tiwmo2.com' > /etc/hostname
+cat /etc/hostname
+hostname ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+hostname
+hostname -f
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+getent hosts ipmaia-tiwm-agrsi-2026-4.tiwmo2.com
+grep -RniE 'sasl-host|sasl-realm|sasl-secprops' /etc/openldap/slapd.d/
+rc-service slapd status
+ldapsearch -LLL -Y GSSAPI -H ldap://127.0.0.1:389 -s base -b "" supportedSASLMechanisms
+exit
+ls -l /root/ldap-forge.keytab
+ktutil -k /root/ldap-forge.keytab list
+ls -l /etc/ldap/ldap.keytab
+install -o root -g root -m 600 /root/ldap-forge.keytab /etc/ldap/ldap.keytab
+ls -ld /etc/openldap /etc/openldap/slapd.d /etc/ldap /var/lib/openldap
+install -o root -g root -m 600 /root/ldap-forge.keytab /etc/openldap/ldap.keytab
+ls -l /etc/openldap/ldap.keytab
+find /etc -maxdepth 3 -type f \( -name '*sasl*' -o -name 'slapd.conf' -o -name 'ldap.conf' \) -print
+cat /etc/openldap/slapd.conf
+ps aux | grep '[s]lapd'
+ldapsearch -LLL -Y EXTERNAL -H ldapi:/// -b cn=config '(olcDatabase=*)' olcDatabase olcSuffix olcRootDN olcDbDirectory
+rc-service slapd status
+find /run /var/run -type s -o -type l 2>/dev/null | grep -E 'ldap|ldapi|slapd'
+cat /etc/conf.d/slapd
+grep -nE 'listen_uris|command_args|cfgdir|cfgfile|slapd' /etc/init.d/slapd
+cat /etc/init.d/slapd
+export KRB5_KTNAME
+ss -lntp
+netstat -lntp
+cat /proc/net/tcp
+ls -ld /run/openldap
+cp -p /etc/conf.d/slapd /etc/conf.d/slapd.backup-20261108
+ls -l /etc/conf.d/slapd*
+cfgdir="/etc/openldap/slapd.d"
+listen_uris="ldap:/// ldapi://%2frun%2fopenldap%2fslapd.sock"
+cat >> /etc/conf.d/slapd <<'EOF'
+# FORGE: LDAP TCP and local LDAPI socket
+listen_uris="ldap:/// ldapi://%2frun%2fopenldap%2fslapd.sock"
+EOF
+tail -n 5 /etc/conf.d/slapd
+rc-service slapd checkconfig
+rc-service slapd restart
+netstat -lntp
+ls -l /run/openldap/
+ps aux | grep '[s]lapd'
+stat /run/openldap/slapd.sock
+ldapwhoami -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock
+ldapsearch -LLL -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b cn=config '(olcDatabase=*)' olcDatabase olcSuffix olcRootDN olcDbDirectory
+ldapsearch -LLL -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b "" -s base namingContexts supportedSASLMechanisms
+ldapsearch -LLL -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b "" -s base subschemaSubentry namingContexts
+ldapsearch -LLL -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b cn=config -s base dn
+find /etc/openldap/slapd.d -maxdepth 3 -type f -print
+cat /etc/openldap/slapd.d/cn=config.ldif
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+cat '/etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif'
+ldapwhoami -x -H ldap://127.0.0.1:389 -D "cn=admin,o=maze" -W
+ldapwhoami -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-b "cn=config" -s base dn olcRootDN olcAccess
+ls -la /etc/openldap/slapd.d/cn=config/
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+for cmd in slapmodify slapadd slapcat slaptest ldapmodify; do
+    command -v "$cmd" || echo "$cmd: não encontrado"
+done
+slapmodify -?
+slapcat -F /etc/openldap/slapd.d -n 0
+umask 077
+tar -czf /root/slapd-config-backup-20261108.tar.gz \
+    -C /etc/openldap slapd.d &&
+chmod 600 /root/slapd-config-backup-20261108.tar.gz &&
+ls -lh /root/slapd-config-backup-20261108.tar.gz
+tar -tzf /root/slapd-config-backup-20261108.tar.gz >/dev/null \
+&& echo "BACKUP INTEGRITY: OK" \
+|| echo "BACKUP INTEGRITY: FAILED"
+slapmodify -VV 2>&1
+apk info -a openldap
+zcat /usr/share/man/man8/slapmodify.8.gz 2>/dev/null | col -b | head -100
+find /usr/share/man -iname '*slapmodify*' -o -iname '*slapd*'
+apk info -L openldap | grep -Ei 'man|doc|slapmodify'
+slapmodify -F /etc/openldap/slapd.d -n 0 -u
+ldapsearch -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b cn=schema,cn=config -LLL dn
+slapcat -n 0 | grep -i -C 3 samba
+find /etc/openldap /usr/share /usr/lib -type f \( -iname '*samba*' -o -iname '*samba*.schema' \) 2>/dev/null
+apk search -v '*samba*'
+apk fetch -o /tmp samba-common && tar -tzf /tmp/samba-common-4.23.8-r0.apk | grep -Ei 'samba.*(schema|ldif)|schema.*samba'
+tar -tzf /tmp/samba-common-4.23.8-r0.apk | head -80
+apk fetch -o /tmp samba-dc && tar -tzf /tmp/samba-dc-4.23.8-r0.apk | grep -Ei 'schema|samba.*ldif|ldif.*samba'
+mkdir -p /tmp/forge-samba-schema && tar -xzf /tmp/samba-dc-4.23.8-r0.apk -C /tmp/forge-samba-schema usr/share/samba/setup/schema_samba4.ldif && head -60 /tmp/forge-samba-schema/usr/share/samba/setup/schema_samba4.ldif
+apk fetch -o /tmp samba-server && tar -tzf /tmp/samba-server-4.23.8-r0.apk | grep -Ei 'samba\.schema|samba.*schema'
+apk fetch -o /tmp samba-dev && tar -tzf /tmp/samba-dev-4.23.8-r0.apk | grep -Ei 'samba\.schema|examples/LDAP|schema'
+apk fetch -o /tmp samba-doc && tar -tzf /tmp/samba-doc-4.23.8-r0.apk | grep -Ei 'samba\.schema|examples/LDAP|ldapsam'
+cd /tmp && wget https://download.samba.org/pub/samba/stable/samba-4.23.8.tar.gz
+tar -tzf /tmp/samba-4.23.8.tar.gz | grep -Ei '(^|/)samba\.schema$|examples/LDAP|ldapsam'
+mkdir -p /tmp/forge-samba-schema && tar -xzf /tmp/samba-4.23.8.tar.gz -C /tmp/forge-samba-schema samba-4.23.8/examples/LDAP/README samba-4.23.8/examples/LDAP/samba.schema && cat /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/README
+grep -E '^(attributetype|objectclass)' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema | wc -l
+grep -E '^(attributetype|objectclass)' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -A35 "^objectclass .*NAME 'sambaSamAccount'" /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+ldapsearch -x -H ldap://127.0.0.1:389 -b "" -s base -LLL subschemaSubentry
+ldapsearch -x -H ldap://127.0.0.1:389 -b "cn=Subschema" -s base -LLL attributeTypes objectClasses | grep -Ei "NAME.*(uid|uidNumber|gidNumber|posixAccount|posixGroup)"
+ldapsearch -x -H ldap://127.0.0.1:389 -b "cn=Subschema" -s base -LLL objectClasses | grep -E "NAME.*(top|person|organizationalPerson|inetOrgPerson|posixAccount|posixGroup|sambaSamAccount)"
+grep -oE '1\.3\.6\.1\.4\.1\.7165\.[0-9.]+' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema | sort -u | wc -l
+grep -oE '1\.3\.6\.1\.4\.1\.7165\.[0-9.]+' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema | sort -u > /tmp/samba-oids.txt
+ldapsearch -x -H ldap://127.0.0.1:389 -b "cn=Subschema" -s base -LLL attributeTypes objectClasses | grep -oE '1\.3\.6\.1\.4\.1\.7165\.[0-9.]+' | sort -u > /tmp/ldap-oids.txt
+echo "OIDs Samba: $(wc -l < /tmp/samba-oids.txt)"
+echo "OIDs já existentes no LDAP:"
+comm -12 /tmp/samba-oids.txt /tmp/ldap-oids.txt
+grep -E '^[[:space:]]*(MUST|MAY|SUP|AUXILIARY|STRUCTURAL)' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+command -v slaptest
+find /etc/openldap/schema -maxdepth 1 -type f -name '*.schema' -printf '%f\n' | sort
+find /etc/openldap/schema -maxdepth 1 -type f -name '*.schema' -print | sort
+cat > /tmp/forge-slapd-test.conf <<'EOF'
+include /etc/openldap/schema/core.schema
+include /etc/openldap/schema/cosine.schema
+include /etc/openldap/schema/nis.schema
+include /etc/openldap/schema/inetorgperson.schema
+include /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+pidfile /tmp/forge-slapd-test.pid
+argsfile /tmp/forge-slapd-test.args
+database config
+EOF
+cat /tmp/forge-slapd-test.conf
+slaptest -f /tmp/forge-slapd-test.conf -u
+mkdir -p /tmp/forge-slapd-test.d && slaptest -f /tmp/forge-slapd-test.conf -F /tmp/forge-slapd-test.d
+grep -R -n -E "sambaSamAccount|sambaGroupMapping" /tmp/forge-slapd-test.d
+sed -n '175,200p' /tmp/forge-slapd-test.d/cn=config/cn=schema/cn=\{4\}samba.ldif
+ldapsearch -x -H ldap://127.0.0.1:389 -b "o=maze" -LLL "(uid=gui)" dn objectClass uid uidNumber gidNumber
+ldapsearch -x -H ldap://127.0.0.1:389 -D "cn=admin,o=maze" -W -b "o=maze" -LLL "(uid=gui)" dn objectClass uid uidNumber gidNumber
+ldapwhoami -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock
+ldapsearch -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b "cn=config" -s base -LLL dn olcDatabase
+find /etc/openldap/slapd.d/cn=config -maxdepth 2 -type f -name '*.ldif' -print | sort
+grep -nE '^(dn:|olcAccess:|olcRootDN:)' '/etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif'
+awk '/^olcRootPW:/{print "olcRootPW: PRESENT (valor ocultado)"; next} /^(dn|olcAccess|olcRootDN|olcAuthzRegexp):/{print}' '/etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif'
+ls -lh /root/slapd-config-backup-20261108.tar.gz && tar -tzf /root/slapd-config-backup-20261108.tar.gz | head -20
+tar -xOzf /root/slapd-config-backup-20261108.tar.gz slapd.d/cn=config/olcDatabase={0}config.ldif | grep -E '^(dn:|olcAccess:|olcRootDN:)'
+slapmodify -? 2>&1 | head -40
+slapmodify -f /etc/openldap/slapd.conf -F /etc/openldap/slapd.d -n 0 -u
+man slapmodify
+rc-service slapd status
+exit
+ldapwhoami -x -H ldap://127.0.0.1
+command -v ldapwhoami; command -v ldapmodify; command -v ldapsearch
+ldapsearch -x -H ldap://127.0.0.1 -b "" -s base supportedSASLMechanisms
+kadmin -l list '*'
+exit
+ls -l /etc/openldap/ldap.keytab
+ps -o user,group,pid,args -C slapd
+ps -o user,group,pid,args
+chgrp ldap /etc/openldap/ldap.keytab
+ls -l /etc/openldap/ldap.keytab
+chmod 640 /etc/openldap/ldap.keytab
+ls -l /etc/openldap/ldap.keytab
+su ldap -s /bin/sh -c 'test -r /etc/openldap/ldap.keytab && echo "KEYTAB_READABLE" || echo "KEYTAB_NOT_READABLE"'
+cat /etc/init.d/slapd
+cat /etc/conf.d/slapd
+grep -Rns 'KRB5_KTNAME' /etc/conf.d /etc/profile /etc/profile.d 2>/dev/null
+grep -n 'KRB5_KTNAME' /proc/$(pidof slapd)/environ | head
+tr '\000' '\n' < /proc/$(pidof slapd)/environ | grep '^KRB5_KTNAME='
+command -v ktutil
+ktutil -k /etc/openldap/ldap.keytab list
+apk info | grep -E 'sasl|heimdal|krb5'
+ls -l /usr/lib/sasl2/
+ldd /usr/lib/sasl2/libgssapiv2.so.3.0.0
+ls -l /etc/krb5.conf
+cat /etc/krb5.conf
+kinit gui@TIWMO2.COM
+klist
+kinit -k -t /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM
+klist
+cat >> /etc/conf.d/slapd <<'EOF'
+# FORGE: Kerberos keytab for LDAP GSSAPI
+KRB5_KTNAME="/etc/openldap/ldap.keytab"
+EOF
+cat >> /etc/conf.d/slapd <<'EOF'
+# FORGE: Kerberos keytab for LDAP GSSAPI
+KRB5_KTNAME="/etc/openldap/ldap.keytab"
+EOF
+cat >> /etc/conf.d/slapd <<'EOF'
+# FORGE: Kerberos keytab for LDAP GSSAPI
+KRB5_KTNAME="/etc/openldap/ldap.keytab"
+EOF
+tail -n 8 /etc/conf.d/slapd
+KRB5_KTNAME="/etc/openldap/ldap.keytab"
+grep -n 'KRB5_KTNAME\|FORGE: Kerberos' /etc/conf.d/slapd
+cp -p /etc/conf.d/slapd /root/slapd.conf.forge-backup-gssapi-20261114
+cat -n /etc/conf.d/slapd
+sed -i '31,35d' /etc/conf.d/slapd
+cat -n /etc/conf.d/slapd
+slaptest -u -F /etc/openldap/slapd.d
+rc-service slapd checkconfig
+rc-service slapd status
+rc-service slapd restart
+tr '\000' '\n' < /proc/$(pidof slapd)/environ | grep '^KRB5_KTNAME='
+exit
+ hostname -f
+echo '10.42.21.1 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ipmaia-tiwm-agrsi-2026-1' >> /etc/hosts
+tail -n 5 /etc/hosts
+echo '10.42.21.1 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ipmaia-tiwm-agrsi-2026-1' >> /etc/hosts
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+exit
+ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config -s sub '(olcDatabase=*)' olcDatabase olcSuffix olcRootDN
+ls -la /run/openldap/
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b cn=config -s sub '(olcDatabase=*)' olcDatabase olcSuffix olcRootDN
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -E '^dn: olcDatabase|^olcDatabase:|^olcSuffix:|^olcRootDN:|^olcAccess:'
+slapcat -n 1 | grep '^dn:'
+slapcat -n 1 -a '(uid=gui)' | grep -v -E '^(userPassword|olcRootPW|sambaNTPassword|sambaLMPassword):'
+slapcat -n 1 -a '(uid=pedro)' | grep -v -E '^(userPassword|olcRootPW|sambaNTPassword|sambaLMPassword):'
+slapcat -n 1 | grep -E '^dn: cn=.*ou=Groups,o=maze|^objectClass: posixGroup|^cn:|^gidNumber:'
+slapcat -n 1 -a '(objectClass=posixGroup)' | grep -E '^(dn:|objectClass:|cn:|gidNumber:|memberUid:)'
+slapcat -n 1 -a '(gidNumber=100)' | grep -E '^(dn:|objectClass:|cn:|uid:|gidNumber:)'
+getent group 100
+grep -E '^(passwd|group):' /etc/nsswitch.conf
+cat /etc/nsswitch.conf
+slapcat -n 1 -a '(uid=weslley)' | grep -v -E '^(userPassword|sambaNTPassword|sambaLMPassword):'
+slapcat -n 1 | awk '/^dn: uid=/{dn=$0} /^objectClass: posixAccount$/{posix=1} /^uid: /{uid=$2} /^uidNumber: /{uidn=$2} /^gidNumber: /{gid=$2} /^$/{if(posix) print dn " | uid=" uid " | uidNumber=" uidn " | gidNumber=" gid; posix=0; uid=""; uidn=""; gid=""}'
+slapcat -n 1 -a '(objectClass=posixGroup)' | grep -E '^(dn:|cn:|gidNumber:)'
+slapcat -n 1 | grep -E '^(dn:|objectClass:|cn:|gidNumber:)' | grep -B 2 -A 2 -E 'posixGroup|gidNumber: 100'
+slapcat -n 1 -a '(uid=gui)' | grep -E '^(dn:|objectClass:|uid:|uidNumber:|gidNumber:|cn:|memberUid:)'
+slapcat -n 1 -a '(uid=pedro)' | grep -E '^(dn:|objectClass:|uid:|uidNumber:|gidNumber:|cn:|memberUid:)'
+7
+exit
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -E '^dn: cn=\{[0-9]+\}(core|cosine|nis|inetorgperson|samba)\.ldif$'
+slapcat -n 0 -F /etc/openldap/slapd.d | grep '^dn: cn='
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -A 8 -B 2 'dn: olcDatabase={0}config,cn=config'
+slapcat -n 0 -F /etc/openldap/slapd.d
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -E '^dn: olcDatabase=|^olcSuffix:|^olcRootDN:|^olcAccess:'
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -A 12 'dn: olcDatabase={0}config,cn=config'
+command -v ldapmodify
+ldapwhoami -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock
+ldapsearch -LLL -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b "cn=config" -s base dn
+slapcat -n 0 -F /etc/openldap/slapd.d | grep -E '^olcAuthzRegexp:|^olcAuthzPolicy:'
+ps -o user,group,pid,args -C slapd
+ps -o user,group,pid,args | grep '[s]lapd'
+slapcat -n 1 -a '(uid=pedromora)' | grep -E '^(dn:|uid:|uidNumber:|gidNumber:)'
+slapcat -n 1 -a '(uid=pedro)' | grep -E '^(dn:|uid:|uidNumber:|gidNumber:|objectClass:)'
+exit
+hostname
+exit
+hostname
+ldapwhoami -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b cn=config -s base dn
+slapcat -n 0 | grep -E -A 35 '^dn: olcDatabase=\{0\}config,cn=config'
+slapcat -n 0 | grep '^olcAccess:'
+slapcat -n 0 | sed -n '/^dn: olcDatabase={1}mdb,cn=config/,/^dn: /p' | grep '^olcAccess'
+slapcat -n 0 | awk '/^dn: olcDatabase=\{1\}mdb,cn=config$/{db=1;next} /^dn: /{db=0} db && /^olcAccess/{p=1;print;next} db && p && /^ /{print;next} {p=0}'
+printf '%s\n' 'ezF9dG8gYXR0cnM9dXNlclBhc3N3b3JkIGJ5IHNlbGYgd3JpdGUgc3RvcCBieSAqIGF1dGggc3RvcCA=' | base64 -d
+ls -lh /root/slapd-config-backup-20261108.tar.gz /root/slapd.conf.forge-backup-gssapi-20261114
+tar -tzf /root/slapd-config-backup-20261108.tar.gz
+mkdir -p /tmp/forge-restore-test
+tar -xzf /root/slapd-config-backup-20261108.tar.gz -C /tmp/forge-restore-test
+slaptest -F /tmp/forge-restore-test/slapd.d -u
+diff -u /tmp/forge-restore-test/slapd.d/cn=config/olcDatabase={0}config.ldif /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+exit
+slapcat -n 1 -a '(uid=pedromora)' | grep -E '^(dn:|objectClass:|uid:|uidNumber:|gidNumber:|homeDirectory:)'
+slapcat -n 1 | grep -E '^(dn:|uidNumber:|gidNumber:)'
+slapcat -n 1 | grep -E '^(dn:|objectClass:|cn:|gidNumber:)'
+klist
+ls
+shelldap
+exit
+ls
+nano perms.ldif
+ls
+cd slapd.d
+nano slapd.d
+cd openldap
+nano /etc/openldap/slapd.d
+cd /etc/openldap/slapd.d
+cd /etc/ldap/slapd.d
+cd /etc/openldap/slapd.d
+ls
+nano cn=config
+cd cn=config
+ls
+cd /etc/openldapldap/slapd.d
+cd
+cd /etc/openldapldap/slapd.d
+cd /etc/openldap/slapd.d
+ls
+cd
+cp -r /etc/openldap/slapd.d .
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+rc-service slapd restart
+slapcat -n 1 -a '(uid=pedromora)' | grep '^dn:'
+slapcat -n 1 | grep -E '^(dn: uid=|uidNumber:|gidNumber:|homeDirectory:)'
+slapcat -n 1 | grep -E '^(dn: cn=|objectClass: posixGroup|gidNumber:)'
+slapcat -n 1 | grep -E '^(uidNumber|gidNumber): 2001$'
+exit
+cd /etc/openldap/slapd.d
+ls
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config\0057cn\0075schema'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ls -l /etc/openldap/ldap.keytab
+ktutil -k /etc/openldap/ldap.keytab list
+kinit -k -t /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM
+klist
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+grep -nE 'KRB5_KTNAME|cfgdir|listen_uris' /etc/conf.d/slapd
+cfgdir="/etc/openldap/slapd.d"
+listen_uris="ldap:/// ldapi://%2frun%2fopenldap%2fslapd.sock"
+KRB5_KTNAME="/etc/openldap/ldap.keytab"
+tr '\0' '\n' < /proc/$(pidof slapd)/environ | grep -E 'KRB5|SASL'
+env | grep -E '^(KRB5|SASL|LDAP)'
+kinit -k -t /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM
+KRB5CCNAME=FILE:/tmp/krb5cc_0 ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+logread | grep -Ei 'slapd|sasl|gssapi|kerberos' | tail -30
+ps aux | grep -E '[s]lapd|[s]yslogd|[s]yslog-ng|[]busybox syslog'
+ps | grep -E 'slapd|syslogd|syslog-ng'
+tail -50 /var/log/messages
+ls -l /etc/openldap/ldap.keytab && id ldap
+tr '\0' '\n' < /proc/$(pidof slapd)/environ | grep -E '^(KRB5_KTNAME|KRB5CCNAME|SASL_PATH)='
+su ldap -s /bin/sh -c 'ktutil -k /etc/openldap/ldap.keytab list'
+su ldap -s /bin/sh -c 'kinit -k -t /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM'
+su ldap -s /bin/sh -c 'klist'
+su ldap -s /bin/sh -c 'KRB5CCNAME=FILE:/tmp/krb5cc_101 ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com'
+apk info -e cyrus-sasl-gssapiv2 && apk info -e cyrus-sasl
+apk info -R cyrus-sasl-gssapiv2
+ldd /usr/lib/sasl2/libgssapiv2.so
+ls -la /usr/lib/sasl2/
+ldapsearch -VV
+su ldap -s /bin/sh -c 'KRB5CCNAME=FILE:/tmp/krb5cc_101 gss-client -d -port 389 ipmaia-tiwm-agrsi-2026-1.tiwmo2.com ldap teste'
+apk search -x '*heimdal*'
+exit
+ktutil -k /etc/openldap/ldap.keytab list
+tr '\0' '\n' < /proc/$(pidof slapd)/environ | grep '^KRB5_KTNAME='
+su ldap -s /bin/sh -c 'kinit -k -t /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM'
+su ldap -s /bin/sh -c 'klist'
+su ldap -s /bin/sh -c 'KRB5CCNAME=FILE:/tmp/krb5cc_101 ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com'
+tail -30 /var/log/messages
+find /etc /usr/lib/sasl2 -maxdepth 3 -type f -name 'slapd.conf' -print
+cat /etc/openldap/slapd.conf
+grep -RniE 'sasl-host|sasl-realm|sasl-secprops|sasl-regexp|olcSasl' /etc/openldap/slapd.d
+tr '\0' '\n' < /proc/$(pidof slapd)/environ | grep -Ei '^(KRB5|SASL|LDAP)'
+apk info -e cyrus-sasl
+apk info | grep -i sasl
+apk info -W /usr/lib/libsasl.so.3
+ls -l /usr/lib/*sasl* /usr/lib/sasl2/*
+ldd /usr/lib/sasl2/libgssapiv2.so.3.0.0
+ldapsearch -VV
+ls -ld /usr/lib/sasl2
+ls -l /usr/lib/sasl2/libgssapiv2.so*
+apk info -W /usr/lib/sasl2/libgssapiv2.so.3.0.0
+~
+apk info -W /usr/lib/libsasl2.so.3
+grep -E 'SASL_PATH|KRB5_KTNAME|KRB5CCNAME' /proc/$(pidof slapd)/environ | tr '\0' '\n'
+ldapwhoami -d 1 -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+klist
+KRB5CCNAME=FILE:/tmp/krb5cc_0 ldapwhoami -d 1 -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+KRB5CCNAME=FILE:/tmp/krb5cc_0 kvno ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+command -v kinit klist ktutil kadmin gss-client
+apk info -W /usr/bin/kinit
+ls -l /usr/lib/libgssapi*
+ldd /usr/lib/sasl2/libgssapiv2.so.3.0.0
+apk info -a cyrus-sasl-gssapiv2
+grep -RniE 'sasl|olcSecurity|olcAuthz' /etc/openldap/slapd.d
+ps | grep '[s]lapd'
+su ldap -s /bin/sh -c 'kinit -k -t /etc/openldap/ldap.keytab ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM'
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+su ldap -s /bin/sh -c 'ldapwhoami -d 1 -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com'
+tail -25 /var/log/messages
+grep -n 'KRB5_KTNAME' /etc/conf.d/slapd /etc/init.d/slapd
+su ldap -s /bin/sh -c 'KRB5_KTNAME=/etc/openldap/ldap.keytab kinit -k ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM'
+tr '\0' '\n' < /proc/1738/environ | grep '^KRB5_'
+grep -E 'GSSAPI|SASL|slapd' /var/log/messages | tail -15
+id ldap && ls -l /etc/openldap/ldap.keytab
+find /usr /bin /sbin -type f -name ktutil 2>/dev/null
+ktutil -k /etc/openldap/ldap.keytab list
+apk info -W /usr/lib/libgssapi.so.3
+apk info -a heimdal-libs
+grep -i gssapiv2 /proc/1738/maps
+grep -E '^(Uid|Gid|Groups):' /proc/1738/status
+ls -l /etc/openldap/ldap.keytab
+su ldap -s /bin/sh -c 'KRB5_KTNAME=/etc/openldap/ldap.keytab kinit -k ldap/ipmaia-tiwm-agrsi-2026-1.tiwmo2.com@TIWMO2.COM'
+grep -E '^(KRB5|SASL)' /proc/1738/environ | tr '\0' '\n'
+grep -RniE 'olcSasl|olcAuthz|olcSecurity' /etc/openldap/slapd.d
+ls
+cd shelldap
+ls
+cd shelldap
+ls
+cd slap.d
+cd slapd.d
+ls
+cd cn=config
+ls
+mv
+mk
+ls
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config\0057cn\0075schema'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+cd ..
+rc-service ldap restart
+rc-service slapd restart
+shelldap
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "ou=Users,o=maze" "(objectClass=*)" dn uid
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "o=maze" "(objectClass=*)" dn objectClass
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" "(objectClass=*)" dn objectClass
+cd slapd.d
+ls
+cd cn=config
+ls
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Users,o=maze" "(objectClass=posixAccount)" dn uid uidNumber gidNumber homeDirectory loginShell
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Groups,o=maze" "(objectClass=posixGroup)" dn cn gidNumber memberUid
+cd
+rc-service slapd restart
+ss -lntp | grep slapd
+apk add iproute2
+ss -lntp | grep slapd
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" "(|(uidNumber=2001)(objectClass=posixGroup))" dn objectClass uidNumber cn gidNumber memberUid
+exit
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" "(|(uidNumber=2001)(objectClass=posixGroup))" dn objectClass uidNumber cn gidNumber memberUid
+rc status
+rc-status
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" "(|(uidNumber=2001)(objectClass=posixGroup))" dn objectClass uidNumber cn gidNumber memberUid
+shelldap
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Users,o=maze" "(uidNumber=2001)" dn uid uidNumber
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" "(gidNumber=100)" dn objectClass cn gidNumber
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Groups,o=maze" "(objectClass=*)" dn objectClass cn gidNumber
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" "(cn=users)" dn objectClass cn gidNumber
+cat > /root/group-users.ldif <<'EOF'
+dn: cn=users,ou=Groups,o=maze
+objectClass: top
+objectClass: posixGroup
+cn: users
+gidNumber: 100
+EOF
+cat /root/group-users.ldif
+ldapadd -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -f /root/group-users.ldif
+cat > /root/pedromora.ldif <<'EOF'
+dn: uid=pedromora,ou=Users,o=maze
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: pedromora
+cn: Pedro Mora
+sn: Mora
+uidNumber: 2001
+gidNumber: 100
+homeDirectory: /home/pedromora
+loginShell: /bin/false
+EOF
+cat /root/pedromora.ldif
+ldapadd -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -f /root/pedromora.ldif
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "uid=pedromora,ou=Users,o=maze" -s base "(objectClass=posixAccount)" uid uidNumber gidNumber homeDirectory
+rc-service slapd restart
+rc-service openldap restart
+kadmin -l get pedromora@TIWMO2.COM
+exit
+rc-service slapd restart
+ip addr
+rc-service slapd status
+netstat -lntp
+ldapsearch -x -LLL -b "" -s base namingContexts
+ldapsearch -x -LLL -b "o=maze" dn
+ldapsearch -x -LLL -D "cn=admin,o=maze" -W -b "o=maze" dn
+ldapwhoami -x -D "cn=admin,o=maze" -W
+ldapwhoami -x
+ldapwhoami -x -D "cn=jellyfin,ou=Security,o=maze" -W
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+rc-service slapd restart
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+base64 -D
+base64 -d
+nano 
+ls
+cat olcDatabase=\{1\}mdb.ldif
+nano olcDatabase=\{1\}mdb.ldif
+rc-service slapd restart
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+rc-service slapd restart
+cat olcDatabase=\{1\}mdb.ldif
+mc
+ps -A
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ldapsearch -Y EXTERNAL -H ldapi:/// -b "olcDatabase={1}mdb,cn=config" -LLL olcAccess
+slapacl -F /etc/ldap/slapd.d -D "cn=jellyfin,ou=Security,o=maze" -b "uid=gui,ou=Users,o=maze" entry/read objectClass/read uid/read cn/read mail/read
+slapacl -F /etc/openldap/slapd.d -D "cn=jellyfin,ou=Security,o=maze" -b "uid=gui,ou=Users,o=maze" entry/read objectClass/read uid/read cn/read mail/read
+ldapsearch -Y EXTERNAL -H ldapi:/// -b "olcDatabase={1}mdb,cn=config" -LLL olcAccess
+ldapsearch -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "olcDatabase={1}mdb,cn=config" -LLL olcAccess
+ls -l /etc/openldap/slapd.d/cn=config/
+grep -n -A30 -B2 'olcAccess' '/etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif'
+grep -E '^(olcSuffix|olcRootDN|olcAccess)' '/etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif'
+ps | grep slapd
+find /run /var/run /var/lib/openldap -type s 2>/dev/null
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b "olcDatabase={1}mdb,cn=config" -LLL olcAccess
+apk update && apk add cyrus-sasl-gssapiv2 krb5
+chown ldap:ldap /etc/openldap/ldap.keytab
+chmod 600 /etc/openldap/ldap.keytab
+echo 'export KRB5_KTNAME="/etc/openldap/ldap.keytab"' >> /etc/conf.d/slapd
+ls -la /etc/openldap/
+grep -nE 'KRB5_KTNAME|export|conf.d/slapd' /etc/init.d/slapd /etc/conf.d/slapd
+apk add cyrus-sasl-gssapiv2
+cat /etc/conf.d/slapd
+cat /etc/openldap/slapd.d/cn=config.ldif
+klist -k /etc/openldap/ldap.keytab
+ldapsearch -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b "cn=config"
+ldapsearch -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b "o=maze"
+ktutil -k /etc/openldap/ldap.keytab list
+rc-service slapd restart
+ls -la /etc/openldap/slapd.d/cn=config/
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={1}*.ldif
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "o=maze" -s base "(objectClass=*)" dn
+ldapsearch -x -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -s base -b "" supportedSASLMechanisms
+ldapsearch -x -D "cn=admin,o=maze" -W -b "o=maze" "(objectClass=inetOrgPerson)" dn uid
+cat <<EOF > /tmp/kerberos-map.ldif
+dn: cn=config
+changetype: modify
+add: olcAuthzRegexp
+olcAuthzRegexp: {0}uid=([^,]*),cn=tiwmo2.com,cn=gssapi,cn=auth uid=\$1,ou=Users,o=maze
+EOF
+ldapmodify -x -D "cn=admin,cn=config" -W -f /tmp/kerberos-map.ldif
+kinit pedrosilva
+kilist
+liçist
+kilist
+klist
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "o=maze" "(uid=pedrosilva)"
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ldapsearch -x -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -s base -b "" supportedSASLMechanisms
+ldapsearch -x -D "cn=admin,o=maze" -w lilith -b "o=maze" "(objectClass=inetOrgPerson)" dn uid
+ldapsearch -x -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -s base -b "" supportedSASLMechanisms
+ldapsearch -x -D "cn=admin,o=maze" -w lilith -b "o=maze" "(objectClass=inetOrgPerson)" dn uid
+exit
+cat <<EOF > /tmp/kerberos-map.ldif
+dn: cn=config
+changetype: modify
+add: olcAuthzRegexp
+olcAuthzRegexp: {0}uid=([^,]*),cn=gssapi,cn=auth uid=\$1,ou=Users,o=maze
+EOF
+ldapmodify -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -f /tmp/kerberos-map.ldif
+kinit pedromora
+kinit gui
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "o=maze" "(uid=pedromora)"
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+ldapmodify -x -D "cn=admin,o=maze" -w lilith -f /tmp/kerberos-map.ldif
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "o=maze" "(uid=gui)"
+ldapsearch -Y EXTERNAL -H ldapi://%2frun%2fopenldap%2fslapd.sock -b "" -s base namingContexts
+rc-service slapd stop
+cp -rp /etc/openldap/slapd.d /etc/openldap/slapd.d.bak
+slapcat -n 0 -l /tmp/config_backup.ldif
+awk '/^dn: cn=config$/ { print; print "olcAuthzRegexp: {0}uid=([^,]*),cn=gssapi,cn=auth uid=$1,ou=Users,o=maze"; next }1' /tmp/config_backup.ldif > /tmp/config_novo.ldif
+rm -rf /etc/openldap/slapd.d/*
+slapadd -n 0 -F /etc/openldap/slapd.d -l /tmp/config_novo.ldif
+chown -R ldap:ldap /etc/openldap/slapd.d
+rc-service slapd start
+rm -f /tmp/config_backup.ldif /tmp/config_novo.ldif /tmp/kerberos-map.ldif
+ldapwhoami -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "o=maze" "(uid=gui)"
+ldapsearch -Y GSSAPI -H ldap://ipmaia-tiwm-agrsi-2026-1.tiwmo2.com -b "uid=gui,ou=Users,o=maze" -s base
+exit
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start
+rc-update add zabbix-agent2 default
+exit
+mv
+mk
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057shelldap'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057openldap'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+ls
+cp olcDatabase=\{1\}mdb.ldif mdb.ldif.bak
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057root\0057slapd\0056d\0057cn\0075config'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+ls
+ls -l
+chown -R ldap:ldap .
+ls -l
+cd ..
+cd
+ssh root@10.42.21.1
+rc-service slapd restart
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057openldap'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+rc-service slapd restart
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+shelldap
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057openldap'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d'`"
+ cd "`printf '%b' '\0057etc\0057openldap\0057slapd\0056d\0057cn\0075config'`"
+rc-service slapd restart
+slapcat -n 1 | grep '^olcAccess:'
+slapcat -n 1 | grep -E '^(dn:|olcSuffix:|olcAccess:|olcRootDN:)'
+slapcat -n 0 | grep -E '^(dn: olcDatabase|olcDatabase:|olcSuffix:|olcRootDN:|olcAccess:)'
+slapcat -n 0 | sed -n '/dn: olcDatabase={1}mdb,cn=config/,/dn: olcDatabase={2}monitor,cn=config/p'
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Security,o=maze" "(uid=nslcd-reader)" dn uid objectClass
+cat <<'EOF' > /tmp/nslcd-reader.ldif
+dn: uid=nslcd-reader,ou=Security,o=maze
+objectClass: top
+objectClass: account
+objectClass: simpleSecurityObject
+uid: nslcd-reader
+description: Read-only account for nslcd
+userPassword: {SSHA}SUBSTITUIR_POR_HASH
+EOF
+cat /tmp/nslcd-reader.ldif
+nano  /tmp/nslcd-reader.ldif
+cat /tmp/nslcd-reader.ldif
+slappasswd
+HASH="$(slappasswd)" && cat > /tmp/nslcd-reader.ldif <<EOF
+dn: uid=nslcd-reader,ou=Security,o=maze
+objectClass: top
+objectClass: account
+objectClass: simpleSecurityObject
+uid: nslcd-reader
+description: Read-only account for nslcd
+userPassword: $HASH
+EOF
+ldapadd
+ldapadd -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -f /tmp/nslcd-reader.ldif
+nano  /tmp/nslcd-reader.ldif
+ldapadd -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -f /tmp/nslcd-reader.ldif
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "uid=nslcd-reader,ou=Security,o=maze" -s base dn uid objectClass
+ldapwhoami -x -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=posixAccount)" uid uidNumber gidNumber homeDirectory loginShell
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s one "(uid=gui)" dn
+echo $?
+slapcat -n 0 -l /root/ldap-config-backup.ldif
+slapcat -n 0 | grep '^olcAccess:'
+ls -lh /root/ldap-config-backup.ldif
+grep -n -E '^(dn: olcDatabase=|olcAccess:)' /root/ldap-config-backup.ldif
+sed -n '914,947p' /root/ldap-config-backup.ldif
+python3 --version
+command -v awk; command -v slapcat
+awk 'BEGIN{RS="";FS="\n"} /^dn: olcDatabase=\{1\}mdb,cn=config/ {for(i=1;i<=NF;i++) if($i~/^olcAccess:/ || $i~/^ /) print $i}' /root/ldap-config-backup.ldif
+slapcat -?
+awk 'BEGIN{RS="";FS="\n"} /^dn: olcDatabase=\{1\}mdb,cn=config/ {p=""; for(i=1;i<=NF;i++){if(substr($i,1,1)==" ") p=p substr($i,2); else {if(p!="") print p; p=$i}} if(p!="") print p}' /root/ldap-config-backup.ldif
+slaptest -V
+slaptest -u -F /etc/openldap/slapd.d
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Groups,o=maze" -s one "(objectClass=posixGroup)" dn objectClass cn gidNumber memberUid
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=posixAccount)" dn objectClass uid cn sn uidNumber gidNumber homeDirectory loginShell
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "uid=nslcd-reader,ou=Security,o=maze" -s base "(objectClass=*)" dn objectClass uid
+exit
+ldapwhoami -x -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s one "(uid=gui)" dn
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "ou=Users,o=maze" -s base "(objectClass=*)" dn objectClass
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=*)" dn objectClass uid
+slapcat -n 0 | awk 'BEGIN{RS="";FS="\n"} /^dn: olcDatabase=\{1\}mdb,cn=config/ {p=""; for(i=1;i<=NF;i++){if(substr($i,1,1)==" ") p=p substr($i,2); else {if(p!="") print p; p=$i}} if(p!="") print p}' | grep '^olcAccess:'
+exit
+find /etc/openldap /usr/lib /usr/libexec -iname '*smbk5pwd*' -o -iname '*samba*.schema' -o -iname '*krb5*kdc*.schema' 2>/dev/null
+exit
+ldapsearch -Y EXTERNAL -H ldapi:/// -LLL -b "olcDatabase={1}mdb,cn=config" -s base olcAccess
+rc-service slapd status
+ps | grep '[s]lapd'
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2fopenldap%2fslapd.sock -LLL -b "olcDatabase={1}mdb,cn=config" -s base olcAccess
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2fopenldap%2fslapd.sock -LLL -b "cn=config" -s one "(objectClass=olcDatabaseConfig)" dn
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2fopenldap%2fslapd.sock -LLL -b "" -s base namingContexts
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2fopenldap%2fslapd.sock -LLL -b "cn=config" -s base dn
+ls -la /etc/openldap/slapd.d/
+cat /etc/openldap/slapd.d/cn=config.ldif
+find /etc/openldap/slapd.d/cn=config -type f
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "ou=Security,o=maze" "(uid=nslcd-reader)" dn uid objectClass
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "ou=Security,o=maze" -s base dn objectClass
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "ou=Security,o=maze" "(objectClass=*)" dn uid
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Security,o=maze" "(uid=nslcd-reader)" dn uid objectClass
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "uid=nslcd-reader,ou=Security,o=maze" -W -b "uid=gui,ou=Users,o=maze" -s base "(objectClass=*)" dn uid uidNumber gidNumber homeDirectory loginShell
+ldapsearch -x -LLL -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Users,o=maze" "(uid=gui)" dn uid uidNumber gidNumber homeDirectory
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "uid=gui,ou=Users,o=maze" -s base dn
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2fopenldap%2fslapd.sock -LLL -b "o=maze" -s base dn objectClass
+rc-service slapd status
+ldapsearch -x -LLL -H ldap://127.0.0.1 -b "" -s base namingContexts
+ls -lah /var/lib/openldap/openldap-data/
+ls -lh /root/ldap-config-backup.ldif
+slapcat -n 1 -b "o=maze" -l /tmp/maze-check.ldif
+slapcat -F /etc/openldap/slapd.d -b "o=maze" -l /tmp/maze-check.ldif
+ls -lh /tmp/maze-check.ldif
+grep -E '^dn: (uid=gui|uid=pedromora),' /tmp/maze-check.ldif
+klist
+hostname
+exit
+slapcat -F /etc/openldap/slapd.d -b "cn=config" | grep -A 35 -B 5 'olcDatabase={1}mdb'
+slapcat -F /etc/openldap/slapd.d -b "cn=config" | grep '^olcAccess:'
+slapcat -F /etc/openldap/slapd.d -b "cn=config" | grep -E '^olcAccess: \{(6|7|8|9)\}'
+slapcat -F /etc/openldap/slapd.d -b "cn=config" | grep '^olcAccess:' | fold -w 120
+grep -n -A 4 -B 1 'olcAccess: {7}\|olcAccess: {8}\|olcAccess: {9}' /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+sed -n '56,85p' /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+slapcat -F /etc/openldap/slapd.d -b "o=maze" | grep -A 25 '^dn: uid=gui,ou=Users,o=maze'
+slapcat -F /etc/openldap/slapd.d -b "o=maze" | grep -A 15 '^dn: cn=.*ou=Groups,o=maze'
+slapcat -F /etc/openldap/slapd.d -b "cn=users,ou=Groups,o=maze"
+cp -a /etc/openldap/slapd.d /root/slapd-config-backup-$(date +%Y%m%d-%H%M%S)
+ls -ld /root/slapd-config-backup-*
+sed -n '35,58p' /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+ldapwhoami -Y EXTERNAL -H ldapi:///
+ls -l /run/openldap/slapd.sock
+ldapwhoami -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b "cn=config" -s base dn olcDatabase
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b "" -s base namingContexts
+ls -la /etc/openldap/slapd.d/
+ls -la /etc/openldap/slapd.d/cn=config/
+grep -n -A 35 'olcAccess:' /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+slapcat -F /etc/openldap/slapd.d -b "o=maze" | grep -A 12 '^dn: uid=nslcd-reader,'
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+cat /etc/openldap/slapd.d/cn=config.ldif
+rc-service slapd status
+ps | grep '[s]lapd'
+which slapacl
+slapacl -F /etc/openldap/slapd.d -D "uid=nslcd-reader,ou=Security,o=maze" -b "uid=gui,ou=Users,o=maze" uidNumber
+slapacl -F /etc/openldap/slapd.d -D "uid=nslcd-reader,ou=Security,o=maze" -b "uid=gui,ou=Users,o=maze" entry
+slapacl -F /etc/openldap/slapd.d -D "cn=admin,o=maze" -b "uid=gui,ou=Users,o=maze" uidNumber
+ldapsearch -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W -b "ou=Users,o=maze" "(uid=gui)" dn uid uidNumber gidNumber
+ldapwhoami -x -H ldap://127.0.0.1 -D "cn=admin,o=maze" -W
+which ldapmodify
+slapacl -F /etc/openldap/slapd.d -D "uid=nslcd-reader,ou=Security,o=maze" -b "uid=gui,ou=Users,o=maze" entry uid objectClass uidNumber gidNumber homeDirectory loginShell
+grep -E '^olcRootDN:|^olcRootPW:' /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+ldapsearch -Y EXTERNAL -H ldapi://%2Frun%2Fopenldap%2Fslapd.sock -b "" -s base supportedSASLMechanisms
+slaptest -V
+slaptest -F /etc/openldap/slapd.d -n 0 -u
+which slapacl
+ls /usr/sbin/slap*
+ls -ld /etc/openldap/slapd.d/cn=config /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+grep -R -n 'olcRootPW\|olcAuthzPolicy\|olcAuthzRegexp' /etc/openldap/slapd.d/
+slapmodify
+exit
+echo "===== LDAP DATABASE ====="
+grep -E 'olcSuffix|olcRootDN|olcAccess' \
+/etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+echo "===== LDAP USERS ====="
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber objectClass
+echo "===== LDAP SERVICES ====="
+rc-service slapd status
+rc-service nslcd status
+echo "===== NSLCD CONFIG ====="
+cat /etc/nslcd.conf
+echo "===== LDAP PORTS ====="
+ss -lntp | grep -E ':389|:636'
+exit
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber objectClass
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "o=maze" "(uid=nslcd-reader)" \
+dn uid objectClass
+echo "===== LDAP ACCESS RULES ====="
+grep -n -A 15 'olcAccess:' \
+/etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "cn=admin,o=maze" -W \
+-b "uid=nslcd-reader,ou=Security,o=maze" \
+"(objectClass=simpleSecurityObject)" dn uid
+ldapwhoami -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W
+ldapwhoami -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber homeDirectory loginShell objectClass
+cp -a /etc/openldap/slapd.d \
+/root/slapd.d.backup-antes-nslcd-reader
+nano /root/acl-nslcd-reader.ldif
+ldapmodify -Y EXTERNAL -H ldapi:/// \
+-f /root/acl-nslcd-reader.ldif
+rc-service slapd status
+ss -lxnp | grep -i ldap
+ls -l /run/slapd/ /var/run/slapd/ 2>/dev/null
+ps aux | grep '[s]lapd'
+ldapmodify -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-f /root/acl-nslcd-reader.ldif
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber homeDirectory loginShell objectClass
+ldapmodify -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-f /root/acl-nslcd-reader.ldif
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber homeDirectory loginShell objectClass
+ldapsearch -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-b "olcDatabase={0}config,cn=config" \
+-s base olcRootDN olcAccess
+ldapsearch -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-b "cn=config" -s base olcAccess
+ls -la /etc/openldap/slapd.d/
+ls -la /etc/openldap/slapd.d/cn=config/
+ls -la /etc/openldap/slapd.d/cn=config/olcDatabase*
+ldapsearch -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-b "" -s base namingContexts
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+cat /etc/openldap/slapd.d/cn=config.ldif
+cat /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+command -v slapcat
+command -v slapadd
+command -v slaptest
+command -v slappasswd
+slapcat -n 0 -F /etc/openldap/slapd.d
+slaptest -u -F /etc/openldap/slapd.d
+ls -l /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+command -v slapmodify
+command -v slapadd
+command -v slapcat
+ls -ld /root/slapd.d.backup-antes-nslcd-reader
+slapmodify -? 2>&1 | head -80
+slapmodify -VV
+ls -la /root/slapd.d.backup-antes-nslcd-reader/cn=config/
+rc-service slapd status
+ps | grep '[s]lapd'
+cp -a /etc/openldap/slapd.d \
+/root/slapd.d.backup-antes-recuperacao
+ls -ld /root/slapd.d.backup-antes-recuperacao
+slaptest -u -F /root/slapd.d.backup-antes-recuperacao
+find /root/slapd.d.backup-antes-recuperacao -type f -ls
+diff -qr /etc/openldap/slapd.d \
+/root/slapd.d.backup-antes-recuperacao
+slapmodify -u -F /etc/openldap/slapd.d -n 0
+slapmodify -u -F /root/slapd.d.backup-antes-recuperacao -n 0
+slapmodify -v -F /etc/openldap/slapd.d -n 0
+grep -n -E '^(dn:|olcDatabase:|olcRootDN:|olcRootPW:|olcAccess:)' \
+/etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+ps | grep '[s]lapmodify'
+slapcat -F /etc/openldap/slapd.d -n 0 \
+-l /root/config-ldap-antes-recuperacao.ldif
+ls -lh /root/config-ldap-antes-recuperacao.ldif
+grep -n -A 8 -B 3 'olcDatabase={0}config' \
+/root/config-ldap-antes-recuperacao.ldif
+sed -n '870,895p' /root/config-ldap-antes-recuperacao.ldif
+grep -n -E '^dn:|^olcRootDN:|^olcRootPW:' \
+/root/config-ldap-antes-recuperacao.ldif
+slapd -VV 2>&1
+slapmodify -v -F /etc/openldap/slapd.d -n 0 -l /dev/null
+cat > /root/recuperar-cn-config.ldif <<'EOF'
+dn: olcDatabase={0}config,cn=config
+changetype: modify
+replace: olcAccess
+olcAccess: {0}to * by dn.exact="gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth" manage by * none
+EOF
+cat /root/recuperar-cn-config.ldif
+slapmodify -u -F /etc/openldap/slapd.d -n 0 \
+-l /root/recuperar-cn-config.ldif
+rc-service slapd status
+rc-service slapd stop
+rc-service slapd status
+ps | grep '[s]lapd'
+slapmodify -v -F /etc/openldap/slapd.d -n 0 \
+-l /root/recuperar-cn-config.ldif
+slaptest -u -F /etc/openldap/slapd.d
+grep -n -E '^(dn:|olcAccess:|olcRootDN:)' \
+/etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+rc-service slapd start
+rc-service slapd status
+logread | tail -80
+cat /var/log/messages | tail -80
+sed -n '18,25l' /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+/usr/sbin/slapd -d 1 \
+-u ldap -g ldap \
+-h 'ldap:/// ldapi://%2frun%2fopenldap%2fslapd.sock' \
+-F /etc/openldap/slapd.d
+ls -l /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+ls -ld /etc/openldap/slapd.d
+ls -ld /etc/openldap/slapd.d/cn=config
+ls -l /root/slapd.d.backup-antes-recuperacao/cn=config/olcDatabase={0}config.ldif
+chown ldap:ldap /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+chmod 600 /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+ls -l /etc/openldap/slapd.d/cn=config/olcDatabase={0}config.ldif
+slaptest -u -F /etc/openldap/slapd.d
+rc-service slapd start
+rc-service slapd status
+ldapsearch -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-b "olcDatabase={0}config,cn=config" \
+-s base olcAccess olcRootDN
+ldapsearch -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock \
+-b "olcDatabase={1}mdb,cn=config" \
+-s base olcAccess
+ldapmodify -Y EXTERNAL \
+-H ldapi://%2frun%2fopenldap%2fslapd.sock <<'EOF'
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+delete: olcAccess
+olcAccess: {5}to dn.subtree="ou=Users,o=maze" by dn="cn=redmine,ou=Security,o=maze" read by dn="cn=jellyfin,ou=Security,o=maze" read
+-
+add: olcAccess
+olcAccess: {5}to dn.subtree="ou=Users,o=maze" by dn.exact="uid=nslcd-reader,ou=Security,o=maze" read by dn="cn=redmine,ou=Security,o=maze" read by dn="cn=jellyfin,ou=Security,o=maze" read
+EOF
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber homeDirectory loginShell objectClass
+ldapsearch -x -H ldap://127.0.0.1:389 \
+-D "uid=nslcd-reader,ou=Security,o=maze" -W \
+-b "ou=Users,o=maze" "(uid=gui)" \
+dn uid uidNumber gidNumber homeDirectory loginShell objectClass
+rc-service heimdal-kdc status
+ps -o pid,ppid,stat,args | grep '[k]dc'
+klist
+exit
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+kinit gui
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+kinit gui
+klist
+ldapwhoami -Y GSSAPI -H ldap://10.42.21.1
+klist
+hostname -f
+getent hosts ipmaia-tiwm-agrsi-2026-1.tiwmo2.com
+exit
+getent.ldap passwd gui
+getent passwd gui
+id gui
+getent.ldap passwd gui
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "ou=Users,o=maze" \
+"(objectClass=posixAccount)" \
+uid uidNumber gidNumber homeDirectory
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "ou=Users,o=maze" \
+"(objectClass=posixAccount)" \
+uid uidNumber gidNumber homeDirectory
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "ou=Groups,o=maze" \
+"(objectClass=posixGroup)" \
+cn gidNumber memberUid
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "ou=Users,o=maze" \
+"(objectClass=posixAccount)" \
+uid uidNumber gidNumber
+apk info -L samba-winbind | grep -E 'init.d|winbindd'
+ldapsearch -LLL -Y EXTERNAL -H ldapi:/// \
+-b "cn=schema,cn=config" \
+"(objectClass=olcSchemaConfig)" cn
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "uid=gui,ou=Users,o=maze" \
+"(objectClass=*)" \
+dn objectClass uid uidNumber gidNumber sambaSID \
+sambaNTPassword sambaLMPassword sambaPwdLastSet sambaAcctFlags
+ldapsearch -LLL -Y EXTERNAL -H ldapi:/// \
+-b "cn=schema,cn=config" \
+"(objectClass=olcSchemaConfig)" cn
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "uid=gui,ou=Users,o=maze" \
+"(objectClass=*)" \
+dn objectClass uid uidNumber gidNumber sambaSID \
+sambaNTPassword sambaLMPassword sambaPwdLastSet sambaAcctFlags
+rc-service slapd status
+ls -la /run/openldap/
+ss -lx | grep -E 'ldap|slapd'
+find /etc/openldap /usr/share -iname '*samba*.schema' -o -iname '*samba*.ldif' 2>/dev/null
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "cn=schema,cn=config" \
+"(objectClass=olcSchemaConfig)" cn
+ldapsearch -LLL -x \
+-H ldap://10.42.21.1 \
+-D "cn=admin,o=maze" -W \
+-b "cn=schema,cn=config" \
+"(objectClass=olcSchemaConfig)" cn
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2Frun%2Fopenldap%2Fslapd.sock \
+-b "cn=config" -s base dn
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2Frun%2Fopenldap%2Fslapd.sock \
+-b "cn=schema,cn=config" \
+"(objectClass=olcSchemaConfig)" cn
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2Frun%2Fopenldap%2Fslapd.sock \
+-b "cn=schema,cn=config" \
+"(cn=*samba*)" cn
+apk search samba
+find / -type f \( -name 'samba.schema' -o -name 'samba.ldif' \) 2>/dev/null
+find /etc/openldap/slapd.d/cn=config -maxdepth 2 -type f
+head -80 /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -nE '^(objectClass|attributeType)' \
+/tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -nE '^(include|objectIdentifier)' \
+/tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -nE '^[[:space:]]*(attributetype|objectclass)[[:space:]]*\(' \
+/tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -niE "NAME.*(sambaSID|sambaNTPassword|sambaLMPassword|sambaAcctFlags|sambaPwdLastSet|sambaDomainName)" \
+/tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -niE "NAME.*(sambaSamAccount|sambaDomain|sambaGroupMapping)" \
+/tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+sed -n '190,225p' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+sed -n '300,330p' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+sed -n '540,570p' /tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+grep -n -A20 -B5 "NAME 'sambaDomain'" \
+/tmp/forge-samba-schema/samba-4.23.8/examples/LDAP/samba.schema
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2Frun%2Fopenldap%2Fslapd.sock \
+-b "olcDatabase={5}mdb,cn=config" \
+-s base olcSuffix olcAccess
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2Frun%2Fopenldap%2Fslapd.sock \
+-b "cn=config" \
+"(objectClass=olcDatabaseConfig)" \
+dn olcDatabase olcSuffix olcAccess
+ldapsearch -LLL -Y EXTERNAL \
+-H ldapi://%2Frun%2Fopenldap%2Fslapd.sock \
+-b "cn=config" \
+"(olcTLSCertificateFile=*)" \
+dn olcTLSCertificateFile olcTLSCertificateKeyFile olcTLSCACertificateFile
+grep -nE 'TLS|cert|key|olcDatabase|include' /etc/openldap/slapd.conf
+find /etc/ssl /etc/openldap -type f \
+\( -name '*.crt' -o -name '*.pem' -o -name '*.key' \) \
+2>/dev/null
+ss -lntp | grep slapd
+ps | grep '[s]lapd'
+find /etc -maxdepth 4 -type f \
+\( -iname '*ca*.crt' -o -iname '*ca*.pem' \
+-o -iname '*cert*.crt' -o -iname '*cert*.pem' \
+-o -iname '*server*.key' \) 2>/dev/null
+apk info | grep -Ei 'openssl|cert|step-ca|easy-rsa'
+openssl version
+cat /etc/apk/repositories
+apk policy openssl
+apk add openssl
+openssl version
+hostname -f
+ip -br addr
+ls -ld /etc/ssl /etc/openldap /var/lib/openldap
+grep -nE 'TLS|olcTLS' \
+/etc/openldap/slapd.d/cn=config.ldif \
+/etc/openldap/slapd.d/cn=config/*.ldif 2>/dev/null
+id ldap
+openssl version
+grep -rn "olcSuffix\|olcRootDN\|suffix\|rootdn" /etc/openldap/ 2>/dev/null
+nano smb.conf
+grep olcRootPW /etc/openldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif
+ls -la /etc/openldap/schema/
+ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/samba.ldif
+apk add openldap-doc samba-common-tools
+samba.schema
+ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/samba.ldif
+apk add samba-doc
+# Encontrar e copiar o samba.schema
+SCHEMA=$(find /usr/share/doc/samba -name "samba.schema" | head -n 1)
+cp "$SCHEMA" /etc/openldap/schema/samba.schema
+# Converter o .schema para .ldif usando o slaptest
+mkdir -p /tmp/schema_conv
+echo "include /etc/openldap/schema/core.schema" > /tmp/schema_conv/conv.conf
+echo "include /etc/openldap/schema/cosine.schema" >> /tmp/schema_conv/conv.conf
+echo "include /etc/openldap/schema/inetorgperson.schema" >> /tmp/schema_conv/conv.conf
+echo "include /etc/openldap/schema/nis.schema" >> /tmp/schema_conv/conv.conf
+echo "include /etc/openldap/schema/samba.schema" >> /tmp/schema_conv/conv.conf
+slaptest -f /tmp/schema_conv/conv.conf -F /tmp/schema_conv
+# Limpar e preparar o LDIF final do Samba
+LDIF_FILE=$(find /tmp/schema_conv/cn=config/cn=schema -name "*samba.ldif")
+sed -i 's/dn: cn={[0-9]*}samba/dn: cn=samba,cn=schema,cn=config/' "$LDIF_FILE"
+sed -i 's/cn: {[0-9]*}samba/cn: samba/' "$LDIF_FILE"
+sed -i '/^structuralObjectClass:/,$d' "$LDIF_FILE"
+# Carregar no OpenLDAP ativo
+ldapadd -Y EXTERNAL -H ldapi:/// -f "$LDIF_FILE"
+rm -rf /tmp/schema_conv && mkdir -p /tmp/schema_conv/out
+# Descarregar o samba.schema oficial
+wget -O /etc/openldap/schema/samba.schema "https://gitlab.com"
+# Criar ficheiro de configuracao temporario fora da pasta de saida
+cat << 'EOF' > /tmp/schema_conv/conv.conf
+include /etc/openldap/schema/core.schema
+include /etc/openldap/schema/cosine.schema
+include /etc/openldap/schema/inetorgperson.schema
+include /etc/openldap/schema/nis.schema
+include /etc/openldap/schema/samba.schema
+EOF
+# Converter para LDIF
+slaptest -f /tmp/schema_conv/conv.conf -F /tmp/schema_conv/out
+# Formatar o ficheiro LDIF gerado
+LDIF_FILE=$(find /tmp/schema_conv/out/cn=config/cn=schema -name "*samba.ldif")
+sed -i 's/dn: cn={[0-9]*}samba/dn: cn=samba,cn=schema,cn=config/' "$LDIF_FILE"
+sed -i 's/cn: {[0-9]*}samba/cn: samba/' "$LDIF_FILE"
+sed -i '/^structuralObjectClass:/,$d' "$LDIF_FILE"
+# Carregar no OpenLDAP ativo
+ldapadd -Y EXTERNAL -H ldapi:/// -f "$LDIF_FILE"
+rm -rf /tmp/schema_conv && mkdir -p /tmp/schema_conv/out
+# Descarregar o ficheiro RAW real do samba.schema oficial
+wget -O /etc/openldap/schema/samba.schema "https://githubusercontent.com"
+# Verificar se comeca por comentario (#) e nao por HTML
+head -n 3 /etc/openldap/schema/samba.schema
+# Converter para LDIF
+cat << 'EOF' > /tmp/schema_conv/conv.conf
+include /etc/openldap/schema/core.schema
+include /etc/openldap/schema/cosine.schema
+include /etc/openldap/schema/inetorgperson.schema
+include /etc/openldap/schema/nis.schema
+include /etc/openldap/schema/samba.schema
+EOF
+slaptest -f /tmp/schema_conv/conv.conf -F /tmp/schema_conv/out
+# Formatar e carregar no OpenLDAP ativo
+LDIF_FILE=$(find /tmp/schema_conv/out/cn=config/cn=schema -name "*samba.ldif")
+sed -i 's/dn: cn={[0-9]*}samba/dn: cn=samba,cn=schema,cn=config/' "$LDIF_FILE"
+sed -i 's/cn: {[0-9]*}samba/cn: samba/' "$LDIF_FILE"
+sed -i '/^structuralObjectClass:/,$d' "$LDIF_FILE"
+ldapadd -Y EXTERNAL -H ldapi:/// -f "$LDIF_FILE"
+cat << 'EOF' > /tmp/samba.ldif
+dn: cn=samba,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: samba
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.24 NAME 'sambaLMPassword' DESC 'LanManager Password' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{32} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.25 NAME 'sambaNTPassword' DESC 'MD4 hash of the unicode password' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{32} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.26 NAME 'sambaAcctFlags' DESC 'Account Flags' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{16} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.27 NAME 'sambaPwdLastSet' DESC 'Timestamp of the last password update' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.28 NAME 'sambaPwdCanChange' DESC 'Timestamp of when the user is allowed to update the password' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.29 NAME 'sambaPwdMustChange' DESC 'Timestamp of when the password will expire' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.30 NAME 'sambaLogonTime' DESC 'Timestamp of last logon' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.31 NAME 'sambaLogoffTime' DESC 'Timestamp of last logoff' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.32 NAME 'sambaKickoffTime' DESC 'Timestamp of when the user will be logged off automatically' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.48 NAME 'sambaBadPasswordCount' DESC 'Bad password attempt count' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.49 NAME 'sambaBadPasswordTime' DESC 'Time of the last bad password attempt' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.55 NAME 'sambaLogonHours' DESC 'Logon Hours' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{42} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.33 NAME 'sambaHomeDrive' DESC 'Driver letter of home directory mapping' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{4} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.34 NAME 'sambaLogonScript' DESC 'Logon script path' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{255} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.35 NAME 'sambaProfilePath' DESC 'Roaming profile path' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{255} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.36 NAME 'sambaUserWorkstations' DESC 'List of user workstations the user is allowed to logon to' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{255} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.37 NAME 'sambaHomePath' DESC 'Home directory UNC path' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{128} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.38 NAME 'sambaDomainName' DESC 'Windows NT domain to which the user belongs' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{128} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.20 NAME 'sambaSID' DESC 'Security ID' EQUALITY caseIgnoreIA5Match SUBSTR caseIgnoreIA5SubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{64} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.23 NAME 'sambaPrimaryGroupSID' DESC 'Primary Group Security ID' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{64} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.51 NAME 'sambaSIDList' DESC 'Security ID List' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{64} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.19 NAME 'sambaGroupType' DESC 'NT Group Type' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.21 NAME 'sambaNextUserRid' DESC 'Next NT rid to give our for users' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.22 NAME 'sambaNextGroupRid' DESC 'Next NT rid to give out for groups' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.39 NAME 'sambaNextRid' DESC 'Next NT rid to give out for anything' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.40 NAME 'sambaAlgorithmicRidBase' DESC 'Base at which the samba RID generation algorithm should operate' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.41 NAME 'sambaShareName' DESC 'Share Name' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.42 NAME 'sambaOptionName' DESC 'Option Name' EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{256} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.43 NAME 'sambaBoolOption' DESC 'A boolean option' EQUALITY booleanMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.7 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.44 NAME 'sambaIntegerOption' DESC 'An integer option' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.45 NAME 'sambaStringOption' DESC 'A string option' EQUALITY caseExactIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.46 NAME 'sambaStringListOption' DESC 'A string list option' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.50 NAME 'sambaPrivName' DESC 'Privilege Name' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.52 NAME 'sambaPrivilegeList' DESC 'Privilege List' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.53 NAME 'sambaTrustFlags' DESC 'Trust Password Flags' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.54 NAME 'sambaPasswordHistory' DESC 'Concatenated MD5 hashes of the salted NT passwords used on this account' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{32} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.58 NAME 'sambaMinPwdLength' DESC 'Minimal password length (default: 5)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.59 NAME 'sambaPwdHistoryLength' DESC 'Length of Password History Entries (default: 0 => off)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.60 NAME 'sambaLogonToChgPwd' DESC 'Force Users to logon for password change (default: 0 => off, 2 => on)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.61 NAME 'sambaMaxPwdAge' DESC 'Maximum password age, in seconds (default: -1 => never expire passwords)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.62 NAME 'sambaMinPwdAge' DESC 'Minimum password age, in seconds (default: 0 => allow immediate password change)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.63 NAME 'sambaLockoutDuration' DESC 'Lockout duration in minutes (default: 30, -1 => forever)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.64 NAME 'sambaLockoutObservationWindow' DESC 'Reset time after lockout in minutes (default: 30)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.65 NAME 'sambaLockoutThreshold' DESC 'Lockout threshold in attempts (default: 0 => never lock)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.66 NAME 'sambaForceLogoff' DESC 'Disconnect Users outside logon hours (default: -1 => off, 0 => on)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.67 NAME 'sambaRefuseMachinePwdChange' DESC 'Allow Machine Password changes (default: 0 => off)' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.68 NAME 'sambaClearTextPassword' DESC 'Clear text password (used for trusted domain passwords)' EQUALITY octetStringMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.40 )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.69 NAME 'sambaPreviousClearTextPassword' DESC 'Previous clear text password (used for trusted domain passwords)' EQUALITY octetStringMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.40 )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.70 NAME 'sambaTrustType' DESC 'Type of trust' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.71 NAME 'sambaTrustAttributes' DESC 'Trust attributes for a trusted domain' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.72 NAME 'sambaTrustDirection' DESC 'Direction of a trust' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.73 NAME 'sambaTrustPartner' DESC 'Fully qualified name of the domain with which a trust exists' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{128} )
+cat << 'EOF' | base64 -d > /tmp/samba.ldif && ldapadd -Y EXTERNAL -H ldapi:/// -f /tmp/samba.ldif
+ZG46IGNuPXNhbWJhLGNuPXNjaGVtYSxjbj1jb25maWcKb2JqZWN0Q2xhc3M6IG9sY1NjaGVtYUNvbmZpZwpjbjogc2FtYmEKb2xjQXR0cmlidXRlVHlwZXM6ICggMS4zLjYuMS40LjEuNzE2NS4yLjEuMjQgTkFNRSAnc2FtYmFMTVBhc3N3b3JkJyBFUVVBTElUWSBjYXNlSWdub3JlSUE1TWF0Y2ggU1lOVEFYIDEuMy42LjEuNC4xLjE0NjYuMTE1LjEyMS4xLjI2ezMyfSBTSU5HTEUtVkFMVUUgKQpvbGNBdHRyaWJ1dGVUeXBlczogKCAxLjMuNi4xLjQuMS43MTY1LjIuMS4yNSBOQU1FICdzYW1iYU5UUGFzc3dvcmQnIEVRVUFMSVRZIGNhc2VJZ25vcmVJQTBNYXRjaCBTWU5UQVggMS4zLjYuMS40LjEuMTQ2Ni4xMTUuMTIxLjEuMjZ7MzJ9IFNJTkdMRS1WQUxVRSApCm9sY0F0dHJpYnV0ZVR5cGVzOiAoIDEuMy42LjEuNC4xLjcxNjUuMi4xLjI2IE5BTUUgJ3NhbWJhQWNjdEZsYWdzJyBFUVVBTElUWSBjYXNlSWdub3JlSUE1TWF0Y2ggU1lOVEFYIDEuMy42LjEuNC4xLjE0NjYuMTE1LjEyMS4xLjI2ezE2fSBTSU5HTEUtVkFMVUUgKQpvbGNBdHRyaWJ1dGVUeXBlczogKCAxLjMuNi4xLjQuMS43MTY1LjIuMS4yNyBOQU1FICdzYW1iYVB3ZExhc3RTZXQnIEVRVUFMSVRZIGludGVnZXJNYXRjaCBTWU5UQVggMS4zLjYuMS40LjEuMTQ2Ni4xMTUuMTIxLjEuMjcgU0lOR0xFLVZBTFVFICkKb2xjQXR0cmlidXRlVHlwZXM6ICggMS4zLjYuMS40LjEuNzE2NS4yLjEuMjggTkFNRSAnc2FtYmFQd2RDYW5DaGFuZ2UnIEVRVUFMSVRZIGludGVnZXJNYXRjaCBTWU5UQVggMS4zLjYuMS40LjEuMTQ2Ni4xMTUuMTIxLjEuMjcgU0lOR0xFLVZBTFVFICkKb2xjQXR0cmlidXRlVHlwZXM6ICggMS4zLjYuMS40LjEuNzE2NS4yLjEuMjkgTkFNRSAnc2FtYmFQd2RNdXN0Q2hhbmdlJyBFUVVBTElUWSBpbnRlZ2VyTWF0Y2ggU1lOVEFYIDEuMy42LjEuNC4xLjE0NjYuMTE1LjEyMS4xLjI3IFNJTkdMRS1WQUxVRSApCm9sY0F0dHJpYnV0ZVR5cGVzOiAoIDEuMy42LjEuNC4xLjcxNjUuMi4xLjMwIE5BTUUgJ3NhbWJhTG9nb25UaW1lJyBFUVVBTElUWSBpbnRlZ2VyTWF0Y2ggU1lOVEFYIDEuMy42LjEuNC4xLjE0NjYuMTE1LjEyMS4xLjI3IFNJTkdMRS1WQUxVRSApCm9sY0F0dHJpYnV0ZVR5cGVzOiAoIDEuMy42LjEuNC4xLjcxNjUuMi4xLjMxIE5BTUUgJ3NhbWJhTG9nb2ZmVGltZScgRVFVQUxJVFkgaW50ZWdlck1hdGNoIFNZTlRBWCAxLjMuNi4xLjQuMS4xNDY2LjExNS4xMjEuMS4yNyBTSU5HTEUtVkFMVUUgKQpvbGNBdHRyaWJ1dGVUeXBlczogKCAxLjMuNi4xLjQuMS43MTY1LjIuMS4zMiBOQU1FICdzYW1iYUtpY2tvZmZUaW1lJyBFUVVBTElUWSBpbnRlZ2VyTWF0Y2ggU1lOVEFYIDEuMy42LjEuNC4xLjE0NjYuMTE1LjEyMS4xLjI3IFNJTkdMRS1WQUxVRSApCm9sY0F0dHJpYnV0ZVR5cGVzOiAoIDEuMy42LjEuNC4xLjcxNjUuMi4xLjQ4IE5BTUUgJ3NhbWJhQmFkUGFzc3dvcmRDb3VudCcgRVFVQUxJVFkgaW50ZWdlck1hdGNoIFNZTlRBWCAxLjMuNi4xLjQuMS4xNDY2LjExNS4xMjEuMS4yNyBTSU5HTEUtVkFMVUUgKQpvbG
+EOF
+cat << 'EOF' > /tmp/samba.ldif
+dn: cn=samba,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: samba
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.24 NAME 'sambaLMPassword' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{32} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.25 NAME 'sambaNTPassword' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{32} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.26 NAME 'sambaAcctFlags' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{16} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.27 NAME 'sambaPwdLastSet' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.28 NAME 'sambaPwdCanChange' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.29 NAME 'sambaPwdMustChange' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+EOF
+ipmaia-tiwm-agrsi-2026-1:~# cat << 'EOF' > /tmp/samba.ldif
+> dn: cn=samba,cn=schema,cn=config
+> objectClass: olcSchemaConfig
+> cn: samba
+> olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.24 NAME 'sambaLMPassword' EQUALITY caseIgnoreIA5Match SYNTA
+X 1.3.6.1.4.1.1466.115.121.1.26{32} SINGLE-VALUE )
+> olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.25 NAME 'sambaNTPassword' EQUALITY caseIgnoreIA5Match SYNTA
+X 1.3.6.1.4.1.1466.115.121.1.26{32} SINGLE-VALUE )
+> olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.26 NAME 'sambaAcctFlags' EQUALITY caseIgnoreIA5Match SYNTAX
+ 1.3.6.1.4.1.1466.115.121.1.26{16} SINGLE-VALUE )
+> olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.27 NAME 'sambaPwdLastSet' EQUALITY integerMatch SYNTAX 1.3.
+6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+> olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.28 NAME 'sambaPwdCanChange' EQUALITY integerMatch SYNTAX 1.
+3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+> olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.29 NAME 'sambaPwdMustChange' EQUALITY integerMatch SYNTAX 1
+.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+> EOF
+ipmaia-tiwm-agrsi-2026-1:~# 
+cat << 'EOF' >> /tmp/samba.ldif
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.30 NAME 'sambaLogonTime' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.31 NAME 'sambaLogoffTime' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.32 NAME 'sambaKickoffTime' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.48 NAME 'sambaBadPasswordCount' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.49 NAME 'sambaBadPasswordTime' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.55 NAME 'sambaLogonHours' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{42} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.33 NAME 'sambaHomeDrive' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{4} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.34 NAME 'sambaLogonScript' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{255} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.35 NAME 'sambaProfilePath' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{255} SINGLE-VALUE )
+EOF
+cat << 'EOF' >> /tmp/samba.ldif
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.36 NAME 'sambaUserWorkstations' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{255} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.37 NAME 'sambaHomePath' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{128} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.38 NAME 'sambaDomainName' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{128} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.20 NAME 'sambaSID' EQUALITY caseIgnoreIA5Match SUBSTR caseIgnoreIA5SubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{64} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.23 NAME 'sambaPrimaryGroupSID' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{64} SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.51 NAME 'sambaSIDList' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{64} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.19 NAME 'sambaGroupType' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.21 NAME 'sambaNextUserRid' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.22 NAME 'sambaNextGroupRid' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.39 NAME 'sambaNextRid' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.40 NAME 'sambaAlgorithmicRidBase' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.54 NAME 'sambaPasswordHistory' EQUALITY caseIgnoreIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{32} )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.58 NAME 'sambaMinPwdLength' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.59 NAME 'sambaPwdHistoryLength' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.60 NAME 'sambaLogonToChgPwd' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.61 NAME 'sambaMaxPwdAge' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.62 NAME 'sambaMinPwdAge' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.63 NAME 'sambaLockoutDuration' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.64 NAME 'sambaLockoutObservationWindow' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.65 NAME 'sambaLockoutThreshold' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.66 NAME 'sambaForceLogoff' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.67 NAME 'sambaRefuseMachinePwdChange' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcObjectClasses: ( 1.3.6.1.4.1.7165.2.2.6 NAME 'sambaSamAccount' SUP top AUXILIARY MUST ( uid $ sambaSID ) MAY ( cn $ sambaLMPassword $ sambaNTPassword $ sambaPwdLastSet $ sambaLogonTime $ sambaLogoffTime $ sambaKickoffTime $ sambaPwdCanChange $ sambaPwdMustChange $ sambaAcctFlags $ displayName $ sambaHomePath $ sambaHomeDrive $ sambaLogonScript $ sambaProfilePath $ description $ sambaUserWorkstations $ sambaPrimaryGroupSID $ sambaDomainName $ sambaBadPasswordCount $ sambaBadPasswordTime $ sambaPasswordHistory $ sambaLogonHours ) )
+olcObjectClasses: ( 1.3.6.1.4.1.7165.2.2.4 NAME 'sambaGroupMapping' SUP top AUXILIARY MUST ( gidNumber $ sambaSID $ sambaGroupType ) MAY ( displayName $ description $ sambaSIDList ) )
+olcObjectClasses: ( 1.3.6.1.4.1.7165.2.2.5 NAME 'sambaDomain' SUP top STRUCTURAL MUST ( sambaDomainName $ sambaSID ) MAY ( sambaNextRid $ sambaNextGroupRid $ sambaNextUserRid $ sambaAlgorithmicRidBase $ sambaMinPwdLength $ sambaPwdHistoryLength $ sambaLogonToChgPwd $ sambaMaxPwdAge $ sambaMinPwdAge $ sambaLockoutDuration $ sambaLockoutObservationWindow $ sambaLockoutThreshold $ sambaForceLogoff $ sambaRefuseMachinePwdChange ) )
+EOF
+ldapadd -Y EXTERNAL -H ldapi:/// -f /tmp/samba.ldif
+ldapadd -H ldap://localhost -D "cn=admin,o=maze" -w lilith << 'EOF'
+dn: cn=samba-admins,ou=Security,o=maze
+objectClass: top
+objectClass: posixGroup
+cn: samba-admins
+gidNumber: 5000
+memberUid: gui
+EOF
+ldapadd -H ldap://localhost -D "cn=admin,o=maze" -w lilith << 'EOF'
+dn: cn=samba-admins,ou=Security,o=maze
+objectClass: top
+objectClass: posixGroup
+cn: samba-admins
+gidNumber: 5000
+memberUid: gui
+EOF
+ldapadd -H ldap://localhost -D "cn=admin,o=maze" -w lilith << 'EOF'
+dn: cn=samba-admins,ou=Security,o=maze
+objectClass: top
+objectClass: posixGroup
+cn: samba-admins
+gidNumber: 5000
+memberUid: gui
+EOF
+ldapadd -H ldap://localhost -D "cn=admin,o=maze" -w lilith << 'EOF'
+dn: cn=samba-admins,ou=Groups,o=maze
+objectClass: top
+objectClass: posixGroup
+cn: samba-admins
+gidNumber: 5000
+memberUid: gui
+EOF

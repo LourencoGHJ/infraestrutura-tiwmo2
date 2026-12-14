@@ -1,0 +1,687 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ php-fpm83                                                         [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 09:29:25 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+apk add php83-fpm php83-mysqli php83-session php83-mbstring
+mkdir -p /var/www/app/public
+nano /var/www/app/public/info.php
+apk add nano
+nano /var/www/app/public/info.php
+nano /etc/php83/php-fpm.d/www.conf
+ls
+nano /etc/php83/php-fpm.d/www.conf
+ps -A
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+rc-service list
+rc-service -l
+exit
+ls -la /var/www/
+exit
+ls -la /var/www/htmlk
+ls -la /var/www/html
+ls -la /var/www/
+ls -la /var/www/app/
+ls -la /var/www/app/public/
+exit
+nano /var/www/app/public/info.php
+nano /etc/php83/php-fpm.d/www.conf
+rc-update php-fpm83 default
+rc-update add php-fpm83 default
+rc-update php-fpm83 start
+rc-service php-fpm83 start
+exit
+ps -A
+exit
+apk add lighttpd php fcgi php-cgi
+netstat -tn | grep 9000
+ss -tn | grep 9000
+exit
+apk search zabbix
+nano /etc/lighttpd/lighttpd.conf
+rc-service lighttpd start
+rc-update add lighttpd default
+apk add mariadb mariadb-client phpmyadmin
+apk info -R zabbix-webif | grep php
+php -v
+apk search php8 | grep mysqli
+apk add zabbix-webif zabbix-setup
+apk add php83-gd php83-bcmath php83-ctype php83-sockets php83-mbstring \        php83-xml php83-xmlreader php83-xmlwriter php83-session php83-gettext \        php83-openssl php83-curl php83-mysqli php83-ldap
+apk add php83-gd php83-bcmath php83-ctype php83-sockets php83-mbstring php83-xml php83-xmlreader php83-xmlwriter php83-session php83-gettext php83-openssl php83-curl php83-mysqli php83-ldap
+apk add php83-gd 
+exit
+mariadb --help
+mariadb -h 10.42.21.10 -u zabbix -p
+nano /etc/php83/conf.d/99-zabbix.ini
+rc-service php-fpm83 restart
+mariadb
+mariadb -h 10.42.21.10
+nano /etc/my.cnf
+grep -E '^(user|group)' /etc/php83/php-fpm.d/www.conf
+ls -l /usr/share/webapps/zabbix/conf
+mariadb -h 10.42.21.10
+mariadb -h zabbix@10.42.21.10
+mariadb -h 10.42.21.10 -u zabbix
+mariadb -h 10.42.21.10 -u zabbix -p lilith
+chown -R nobody:nobody /usr/share/webapps/zabbix/conf
+ls -ld /usr/share/webapps/zabbix/conf
+ls -l /usr/share/webapps/zabbix/conf
+chown -R root:nobody /usr/share/webapps/zabbix/conf
+chmod 750 /usr/share/webapps/zabbix/conf
+chmod 640 /usr/share/webapps/zabbix/conf/zabbix.conf.php
+mariadb -h 10.42.21.10 -u 'zabbix'@'%' -p
+ifconfig
+mariadb -h 10.42.21.10 -u zabbix -p
+chown -R nobody:nobody /usr/share/webapps/zabbix/conf
+mariadb -h 10.69.18.223 -u zabbix -p
+ls -ld /usr/share/webapps/zabbix/conf
+mariadb -h ipmaia-tiwm-agrsi-2026-10 -u zabbix -p
+chmod 755 /usr/share/webapps/zabbix/conf
+chown -R root:root /usr/share/webapps/zabbix/conf
+exit
+ls -ld /usr/share/webapps/zabbix/conf
+exit
+grep -E '^listen' /etc/php83/php-fpm.d/www.conf
+exit
+ls -l /usr/share/webapps/zabbix
+exit
+ls /srv/
+mkdir /srv/apps
+mkdir /srv/socks
+ls /usr/share/zabbix/
+ls /usr/share/zabbix/database/
+ls /usr/share/webapps/
+ls /usr/share/webapps/zabbix/
+incus config edit ipmaia-tiwm-agrsi-2026-6
+ls
+cd
+l r
+ls r
+apk search zabbix
+exit
+apk update
+apk add nginx php83 php83-fpm php83-mysqli php83-json php83-session php83-mbstring php83-openssl php83-curl php83-zlib php83-gd php83-xml
+cd /var/www/localhost/htdocs
+wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
+tar -xzf phpMyAdmin-latest-all-languages.tar.gz
+mv phpMyAdmin-*-all-languages phpmyadmin
+rm phpMyAdmin-latest-all-languages.tar.gz
+cd phpmyadmin
+cp config.sample.inc.php config.inc.php
+# Pode gerar uma chave aleatória de 32 caracteres para a diretiva blowfish_secret
+sed -i "s/\$cfg\['blowfish_secret'\] = '';/\$cfg\['blowfish_secret'\] = 'a8b7c6d5e4f3a2b1c0d9e8f7a6b5c432';/" config.inc.php
+cd /var/www/localhost/htdocs
+apk update
+apk add nginx php83 php83-fpm php83-mysqli php83-json php83-session php83-mbstring php83-openssl php83-curl php83-zlib php83-gd php83-xml
+cd /var/www/localhost/htdocs
+wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
+tar -xzf phpMyAdmin-latest-all-languages.tar.gz
+mv phpMyAdmin-*-all-languages phpmyadmin
+rm phpMyAdmin-latest-all-languages.tar.gz
+cd phpmyadmin
+cp config.sample.inc.php config.inc.php
+ed -i "s/\$cfg\['blowfish_secret'\] = '';/\$cfg\['blowfish_secret'\] = 'a8b7c6d5e4f3a2b1c0d9e8f7a6b5c432';/" config.inc.php
+sed -i "s/\$cfg\['blowfish_secret'\] = '';/\$cfg\['blowfish_secret'\] = 'a8b7c6d5e4f3a2b1c0d9e8f7a6b5c432';/" config.inc.php
+chown -R nobody:nobody /var/www/localhost/htdocs/phpmyadmin
+vi /etc/nginx/http.d/default.conf
+nano /etc/nginx/http.d/default.conf
+php-fpm83
+nginx
+apk update
+apk upgrade
+apk add apache2 php php-apache2 \
+php-mysqli \
+ php-session \
+    php-mbstring \
+    php-json \
+    php-openssl \
+    php-curl \
+    php-xml \
+    php-zip \
+    php-iconv \
+    php-gd \
+    php-phar \
+    php-tokenizer \
+    php-simplexml \
+    wget tar
+php -v
+cd /tmp
+wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
+tar -xzf phpMyAdmin-latest-all-languages.tar.gz
+mkdir -p /var/www/localhost/htdocs/phpmyadmin
+cp -r phpMyAdmin-*/. /var/www/localhost/htdocs/phpmyadmin/
+cp /var/www/localhost/htdocs/phpmyadmin/config.sample.inc.php \
+/var/www/localhost/htdocs/phpmyadmin/config.inc.php
+nano /var/www/localhost/htdocs/phpmyadmin/config.inc.php
+/etc/php83/php-fpm.d/www.conf
+nano /etc/php83/php-fpm.d/www.conf
+apk add mariadb-client
+rc-service php-fpm83 restart
+mariadb -h 10.42.21.10 -P 3306 -u admin -p
+ls -la /srv/socks
+exit
+ls -la /srv/socks
+rc-status 
+ls /usr/share/zabbix/
+lilith
+mariadb -h 10.42.21.10 -P 3306 -u admin -p
+mariadb
+ls
+rc-service mariadb status
+rc-service mariadb start
+exit
+rc-service mariadb status
+rc-service mariadb start
+ls -la /srv/socks
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+/etc/php83/php-fpm.d/www.conf
+mkdir -p /srv/apps/zabbix
+cp -r /usr/share/webapps/zabbix/* /srv/apps/zabbix/
+chown -R nobody:nobody /srv/apps/zabbix
+chmod -R 755 /srv/apps/zabbix
+rc-status 
+rc-service php-fpm83 restart
+exit
+rc-service php-fpm83 status
+ls -la /srv/socks/
+nano /etc/php83/php-fpm.d/www.conf
+exit
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+exit
+nano /etc/php83/php-fpm.d/www.conf
+exitchmod 777 /srv/socks
+chmod 777 /srv/socks
+rc-service php-fpm83 restart
+ls -la /srv/socks
+nano /srv/socks/php-fpm.sock
+exit
+ls -la /srv/socks
+ls -la /srv/apps/
+nano /etc/php83/php-fpm.d/www.conf
+exit
+nano /etc/php83/conf.d/99-zabbix.ini
+ls /usr/share/zabbix/
+ls /usr/share/zabbix/database/mysql/
+ls /srv/apps/zabbix
+exit
+ls -la /usr/share/
+ls -la /usr/share/zabbix/
+ls -la /usr/share/zabbix/database
+ls -la /usr/share/zabbix/database/mysql/
+exit
+svn list svn://localhost/repo --username gui
+history
+apk add svn
+nano /srv/socks/php-fpm.sock
+exit
+nano /etc/php83/php-fpm.d/www.conf
+exit
+nano /etc/php83/php-fpm.d/www.conf
+exit
+svn list svn://localhost/repo --username gui
+apk add svn
+cd /usr/share/zabbix/database/mysql
+ls -la
+cd
+exit
+exit
+cd /usr/share/zabbix/database/mysql
+mysql -u zabbix -p zabbix < schema.sql
+mysql -h 10.42.21.10 -u zabbix -p --skip-ssl zabbix < schema.sql
+mysql -h 10.42.21.10 -u zabbix -p --skip-ssl zabbix < images.sql
+mysql -h 10.42.21.10 -u zabbix -p --skip-ssl zabbix < data.sql
+exit
+nano /srv/apps/zabbix.php
+/usr/share/webapps/zabbix/conf/zabbix.conf.php.example 
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php.example 
+rc-service php-fpm83 restart
+find
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php.example 
+rc-service php-fpm83 restart
+nano /etc/php83/php-fpm.d/www.conf
+nano /etc/php83/conf.d/99-zabbix.ini
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php.example 
+mv /usr/share/webapps/zabbix/conf/zabbix.conf.php.example /usr/share/webapps/zabbix/conf/zabbix.conf.php
+rc-service php-fpm83 restart
+php83 -r "require '/usr/share/webapps/zabbix/conf/zabbix.conf.php'; echo \"ZBX_SERVER=$ZBX_SERVER\n\";"
+rm -rf /tmp/opcache-* /var/cache/php83/opcache/* 2>/dev/null
+rc-service php-fpm83 restart
+exit
+netstat -tnlp
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php 
+rc-service php-fpm83 restart
+netstat -tnlp
+exit
+cat > /usr/share/webapps/zabbix/test_conf.php <<'PHP'
+<?php
+require_once 'conf/zabbix.conf.php';
+echo "ARQUIVO CARREGADO: conf/zabbix.conf.php\n";
+echo "ZBX_SERVER: " . $ZBX_SERVER . "\n";
+echo "ZBX_SERVER_PORT: " . $ZBX_SERVER_PORT . "\n";
+PHP
+cat > /usr/share/webapps/zabbix/test_conf.php <<'PHP'
+<?php
+require_once 'conf/zabbix.conf.php';
+echo "ARQUIVO CARREGADO: conf/zabbix.conf.php\n";
+echo "ZBX_SERVER: " . $ZBX_SERVER . "\n";
+echo "ZBX_SERVER_PORT: " . $ZBX_SERVER_PORT . "\n";
+PHP
+cat /usr/share/webapps/zabbix/test_conf.php
+nano /usr/share/webapps/zabbix/test_conf.php
+exit
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php
+rc-service php-fpm83 restart
+netstat -tnlp
+exit
+rc-service php-fpm83 stop
+rc-service php-fpm83 start
+exit
+mysql -h ipmaia-tiwm-agrsi-2026-10.incus -u zabbix -plucifer zabbix -e "SELECT 1;
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php
+rc-service php-fpm83 start
+rc-service php-fpm83 restart
+nano /usr/share/webapps/zabbix/conf/zabbix.conf.php
+rc-service php-fpm83 restart
+exit
+nc -zv ipmaia-tiwm-agrsi-2026-11.incus 10051
+find / -name "zabbix.conf.php" 2>/dev/null
+nano /srv/apps/zabbix/zabbix.php 
+grep -nE "ZBX_SERVER|DB\['SERVER'\]" /usr/share/webapps/zabbix/conf/zabbix.conf.php
+ps aux | grep -E "php-fpm|nginx|apache|httpd"
+rc-service -s 2>/dev/null || systemctl --type=service --state=running
+rc-service status
+rc-status
+exit
+ls php
+ls phpadmin
+cd php
+cd
+ls
+apk update
+apk upgrade
+apk add nginx php83 php83-fpm php83-mysqli php83-mbstring php83-session php83-json php83-ctype php83-openssl php83-xml php83-curl php83-zip php83-gd php83-iconv php83-phar php83-zlib mariadb-client openssl
+apk add phpmyadmin
+openssl rand -hex 32
+nano /usr/share/webapps/phpmyadmin/config.inc.php
+vi /etc/php83/php-fpm.d/www.conf
+nano /etc/php83/php-fpm.d/www.conf
+nano /etc/nginx/http.d/phpmyadmin.conf
+nc -zv 10.42.21.10 3306
+mariadb -h 10.42.21.10 -P 3306 -u pmaadmin -p
+rc-service php-fpm83 start
+rc-service nginx start
+rc-service php-fpm83 status
+rc-service nginx status
+mariadb -h 10.42.21.10 -P 3306 -u pmaadmin -p
+ss -lntp | grep ':80'
+grep -R "listen .*80" /etc/nginx/
+ss -lntp | grep ':80'
+apk add iproute2
+ss -lntp | grep ':80'
+grep -R "listen" /etc/nginx/
+nano /etc/nginx/http.d/default.conf
+grep -n "listen" /etc/nginx/http.d/phpmyadmin.conf
+nginx -t
+rc-service nginx restart
+rc-service php-fpm83 status
+ss -lntp | grep 9000
+rc-service php-fpm83 status
+grep -n "listen" /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+ss -lntp | grep 9000
+grep -n "fastcgi_pass" /etc/nginx/http.d/phpmyadmin.conf
+nginx -t
+rc-service nginx restart
+tail -30 /var/log/nginx/error.log
+grep -nE '^\[|^listen|^user|^group' /etc/php83/php-fpm.d/www.conf
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+ss -lntp | grep 9000
+nginx -t && rc-service nginx restart
+doskey /history
+ls -la /srv/socks/php-fpm.sock
+rc-service php-fpm status || rc-service php-fpm83 status || rc-service php-fpm82 status
+rc-status 
+exit
+ls -la /srv/socks
+grep -rn "^listen " /etc/php* /etc/fpm* 2>/dev/null
+tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32
+mkdir -p /usr/share/webapps/phpmyadmin/tmp
+chown -R nobody:nobody /usr/share/webapps/phpmyadmin/tmp
+chmod 770 /usr/share/webapps/phpmyadmin/tmp
+nano /etc/phpmyadmin/config.inc.php
+tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32
+nano /etc/phpmyadmin/config.inc.php
+mkdir -p /usr/share/webapps/phpmyadmin/tmp
+ls -ld /usr/share/webapps/phpmyadmin
+ls -ld /usr/share/webapps/phpmyadmin/tmp
+nano /etc/phpmyadmin/config.inc.php
+grep -n "TempDir" /etc/phpmyadmin/config.inc.php
+rc-service php-fpm83 restart
+rc-service nginx restart
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+ls -la /srv/socks/php-fpm.sock
+nano /etc/php83/php-fpm.d/www.conf
+exit
+exit
+stop
+EXIT
+exit
+nano /etc/php83/php-fpm.d/www.conf
+nano /etc/phpmyadmin/config.inc.php
+nano /srv/apps/zabbix/conf/zabbix.conf.php
+EXIT
+exit
+apk search zabbix
+apk add zabbix-agent2-7.4.12-r2
+apk add zabbix-agent2
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service add zabbix-agent2
+rc-service zabbix-agent2
+rc-service zabbix-agent2 start
+rc-update add zabbix-agent2 deafault
+rc-update add zabbix-agent2 default
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agentd status
+rc-service zabbix-agent2 status
+ss -tulpn | grep 10050
+nano /etc/zabbix/zabbix_agent2.conf
+exit
+rc-status 
+exit
+nginx -t && rc-service nginx restart
+rc-service php-fpm83 restar
+rc-service php-fpm83 restart
+rc-service php-fpm83 statuts
+rc-service php-fpm83 status
+rc-service php-fpm83 start
+ss -lntp | grep 9000
+rc-service nginx restart
+grep -n "listen" /etc/php83/php-fpm.d/www.conf
+grep -n "fastcgi_pass" /etc/nginx/http.d/phpmyadmin.conf
+rc-service nginx restart
+grep -nE '^\[|^listen|^user|^group' /etc/php83/php-fpm.d/www.conf
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 status
+ss -lntp | grep 9000
+apk add iproute2
+ss -lntp
+rc-service php-fpm83 status
+rc-service php-fpm83 restart
+ss -lntp | grep 9000
+rc-service php-fpm83 status
+cat /etc/php83/php-fpm.d/www.conf
+cat /etc/php83/php-fpm.conf
+ss -lxnp | grep php
+nano /etc/php83/php-fpm.d/www.conf
+rc-service php-fpm83 restart
+ss -lntp | grep 9000
+nginx -t
+rc-service nginx restart
+rc-service nginx stox
+rc-service nginx stop
+rc-update del ngix default
+rc-update del nginx default
+apk del nginx
+apk info | grep lighttpd
+rc-service lighttpd start
+rc-status
+rc-update add lighttpd default
+rc-service lighttpd status
+ss -lntp
+rc-service php-fpm83 status
+ss -lxnp | grep php-fpm
+nano /etc/php83/php-fpm.d/www.conf
+exit
+nano /etc/php83/php-fpm.d/www.conf
+exit
+ls /srv/socks/
+rc-status
+exit
+nano /etc/php83/php-fpm.d/www.conf
+netstat -nlp
+ls /srv/socks/
+history|grep light
+rc-status
+ls /srv/socks/
+ls /srv/socks/ -l
+ls /srv/ -l
+cd /etc/php83/
+l
+ls
+ls php-fpm.d/
+ls conf.d/
+cd ..
+cd php85/
+ls
+cd ..
+cd php83/
+ls
+cd php-fpm.d/
+ls
+cat www.conf
+less www.conf
+ls /usr/share/zabbix/
+ls /usr/share/zabbix/database/
+find /usr/ -type d -name zabbix
+ls /usr/share/webapps/zabbix/
+ls /srv/apps/zabbix/
+ls
+cat www.conf
+cat www.conf|less
+ls -l
+cd
+nano /srv/apps/zabbix/conf/zabbix.conf.php
+ls /usr/share/webapps/zabbix/
+apk add mc
+mc
+ MC_PS1_SAVED="$PS1"; precmd() {   if [ ! "${PWD##$HOME}" ]; then     MC_PWD="~";   else     [ "${PWD##$HOME/}" = "$PWD" ] && MC_PWD="$PWD" || MC_PWD="~/${PWD##$HOME/}";   fi;   echo "${MC_PS1_SAVED:-$USER@$(hostname -s):$MC_PWD\$ }";   pwd>&9;   kill -STOP $$; }; PRECMD=precmd; PS1='$($PRECMD)'
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057conf\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057phpmyadmin'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057zoneinfo'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057zabbix'`"
+ cd "`printf '%b' '\0057etc\0057zabbix\0057zabbix\0137agent2\0056d'`"
+ cd "`printf '%b' '\0057etc\0057zabbix'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057conf\0056d'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057doas\0056d'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057init\0056d'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057local\0056d'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057zabbix'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057sysctl\0056d'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057opt'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057lib'`"
+ cd "`printf '%b' '\0057lib\0057sysctl\0056d'`"
+ cd "`printf '%b' '\0057lib'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057opt'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057lib'`"
+ cd "`printf '%b' '\0057var\0057lib\0057nginx'`"
+ cd "`printf '%b' '\0057var\0057lib\0057nginx\0057tmp'`"
+ cd "`printf '%b' '\0057var\0057lib\0057nginx'`"
+ cd "`printf '%b' '\0057var\0057lib\0057nginx\0057tmp'`"
+ cd "`printf '%b' '\0057var\0057lib\0057nginx'`"
+ cd "`printf '%b' '\0057var\0057lib'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057www'`"
+ cd "`printf '%b' '\0057var\0057www\0057app'`"
+ cd "`printf '%b' '\0057var\0057www\0057app\0057public'`"
+ cd "`printf '%b' '\0057var\0057www\0057app'`"
+ cd "`printf '%b' '\0057var\0057www'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057tmp'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057sys'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057srv'`"
+ cd "`printf '%b' '\0057srv\0057apps'`"
+ cd "`printf '%b' '\0057srv\0057apps\0057zabbix'`"
+ cd "`printf '%b' '\0057srv\0057apps\0057zabbix\0057app'`"
+ cd "`printf '%b' '\0057srv\0057apps\0057zabbix'`"
+ cd "`printf '%b' '\0057srv\0057apps'`"
+ cd "`printf '%b' '\0057srv'`"
+ cd "`printf '%b' '\0057srv\0057socks'`"
+ cd "`printf '%b' '\0057srv'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057sys'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057usr'`"
+ cd "`printf '%b' '\0057usr\0057share'`"
+ cd "`printf '%b' '\0057usr\0057share\0057php83'`"
+ cd "`printf '%b' '\0057usr\0057share\0057php83\0057fpm'`"
+ cd "`printf '%b' '\0057usr\0057share\0057php83'`"
+ cd "`printf '%b' '\0057usr\0057share'`"
+ cd "`printf '%b' '\0057usr\0057share\0057zabbix'`"
+ cd "`printf '%b' '\0057usr\0057share\0057zabbix\0057database'`"
+ cd "`printf '%b' '\0057usr\0057share\0057zabbix'`"
+ cd "`printf '%b' '\0057usr\0057share'`"
+ cd "`printf '%b' '\0057usr'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057opt'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057mnt'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057opt'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057proc'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057lib'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057www'`"
+ cd "`printf '%b' '\0057var\0057www\0057app'`"
+ cd "`printf '%b' '\0057var\0057www\0057app\0057public'`"
+ cd "`printf '%b' '\0057var\0057www\0057app'`"
+ cd "`printf '%b' '\0057var\0057www'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057tmp'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057spool'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057nginx'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057php\0055fpm83'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057lighttpd'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057php\0055fpm83'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057php\0055fpm83'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057lighttpd'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057apache2'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057lighttpd'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var\0057run\0057lighttpd'`"
+ cd "`printf '%b' '\0057var\0057run'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057log'`"
+ cd "`printf '%b' '\0057var\0057log\0057lighttpd'`"
+ cd "`printf '%b' '\0057var\0057log'`"
+ cd "`printf '%b' '\0057var'`"
+find / -name "*lighttpd*"
+ls -l /usr/sbin/lighttpd
+stat /var/log/lighttpd/
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057var'`"
+ cd "`printf '%b' '\0057var\0057www'`"
+ cd "`printf '%b' '\0057var\0057www\0057app'`"
+ cd "`printf '%b' '\0057var\0057www\0057app\0057public'`"
+ cd "`printf '%b' '\0057var\0057www\0057app'`"
+ cd "`printf '%b' '\0057var\0057www'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057conf\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ls
+mkdir apps.available
+ cd "`printf '%b' '\0057root'`"
+cd /etc/php83/php-fpm.d/
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+ls
+cp www.conf zabbix.conf
+getent passwd
+getent group
+nano /etc/group
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+ln -s ../apps.available/zabbix.conf 
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+rc-service php-fpm83 restart
+ps -A
+netstat -nlp
+rc-service php-fpm83 restart
+netstat -nlp
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+o
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+rc-status 
+rc-stop lighttpd
+cd
+apk del lighttpd php5-cgi
+apk del lighttpd 
+rc-status 
+netstat -nlp
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057root\0057\0056config'`"
+ cd "`printf '%b' '\0057root'`"
+ cd "`printf '%b' '\0057'`"
+ cd "`printf '%b' '\0057etc'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057conf\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057php\0055fpm\0056d'`"
+ cd "`printf '%b' '\0057etc\0057php83'`"
+ cd "`printf '%b' '\0057etc\0057php83\0057apps\0056available'`"
+rm /run/lighttpd
+rm -rf /run/lighttpd
+rc-status
+netstat -nlp
+rc-status
+rm /run/lighttpd.pid 
+rc-status
+exit

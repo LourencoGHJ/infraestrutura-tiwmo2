@@ -1,0 +1,129 @@
+Runlevel: default
+ crond                                                             [  started  ]
+ networking                                                        [  started  ]
+ mariadb                                                           [  started  ]
+ sshd                                                              [  started  ]
+ zabbix-agent2                               [  started 11 day(s) 07:50:57 (0) ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ localmount                                                        [  started  ]
+Dynamic Runlevel: manual
+apk add mariadb mariadb-client
+mariadb-install-db --user=mysql --datadir=/var/lib/mysql
+rc-service mariadb start
+mariadb-secure-installation
+rc-update add mariadb default
+CREATE DATABASE redmine CHARACTER SET utf8mb4;
+EXIT
+CREATE DATABASE redmine CHARACTER SET utf8mb4;
+mariadb -u root -p
+rc-service mariadb status
+netstat -tlnp | grep 3306
+ss -tlnp | grep 3306
+vi /etc/my.cnf
+ls
+cd
+~
+find /etc -name "*.cnf"
+vi /etc/my.cnf
+rc-service mariadb restart
+rc-service mariadb status
+grep -R 'bind-address' /etc/my.cnf.d/
+sudo nano apk
+apk nano
+sudo apk nano
+apk add nanp
+apk add nano
+nano /etc/my.cnf.d/mariadb-server.cnf 
+rc-service mariadb restart
+rc-service mariadb statyus
+rc-service mariadb status
+ ss -int | grep 3306
+ss -int | grep 3306
+ss -lnt | grep 3305
+ss -lnt | grep 3306
+ss -lnt|grep 3306
+apk add iproute2
+ss -lnt | grep 3306
+$mysql -u root -p
+mysql -u root -p
+ss -int | grep 3306
+ss -lnt | grep 3306
+ip -4 addr
+rc-service mariadb status
+mariadb -u root -p
+nano /etc/my.cnf.d/mariadb-server.cnf
+cut -c9- < /proc/1/cpuset
+cat /etc/hostname
+ls
+mariadb
+ls
+mariadb
+ls
+mariadb
+exit
+mariadb
+mariadb -u novo_utilizador -p
+mariadb -u zabbix -p
+mariadb 
+mariadb -u zabbix -p
+cat /etc/my.cnf
+cat /etc/my.cnf.d/mariadb-server.cnf
+nano /etc/my.cnf.d/mariadb-server.cnf
+rc-service mariadb restart
+rc-service mariadb restart
+rc-service mariadb status
+cd /var/log/
+ls
+tail messages
+mariadb
+mariadb
+ifconfig
+mariadb
+ping ipmaia-tiwm-agrsi-2026-7
+ping ipmaia-tiwm-agrsi-2026-7.incus
+mariadb
+ss -tlnp | grep 3306
+sudo ufw status
+SELECT User, Host FROM mysql.user;
+ping 10.42.21.7
+ip -4 addr | grep 10.42.21.10
+mysql -u root -p
+ALTER USER 'admin'@'%' IDENTIFIED BY 'PasswordForte123!';
+mariadb
+ip -4 addr | grep 10.42.21.10
+mysql -u root -p e "USE redmine; SHOW TABLES;"
+mariadb -u root -p
+ip a
+exit
+mariadb
+nano /etc/mysql/mariadb.conf.d/50-server.cnf
+exit
+mysql -u zabbix -p -e "USE zabbix; SHOW TABLES LIKE 'dbversion';"
+exit
+mysql -u zabbix -p -e "USE zabbix; SHOW TABLES LIKE 'dbversion';"
+mysql -h 10.42.21.10 -u zabbix -p -e "USE zabbix; SHOW TABLES LIKE 'dbversion';"
+ip addr
+nano /etc/mysql/mariadb.conf.d/50-server.cnf
+ip -4 addr | grep 10.42.21.10
+ping ipmaia-tiwm-agrsi-2026-7.incus
+mariadb -u zabbix -p
+nano /etc/my.cnf
+exit
+mariadb
+mariadb -u zabbix -p
+mariadb -u 'zabbix'@'ipmaia-tiwm-agrsi-2026-7.incus' -p
+mariad
+mariadb
+zcat /usr/share/zabbix-sql-scripts/mysql/server.sql | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
+zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix
+zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -u root -p zabbix
+mariadb
+exit
+cat /etc/hostname
+exit
+mariadb -u root -p
+apk add zabbix-agent2
+apk add nano
+nano /etc/zabbix/zabbix_agent2.conf
+rc-service zabbix-agent2 start && rc-update add zabbix-agent2 default
